@@ -11,6 +11,51 @@
  const percent=(n,base)=>n/base*100+'%';
  function svgElement(tag,attrs){const node=document.createElementNS(svgNS,tag);for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);return node}
  function format(e,n){return (e.prefix||'')+(e.comma?n.toLocaleString('en-US',{maximumFractionDigits:0}):n.toFixed(e.decimals||0))+(e.suffix||'')}
+ // Replace individual changing glyphs in place. Unchanged digits, signs and
+ // units stay visible in the source artwork, including at the final value.
+ function mountDigitSlots(node,e,src){
+  const [pageX,pageY,w,h]=e.box;
+  const svg=svgElement('svg',{viewBox:`0 0 ${w} ${h}`,preserveAspectRatio:'none'});
+  const digits=value=>format(e,value).slice(e.prefix?.length||0);
+  const original=digits(e.value),bounds=[...e.digitSlots,w];
+  const backgrounds=svgElement('g',{}),glyphs=svgElement('g',{});
+  const slots=bounds.slice(0,-1).map((left,i)=>{
+   const width=bounds[i+1]-left,center=left+width/2;
+   const rect=svgElement('rect',{x:left,width,height:h,fill:e.background});
+   const crop=svgElement('svg',{y:0,height:h});
+   crop.append(svgElement('image',{href:src,width:1920,height:1080}));
+   const text=svgElement('text',{'text-anchor':'middle',fill:e.color,'font-size':e.size,
+    'font-weight':e.weight,'font-family':'P, sans-serif'});
+   backgrounds.append(rect);glyphs.append(crop,text);
+   return {center,rect,crop,text};
+  });
+  svg.append(backgrounds,glyphs);node.append(svg);
+  let previous='';
+  node._counter={e,delay:e.delay??0,update(value){
+   const number=digits(value);
+   if(number===previous)return;
+   const missing=original.length-number.length;
+   const label=number.padStart(original.length);
+   const shift=bounds[missing]-bounds[0];
+   node.dataset.counterValue=format(e,value);
+   slots.forEach(({center,rect,crop,text},i)=>{
+    const digit=label[i],x=center-shift;
+    const replace=missing>0||digit!==original[i];
+    const donor=original.indexOf(digit);
+    rect.style.visibility=replace?'visible':'hidden';
+    crop.style.visibility=replace&&donor>=0?'visible':'hidden';
+    text.textContent=replace&&donor<0?digit:'';
+    text.setAttribute('transform',`translate(${x} ${e.textY}) scale(${e.textScale.join(' ')})`);
+    if(replace&&donor>=0){
+     const left=bounds[donor],width=bounds[donor+1]-left;
+     crop.setAttribute('x',x-width/2);
+     crop.setAttribute('width',width);
+     crop.setAttribute('viewBox',`${pageX+left} ${pageY} ${width} ${h}`);
+    }
+   });
+   previous=number;
+  }};
+ }
  function mount(page){
   const effects=config[page.dataset.pdfPage];if(!effects)return null;
   const entranceDelay=['7','61','63','66','67','68','69'].includes(page.dataset.pdfPage)?0:1000;
@@ -20,35 +65,62 @@
   for(const e of effects){
    const [x,y,w,h]=e.box,node=document.createElement('div');node.className='pdf-data-item pdf-data-'+e.type;
    node.style.cssText=`left:${percent(x,1920)};top:${percent(y,1080)};width:${percent(w,1920)};height:${percent(h,1080)};--data-delay:${entranceDelay+(e.delay||0)}ms;--data-bg:${e.background}`;
-   if(e.type==='count'){
+   if(e.digitSlots){
+    mountDigitSlots(node,e,src);
+   }else if(e.type==='count'){
     const svg=svgElement('svg',{viewBox:`0 0 ${w} ${h}`,preserveAspectRatio:'none'});
-    svg.append(svgElement('rect',{width:e.backgroundWidth??w,height:h,rx:e.radius||0,fill:e.background}));
-    const text=svgElement('text',{x:e.textX||0,y:e.textY??h*.81,fill:e.color,'font-size':e.size,'font-weight':e.weight||700,'font-family':'P, sans-serif'});
+    const [bgX,bgY,bgW,bgH]=e.backgroundBox??[0,0,e.backgroundWidth??w,h];
+    svg.append(svgElement('rect',{x:bgX,y:bgY,width:bgW,height:bgH,rx:e.radius||0,fill:e.background}));
+    const textX=e.textX??0,textY=e.textY??h*.81;
+    const text=svgElement('text',{x:e.textScale?0:textX,y:e.textScale?0:textY,fill:e.color,'font-size':e.size,'font-weight':e.weight||700,'font-family':'P, sans-serif'});
+    if(e.textScale)text.setAttribute('transform',`translate(${textX} ${textY}) scale(${e.textScale.join(' ')})`);
     const bar=waitsForMetricsStep(page)?effects.find(effect=>effect.type==='bar'&&effect.box[1]>=y&&effect.box[1]<y+h):null;
     if(bar){
-     node.classList.add('pdf-data-bar-number');
-     node.style.setProperty('--bar-label-shift',`${-bar.box[2]}px`);
+     if(!e.textScale){
+      node.classList.add('pdf-data-bar-number');
+      node.style.setProperty('--bar-label-shift',`${-bar.box[2]}px`);
+     }
      node.style.setProperty('--data-delay',`${entranceDelay+(bar.delay||0)}ms`);
     }
-    // Keep the original font size as the counter gains digits.
-    text.textContent=format(e,preparesCounters(page)||waitsForMetricsStep(page)?(e.from||0):e.value);svg.append(text);node.append(svg);node._counter={text,e,delay:bar?.delay??e.delay??0};
+    svg.append(text);node.append(svg);
+    node._counter={text,e,delay:bar?.delay??e.delay??0,originalValue:format(e,e.value)};
+    setCounterValue(node,preparesCounters(page)||waitsForMetricsStep(page)?(e.from||0):e.value);
    }else if(e.type==='bar'){
     const crop=document.createElement('div');crop.className='pdf-data-bar-crop';const img=new Image();img.src=src;img.alt='';
     img.style.cssText=`width:${1920/w*100}%;height:${1080/h*100}%;left:${-x/w*100}%;top:${-y/h*100}%`;
     crop.append(img);node.append(crop);
    }else if(e.type==='donut'){
+    // Reveal the source chart through the existing sweep. The neutral artwork
+    // contains the same label pixels, recolored only behind the left label.
     const svg=svgElement('svg',{viewBox:'0 0 314 314'});
-    svg.append(svgElement('rect',{width:314,height:314,fill:e.background}));
-    svg.append(svgElement('circle',{cx:157,cy:157,r:110,fill:'none',stroke:'#bfc8cf','stroke-width':94}));
-    svg.append(svgElement('circle',{class:'pdf-data-ring',cx:157,cy:157,r:110,fill:'none',stroke:'#2b68a8','stroke-width':94,pathLength:100,'stroke-dasharray':'49 100',transform:'translate(314 0) scale(-1 1) rotate(-90 157 157)'}));
-    for(const [x,fill,label] of [[43,'white','49'],[273,'#263b4a','51']]){const text=svgElement('text',{x,y:164,fill,'text-anchor':'middle','font-size':26,'font-family':'P, sans-serif'});text.textContent=label;svg.append(text)}node.append(svg);
+    const maskId='complaints-donut-reveal';
+    const mask=svgElement('mask',{id:maskId,maskUnits:'userSpaceOnUse',x:0,y:0,width:314,height:314});
+    mask.append(svgElement('rect',{width:157,height:314,fill:'white'}));
+    mask.append(svgElement('circle',{class:'pdf-data-ring',cx:157,cy:157,r:115,fill:'none',
+     stroke:'black','stroke-width':112,pathLength:100,'stroke-dasharray':'49 100',
+     transform:'translate(314 0) scale(-1 1) rotate(-90 157 157)'}));
+    svg.append(mask,svgElement('image',{href:src.replace('.png','-donut-neutral.png'),
+     width:314,height:314,mask:`url(#${maskId})`}));
+    node.append(svg);
    }
    layer.append(node);
   }
   page.querySelector('.pdf-frame').append(layer);return layer;
  }
+ function setCounterValue(node,value){
+  const {text,e,originalValue,update}=node._counter;
+  if(update){update(value);return}
+  const label=format(e,value);
+  if(text.textContent!==label)text.textContent=label;
+  // Use the original pixels as soon as the displayed value matches the slide.
+  // This keeps the settled frame exact without a second change after rounding.
+  if(e.textScale)node.style.visibility=label===originalValue?'hidden':'';
+ }
  function resetMetrics(layer){
-  for(const node of layer.children){node.style.visibility='';if(node._counter)node._counter.text.textContent=format(node._counter.e,node._counter.e.from||0);}
+  for(const node of layer.children){
+   node.style.visibility='';
+   if(node._counter)setCounterValue(node,node._counter.e.from||0);
+  }
  }
  function playMetrics(page,layer){
   const run=generation;
@@ -61,11 +133,18 @@
    if(waitForArrival&&counterStart===null&&elapsed>=1250&&now-lastScroll>=150)counterStart=now;
    const counterElapsed=waitForArrival?(counterStart===null?0:now-counterStart):elapsed-entranceDelay;
    for(const node of layer.children){if(node.classList.contains('pdf-data-donut')&&counterElapsed>=1450)node.style.visibility='hidden';
-    if(!node._counter)continue;const {text,e,delay}=node._counter,p=Math.max(0,Math.min(1,(counterElapsed-delay)/(e.duration||1450))),ease=1-Math.pow(1-p,3),from=e.from||0;
+    if(!node._counter)continue;const {e,delay}=node._counter,p=Math.max(0,Math.min(1,(counterElapsed-delay)/(e.duration||1450))),ease=1-Math.pow(1-p,3),from=e.from||0;
     if(e.scramble&&p>0&&p<1){
-     if(!node._lastShuffle||now-node._lastShuffle>=60){const progress=Math.max(0,Math.min(1,ease+(Math.random()-.5)*.08*(1-p)));text.textContent=format(e,from+(e.value-from)*progress);node._lastShuffle=now}
-    }else{text.textContent=format(e,p===1?e.value:from+(e.value-from)*ease);node._lastShuffle=0}
-    if(p===1)node.style.visibility='hidden';
+     if(!node._lastShuffle||now-node._lastShuffle>=60){
+      const progress=Math.max(0,Math.min(1,ease+(Math.random()-.5)*.08*(1-p)));
+      const value=from+(e.value-from)*progress;
+      // A scrambled frame must not reveal the original before the run is complete.
+      const reachesOriginal=e.textScale&&format(e,value)===node._counter.originalValue;
+      setCounterValue(node,reachesOriginal?e.value-Math.sign(e.value-from)*10**-(e.decimals||0):value);
+      node._lastShuffle=now;
+     }
+    }else{setCounterValue(node,p===1?e.value:from+(e.value-from)*ease);node._lastShuffle=0}
+    if(p===1&&!e.textScale)node.style.visibility='hidden';
    }
    if(waitForArrival?(counterStart===null||now-counterStart<counterDuration):elapsed<5000)raf=requestAnimationFrame(tick);else raf=0;
   }

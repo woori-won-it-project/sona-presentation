@@ -1406,7 +1406,7 @@ body>header{justify-content:flex-end}
 .pdf-data-motion{display:none;position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .pdf-page.data-running .pdf-data-motion{display:block}
 .pdf-data-item{position:absolute;overflow:hidden}
-#essay .pdf-data-item svg{display:block;width:100%;height:100%;overflow:hidden}
+#essay .pdf-data-item > svg{display:block;width:100%;height:100%;overflow:hidden}
 .pdf-data-bar{background:var(--data-bg)}
 .pdf-data-bar-crop{position:absolute;inset:0;overflow:hidden}
 #essay .pdf-data-bar-crop img{position:absolute;display:block;max-width:none;max-height:none;margin:0;object-fit:fill}
@@ -1519,15 +1519,15 @@ body>header{justify-content:flex-end}
 /* Keep deployment seconds at zero while the incoming slide settles. */
 @media(prefers-reduced-motion:no-preference){#essay .pdf-page:is([data-pdf-page="54"],[data-pdf-page="69"]) .pdf-data-motion{display:block}}
 /* A quiet exhibition title gives way to the room on the camera timeline. */
-#exhibition-intro{display:none;position:fixed;inset:0;z-index:4;pointer-events:none;color:#29465d;opacity:var(--intro-visibility,1);background:#f7fcfe}
+#exhibition-intro{display:none;position:fixed;inset:0;z-index:4;pointer-events:none;color:#243d51;opacity:var(--intro-visibility,1);background:#f4f0e7}
 .opening #exhibition-intro{display:block}
 .exhibition-heading{position:absolute;left:6vw;right:6vw;top:49%;transform:translateY(-50%) scale(var(--intro-scale,1));opacity:var(--intro-heading-visibility,1);text-align:center}
-.exhibition-kicker{font-size:clamp(14px,1.1vw,18px);font-weight:550;line-height:1.3;letter-spacing:.24em;text-indent:.24em}
-.exhibition-heading::before{content:"";display:block;width:clamp(132px,13.2vw,189.2px);aspect-ratio:1;margin:0 auto clamp(18px,2.1vh,28px);background:url('assets/sona-intro-logo.png') center 52%/150% auto no-repeat}
-#exhibition-intro h1{font-size:clamp(30px,3.7vw,61px);font-weight:550;letter-spacing:-.035em;line-height:1.2;margin:clamp(14px,2vh,26px) auto clamp(8px,1.35vh,16px);max-width:1080px;text-wrap:balance}
-#exhibition-intro p{color:#67716f;font-size:clamp(16px,1.3vw,21px);font-weight:450;letter-spacing:.015em;margin:0 auto;line-height:1.55}
-.opening #skip{z-index:5;opacity:var(--intro-visibility,1);background:#f5f3ede6;border:1px solid #29465d50;border-radius:999px;color:#29465d;font-size:clamp(12px,.9vw,14px);font-weight:550;line-height:1.25;min-height:44px;padding:8px 18px}
-.opening #skip:hover{border-color:#29465d}
+.exhibition-kicker{font-size:clamp(15px,1.24vw,20px);font-weight:550;line-height:1.3;letter-spacing:.19em;text-indent:.19em}
+.exhibition-heading::before{content:"";display:block;width:clamp(132px,13.2vw,189.2px);aspect-ratio:1;margin:0 auto clamp(15px,1.9svh,23px);background:url('assets/sona-intro-logo.png') center 52%/150% auto no-repeat}
+#exhibition-intro h1{font-family:P,sans-serif;font-size:clamp(29px,3.55vw,58px);font-weight:600;letter-spacing:-.035em;line-height:1.22;margin:clamp(14px,2.2svh,24px) auto clamp(12px,1.7svh,20px);max-width:1080px;text-wrap:balance}
+#exhibition-intro p{color:#60594c;font-size:clamp(17px,1.48vw,23px);font-weight:450;letter-spacing:.012em;margin:0 auto;line-height:1.5}
+.opening #skip{z-index:5;opacity:var(--intro-visibility,1);background:#29465d;border:0;border-radius:9px;color:#f8f4ec;font-size:clamp(13px,1vw,16px);font-weight:550;line-height:1.25;min-height:48px;padding:10px 20px}
+.opening #skip:hover{background:#203b50}
 .opening #skip:focus-visible{outline:2px solid #29465d;outline-offset:3px}
 .gallery-wordmark{font-size:15px;font-weight:600;letter-spacing:.16em;color:#29465d;white-space:nowrap}
 body:not(.reading)>header{display:none;inset:0 0 auto;padding:18px 4vw;min-height:68px;justify-content:space-between;background:#f5f3edf2;border-bottom:1px solid #29465d20;color:#29465d}
@@ -1545,10 +1545,10 @@ body:not(.reading) .caption-arrow{font-size:16px;font-weight:400}
 @media(max-height:480px){.exhibition-heading::before{width:min(132px,24vh);margin-bottom:12px}#exhibition-intro h1{font-size:clamp(24px,5vh,32px);margin-top:12px}}
 
 
-/* Compact the detail return controls and page navigation. */
-body.reading>header nav{font-size:clamp(10px,.75vw,12px);padding:.12em;gap:0}
+/* Size the detail controls together so labels and padding scale proportionally. */
+body.reading>header nav{font-size:clamp(11px,.825vw,13.2px);padding:.12em;gap:0}
 body.reading>header nav button{padding:.3em .5em}
-#essay .problem-nav{font-size:clamp(10px,.75vw,12px);padding:.12em .2em;gap:.15em}
+#essay .problem-nav{font-size:clamp(11px,.825vw,13.2px);padding:.12em .2em;gap:.15em}
 #essay .problem-nav button{padding:.3em .5em}
 #essay .problem-counter{min-width:2.8em}
 
@@ -1710,23 +1710,33 @@ body.reading>header nav button{padding:.3em .5em}
 }
 
 /* Finale focus and card entrances keep the original slide heading and footer in place. */
-/* Use crops of the source slide so the cards keep their original artwork. */
+/* Rebuild only the rounded backgrounds; the source artwork keeps its native scale. */
 #essay .pdf-benefits-page.current .pdf-original { animation:none; }
+#essay .pdf-benefits-page .pdf-original {
+  clip-path:polygon(0 0,100% 0,100% 29.25926%,0 29.25926%,0 83.51852%,100% 83.51852%,100% 100%,0 100%);
+}
 .pdf-benefits-cards { position:absolute; inset:0; pointer-events:none; }
-.pdf-benefits-card { visibility:hidden; transform:scale(1); }
+#essay .pdf-benefits-card {
+  top:32.22222%; width:26.97917%; height:48.88889%;
+  border-radius:4.82625% / 4.73485%;
+  background:var(--card-color); transform:scale(1);
+  transition:transform var(--pdf-benefits-duration,.36s) cubic-bezier(.2,.7,.25,1);
+}
+.pdf-benefits-card > svg {
+  position:absolute; display:block; left:1.35135%; top:4.54545%;
+  width:97.2973%; height:87.68939%;
+}
 #essay .pdf-benefits-page.current[data-outcome-step="1"] .pdf-benefits-card:nth-child(1),
 #essay .pdf-benefits-page.current[data-outcome-step="2"] .pdf-benefits-card:nth-child(2),
 #essay .pdf-benefits-page.current[data-outcome-step="3"] .pdf-benefits-card:nth-child(3) {
-  visibility:visible;
-  transform:scale(1.045);
-  transition:transform var(--pdf-benefits-duration,.36s) cubic-bezier(.2,.7,.25,1);
+  z-index:1; transform:scale(1.045);
 }
 @media(prefers-reduced-motion:reduce){
   .pdf-benefits-card { --pdf-benefits-duration:0s; }
 }
 
+#essay .pdf-direction-page.current .pdf-original { animation:none; }
 @media(prefers-reduced-motion:no-preference){
-  #essay .pdf-direction-page.current .pdf-piece { animation:none; }
   #essay .pdf-direction-page.current .pdf-direction-item {
     animation:pdf-direction-enter .42s cubic-bezier(.2,.7,.25,1) var(--pdf-delay) both;
   }
@@ -1738,14 +1748,25 @@ body.reading>header nav button{padding:.3em .5em}
 
 #essay .pdf-page[data-pdf-page="78"].current .pdf-original,
 #essay .pdf-limits-motion.current .pdf-original { animation:none; }
+#essay .pdf-limits-motion .pdf-original {
+  clip-path:polygon(0 0,100% 0,100% 27.59259%,0 27.59259%,0 86.57407%,100% 86.57407%,100% 100%,0 100%);
+}
+#essay .pdf-limits-motion .pdf-pieces { display:block; }
+#essay .pdf-limits-motion.current .pdf-pieces { animation:none; }
+#essay .pdf-limits-card {
+  width:39.0625%; height:24.35185%;
+  background:var(--card-color); border-radius:1.46667% / 4.18251%;
+}
+.pdf-limits-card > svg {
+  position:absolute; display:block; left:.53333%; top:5.32319%;
+  width:98.93333%; height:89.35361%;
+}
 @media(prefers-reduced-motion:no-preference) {
-  #essay .pdf-limits-motion .pdf-piece { background:rgb(250,249,246); }
-  #essay .pdf-limits-motion.current .pdf-piece { animation:none; }
-  #essay .pdf-limits-motion.current .pdf-piece img {
+  #essay .pdf-limits-motion.current .pdf-limits-card {
     animation:pdf-limits-reveal .55s cubic-bezier(.2,.65,.25,1) var(--pdf-delay) both;
   }
   @keyframes pdf-limits-reveal {
-    from { opacity:0; transform:translateY(min(6px,.36cqw)); }
+    from { opacity:0; transform:translateY(min(4px,.28cqw)); }
     to { opacity:1; transform:none; }
   }
 }
@@ -1914,10 +1935,30 @@ body.reading>header nav button{padding:.3em .5em}
 <section class="leaf problem-page pdf-page pdf-collab-motion" data-pdf-page="72" aria-label="PDF 72페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-072.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true">
   <div class="pdf-piece" style="left:5.72916667%;top:26.85185185%;width:24.47916667%;height:62.50000000%;--pdf-delay:65ms"><div class="pdf-collab-crop"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:408.51063830%;height:160.00000000%;left:-23.40425532%;top:-42.96296296%"></div></div>
   <div class="pdf-piece" style="left:30.46875000%;top:26.85185185%;width:31.25000000%;height:65.27777778%;--pdf-delay:195ms"><div class="pdf-collab-crop"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:320.00000000%;height:153.19148936%;left:-97.50000000%;top:-41.13475177%"></div></div>
-  <div class="pdf-piece pdf-meeting-group" style="left:64.84375000%;top:34.62962963%;width:27.34375000%;height:11.11111111%;--pdf-delay:390ms"><div class="pdf-collab-crop"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:365.71428571%;height:900.00000000%;left:-237.14285714%;top:-295.83333333%"></div></div>
-  <div class="pdf-piece pdf-meeting-group" style="left:64.84375000%;top:45.27777778%;width:27.34375000%;height:13.33333333%;--pdf-delay:520ms"><div class="pdf-collab-crop"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:365.71428571%;height:750.00000000%;left:-237.14285714%;top:-354.16666667%"></div></div>
-  <div class="pdf-piece pdf-meeting-group" style="left:64.84375000%;top:59.62962963%;width:27.34375000%;height:13.14814815%;--pdf-delay:650ms"><div class="pdf-collab-crop"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:365.71428571%;height:760.56338028%;left:-237.14285714%;top:-468.30985915%"></div></div>
-  <div class="pdf-piece pdf-meeting-group" style="left:64.84375000%;top:74.07407407%;width:27.34375000%;height:13.42592593%;--pdf-delay:780ms"><div class="pdf-collab-crop"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:365.71428571%;height:744.82758621%;left:-237.14285714%;top:-566.20689655%"></div></div>
+  <div class="pdf-piece pdf-meeting-group" style="left:66.04166667%;top:33.61111111%;width:21.81666667%;height:8.00740741%;--pdf-delay:390ms">
+    <div class="pdf-collab-crop"><svg width="100%" height="100%" viewBox="0 0 418.88 86.48" preserveAspectRatio="none">
+      <svg x="0" y="8.68" width="24" height="24" viewBox="1268 373 24 24"><image href="assets/slides/page-072.png" width="1920" height="1080"/></svg>
+      <svg x="41" width="377.88" height="86.48" viewBox="1309 363 402 92"><image href="assets/slides/page-072.png" width="1920" height="1080"/></svg>
+    </svg></div>
+  </div>
+  <div class="pdf-piece pdf-meeting-group" style="left:66.04166667%;top:45.83333333%;width:21.81666667%;height:11.40185185%;--pdf-delay:520ms">
+    <div class="pdf-collab-crop"><svg width="100%" height="100%" viewBox="0 0 418.88 123.14" preserveAspectRatio="none">
+      <svg x="0" y="6.80" width="24" height="24" viewBox="1268 526 24 24"><image href="assets/slides/page-072.png" width="1920" height="1080"/></svg>
+      <svg x="41" width="377.88" height="123.14" viewBox="1309 518 402 131"><image href="assets/slides/page-072.png" width="1920" height="1080"/></svg>
+    </svg></div>
+  </div>
+  <div class="pdf-piece pdf-meeting-group" style="left:66.04166667%;top:61.48148148%;width:21.81666667%;height:11.40185185%;--pdf-delay:650ms">
+    <div class="pdf-collab-crop"><svg width="100%" height="100%" viewBox="0 0 418.88 123.14" preserveAspectRatio="none">
+      <svg x="0" y="6.80" width="24" height="24" viewBox="1268 680 24 24"><image href="assets/slides/page-072.png" width="1920" height="1080"/></svg>
+      <svg x="41" width="377.88" height="123.14" viewBox="1309 672 402 131"><image href="assets/slides/page-072.png" width="1920" height="1080"/></svg>
+    </svg></div>
+  </div>
+  <div class="pdf-piece pdf-meeting-group" style="left:66.04166667%;top:77.12962963%;width:21.81666667%;height:11.40185185%;--pdf-delay:780ms">
+    <div class="pdf-collab-crop"><svg width="100%" height="100%" viewBox="0 0 418.88 123.14" preserveAspectRatio="none">
+      <svg x="0" y="6.80" width="24" height="24" viewBox="1268 834 24 24"><image href="assets/slides/page-072.png" width="1920" height="1080"/></svg>
+      <svg x="41" width="377.88" height="123.14" viewBox="1309 826 402 131"><image href="assets/slides/page-072.png" width="1920" height="1080"/></svg>
+    </svg></div>
+  </div>
 </div></div></section>
 <section class="leaf problem-page pdf-page pdf-collab-motion" data-pdf-page="73" aria-label="PDF 73페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-073.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true">
   <div class="pdf-piece pdf-collab-alerts" style="left:4.06250000%;top:30.18518519%;width:45.93750000%;height:56.57407407%;--pdf-delay:65ms"><div class="pdf-collab-crop"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:217.68707483%;height:176.75941080%;left:-8.84353741%;top:-53.35515548%"></div></div>
@@ -1950,26 +1991,33 @@ body.reading>header nav button{padding:.3em .5em}
 <template id="finale-section-content">
 <section class="leaf problem-page pdf-page pdf-results" data-pdf-page="78" aria-label="PDF 78페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><svg class="pdf-original" viewBox="0 0 1920 1080" role="img" aria-label="프로젝트 성과">
   <defs>
-    <image id="pdf-results-source" href="assets/slides/page-078.png" width="1920" height="1080"/>
     <g id="pdf-results-shapes-service">
-      <path d="M710.08 465.77A265 265 0 0 1 957.49 286.02L957.49 452.56A98.5 98.5 0 0 0 868.46 517.25Z"/>
-      <path d="M964.51 286.02A265 265 0 0 1 1211.92 465.77L1053.54 517.25A98.5 98.5 0 0 0 964.51 452.56Z"/>
+      <path d="M710.08 465.77A265 265 0 0 1 957.49 286.02L957.49 482.14A68.95 68.95 0 0 0 896.59 526.39Z"/>
+      <path d="M964.51 286.02A265 265 0 0 1 1211.92 465.77L1025.41 526.39A68.95 68.95 0 0 0 964.51 482.14Z"/>
     </g>
     <g id="pdf-results-shapes-technical">
-      <path d="M1214.09 472.46A265 265 0 0 1 1119.59 763.30L1021.70 628.58A98.5 98.5 0 0 0 1055.70 523.92Z"/>
-      <path d="M1113.91 767.44A265 265 0 0 1 808.09 767.44L905.98 632.70A98.5 98.5 0 0 0 1016.02 632.70Z"/>
-      <path d="M802.41 763.30A265 265 0 0 1 707.91 472.46L866.30 523.92A98.5 98.5 0 0 0 900.30 628.58Z"/>
+      <path d="M1214.09 472.46A265 265 0 0 1 1119.59 763.30L1004.31 604.65A68.95 68.95 0 0 0 1027.57 533.06Z"/>
+      <path d="M1113.91 767.44A265 265 0 0 1 808.09 767.44L923.36 608.77A68.95 68.95 0 0 0 998.64 608.77Z"/>
+      <path d="M802.41 763.30A265 265 0 0 1 707.91 472.46L894.43 533.06A68.95 68.95 0 0 0 917.69 604.65Z"/>
+    </g>
+    <mask id="pdf-results-extension" maskUnits="userSpaceOnUse" x="859" y="449" width="204" height="204"><circle cx="961" cy="551" r="101" fill="white"/></mask>
+    <g id="pdf-results-source">
+      <image href="assets/slides/page-078.png" width="1920" height="1080"/>
+      <g mask="url(#pdf-results-extension)">
+        <circle cx="961" cy="551" r="102" fill="#f9f8f7"/>
+        <use href="#pdf-results-shapes-service" fill="#b8cddb"/>
+        <use href="#pdf-results-shapes-technical" fill="#d7e7e1"/>
+      </g>
     </g>
     <clipPath id="pdf-results-base">
       <rect width="1920" height="260"/>
-      <rect x="896" y="516" width="130" height="70"/>
       <rect y="997" width="1920" height="83"/>
     </clipPath>
     <clipPath id="pdf-results-upper">
-      <path d="M0 260H1920V470H1214L1053 521H869L709 470H0Z"/>
+      <path d="M0 260H1920V470H1214L1027 529H895L709 470H0Z"/>
     </clipPath>
     <clipPath id="pdf-results-lower">
-      <path clip-rule="evenodd" d="M0 470H709L869 521H1053L1214 470H1920V997H0Z M1059 551A98 98 0 1 0 863 551A98 98 0 1 0 1059 551Z"/>
+      <path clip-rule="evenodd" d="M0 470H709L895 529H1027L1214 470H1920V997H0Z M1029.95 551A68.95 68.95 0 1 0 892.05 551A68.95 68.95 0 1 0 1029.95 551Z"/>
     </clipPath>
   </defs>
   <use href="#pdf-results-source" clip-path="url(#pdf-results-base)"/>
@@ -1978,25 +2026,69 @@ body.reading>header nav button{padding:.3em .5em}
   <g class="pdf-results-stage pdf-results-service"><use href="#pdf-results-source" clip-path="url(#pdf-results-upper)"/></g>
   <g class="pdf-results-stage pdf-results-technical"><use href="#pdf-results-source" clip-path="url(#pdf-results-lower)"/></g>
   <use class="pdf-results-full" href="#pdf-results-source"/>
+  <circle cx="961" cy="551" r="68.95" fill="#faf9f6"/>
 </svg></div></section>
 <section class="leaf problem-page pdf-page pdf-benefits-page" data-pdf-page="79" aria-label="PDF 79페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-079.png" alt="" loading="lazy"><div class="pdf-benefits-cards" aria-hidden="true">
-  <div class="pdf-piece pdf-benefits-card" style="left:4.791666667%;top:29.074074074%;width:29.583333333%;height:54.444444444%"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:338.028169014%;height:183.673469388%;left:-16.197183099%;top:-53.401360544%"></div>
-  <div class="pdf-piece pdf-benefits-card" style="left:35.208333333%;top:29.351851852%;width:29.583333333%;height:54.444444444%"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:338.028169014%;height:183.673469388%;left:-119.014084507%;top:-53.911564626%"></div>
-  <div class="pdf-piece pdf-benefits-card" style="left:65.625000000%;top:29.351851852%;width:29.583333333%;height:54.444444444%"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:338.028169014%;height:183.673469388%;left:-221.830985915%;top:-53.911564626%"></div>
+  <div class="pdf-piece pdf-benefits-card" style="left:6.09375000%;--card-color:#dbe6ef">
+    <svg viewBox="124 344 504 463"><image href="assets/slides/page-079.png" width="1920" height="1080"/></svg>
+  </div>
+  <div class="pdf-piece pdf-benefits-card" style="left:36.51041667%;--card-color:#e8eff6">
+    <svg viewBox="708 344 504 463"><image href="assets/slides/page-079.png" width="1920" height="1080"/></svg>
+  </div>
+  <div class="pdf-piece pdf-benefits-card" style="left:66.92708333%;--card-color:#eee8df">
+    <svg viewBox="1292 344 504 463"><image href="assets/slides/page-079.png" width="1920" height="1080"/></svg>
+  </div>
 </div><span class="team-zoom-status pdf-outcome-status" aria-live="polite"></span></div></section>
 <section class="leaf problem-page pdf-page pdf-limits-motion" data-pdf-page="80" aria-label="PDF 80페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-080.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true">
-  <div class="pdf-piece" style="left:5.31250000%;top:26.38888889%;width:43.22916667%;height:28.88888889%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:231.32530120%;height:346.15384615%;left:-12.28915663%;top:-91.34615385%"></div>
-  <div class="pdf-piece" style="left:51.56250000%;top:26.38888889%;width:43.12500000%;height:28.88888889%;--pdf-delay:240ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:231.88405797%;height:346.15384615%;left:-119.56521739%;top:-91.34615385%"></div>
-  <div class="pdf-piece" style="left:5.31250000%;top:59.07407407%;width:43.22916667%;height:28.88888889%;--pdf-delay:415ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:231.32530120%;height:346.15384615%;left:-12.28915663%;top:-204.48717949%"></div>
-  <div class="pdf-piece" style="left:51.56250000%;top:59.07407407%;width:43.12500000%;height:28.88888889%;--pdf-delay:590ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:231.88405797%;height:346.15384615%;left:-119.56521739%;top:-204.48717949%"></div>
+  <div class="pdf-piece pdf-limits-card" style="left:7.29166667%;top:28.51851852%;--card-color:#dfe4e7;--pdf-delay:65ms">
+    <svg viewBox="162 322 742 235"><image href="assets/slides/page-080.png" width="1920" height="1080"/></svg>
+  </div>
+  <div class="pdf-piece pdf-limits-card" style="left:53.64583333%;top:28.51851852%;--card-color:#eae0d1;--pdf-delay:240ms">
+    <svg viewBox="1016 322 742 235"><image href="assets/slides/page-080.png" width="1920" height="1080"/></svg>
+  </div>
+  <div class="pdf-piece pdf-limits-card" style="left:7.29166667%;top:61.29629630%;--card-color:#e9edef;--pdf-delay:415ms">
+    <svg viewBox="168 676 742 235"><image href="assets/slides/page-080.png" width="1920" height="1080"/></svg>
+  </div>
+  <div class="pdf-piece pdf-limits-card" style="left:53.64583333%;top:61.29629630%;--card-color:#f0e8dc;--pdf-delay:590ms">
+    <svg viewBox="1054 676 742 235"><image href="assets/slides/page-080.png" width="1920" height="1080"/></svg>
+  </div>
 </div></div></section>
-<section class="leaf problem-page pdf-page pdf-direction-page" data-pdf-page="81" aria-label="PDF 81페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-081.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true">
-  <div class="pdf-piece" style="left:0.000000000%;top:0.000000000%;width:100.000000000%;height:37.037037037%"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:100.000000000%;height:270.000000000%;left:0.000000000%;top:0.000000000%"></div>
-  <div class="pdf-piece" style="left:0.000000000%;top:71.759259259%;width:100.000000000%;height:28.240740741%"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:100.000000000%;height:354.098360656%;left:0.000000000%;top:-254.098360656%"></div>
-  <div class="pdf-piece pdf-direction-item" style="left:5.00000000%;top:37.03703704%;width:29.68750000%;height:34.72222222%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:336.84210526%;height:288.00000000%;left:-16.84210526%;top:-106.66666667%"></div>
-  <div class="pdf-piece pdf-direction-item" style="left:35.93750000%;top:37.03703704%;width:28.17708333%;height:34.72222222%;--pdf-delay:165ms"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:354.89833641%;height:288.00000000%;left:-127.54158965%;top:-106.66666667%"></div>
-  <div class="pdf-piece pdf-direction-item" style="left:64.84375000%;top:37.03703704%;width:30.52083333%;height:34.72222222%;--pdf-delay:330ms"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:327.64505119%;height:288.00000000%;left:-212.45733788%;top:-106.66666667%"></div>
-</div></div></section>
+<section class="leaf problem-page pdf-page pdf-direction-page" data-pdf-page="81" aria-label="PDF 81페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><svg class="pdf-original" viewBox="0 0 1920 1080" role="img" aria-label="향후 발전 방향">
+  <defs>
+    <clipPath id="pdf-direction-artwork">
+      <rect width="1920" height="520"/>
+      <rect y="770" width="1920" height="310"/>
+    </clipPath>
+    <g id="pdf-direction-source">
+      <image href="assets/slides/page-081.png" width="1920" height="1080" clip-path="url(#pdf-direction-artwork)"/>
+      <g font-family="P, sans-serif">
+        <text transform="translate(230.91 573.79) scale(1.0297 1.0513)" font-size="44" font-weight="600" fill="#293f56">민원·분쟁 데이터</text>
+        <text transform="translate(113.95 644.43) scale(1.0477 1.0811)" font-size="38" font-weight="400" fill="#4b5967">금융회사 내부 민원, 분쟁 데이터로</text>
+        <text transform="translate(131.96 695.91) scale(1.0429 1.0294)" font-size="38" font-weight="400" fill="#4b5967">카드와 대출 등 상품별 오해 반영</text>
+        <text transform="translate(223.00 757.10) scale(1.0095 0.9677)" font-size="34" font-weight="500" fill="#577a9e">금융회사와 데이터 협력</text>
+        <text transform="translate(794.00 573.79) scale(1.0243 1.0513)" font-size="44" font-weight="600" fill="#293f56">실제 소비자와 비교</text>
+        <text transform="translate(716.96 643.82) scale(1.0448 1.0606)" font-size="38" font-weight="400" fill="#4b5967">동일한 설명서와 질문 응답 비교</text>
+        <text transform="translate(773.96 695.91) scale(1.0448 1.0294)" font-size="38" font-weight="400" fill="#4b5967">정답률과 오해 패턴 확인</text>
+        <text transform="translate(795.00 757.10) scale(1.0102 0.9677)" font-size="34" font-weight="500" fill="#577a9e">실험 결과 활용 범위 판단</text>
+        <text transform="translate(1388.00 573.90) scale(1.0251 1.0250)" font-size="44" font-weight="600" fill="#293f56">실무 적용 후 검증</text>
+        <text transform="translate(1292.96 643.91) scale(1.0429 1.0294)" font-size="38" font-weight="400" fill="#4b5967">기존 검수 절차와 필요 정보 확인</text>
+        <text transform="translate(1269.96 695.91) scale(1.0445 1.0294)" font-size="38" font-weight="400" fill="#4b5967">적용 후 검수 시간과 민원 감소 측정</text>
+        <text transform="translate(1364.00 758.00) scale(1.0122 1.0000)" font-size="34" font-weight="500" fill="#577a9e">보험사 담당자의 실무 검증</text>
+      </g>
+    </g>
+    <clipPath id="pdf-direction-static">
+      <rect width="1920" height="400"/>
+      <rect y="775" width="1920" height="305"/>
+    </clipPath>
+    <clipPath id="pdf-direction-first"><rect x="96" y="400" width="570" height="375"/></clipPath>
+    <clipPath id="pdf-direction-second"><rect x="690" y="400" width="541" height="375"/></clipPath>
+    <clipPath id="pdf-direction-third"><rect x="1245" y="400" width="586" height="375"/></clipPath>
+  </defs>
+  <use href="#pdf-direction-source" clip-path="url(#pdf-direction-static)"/>
+  <use class="pdf-direction-item" href="#pdf-direction-source" clip-path="url(#pdf-direction-first)" style="--pdf-delay:0ms"/>
+  <use class="pdf-direction-item" href="#pdf-direction-source" clip-path="url(#pdf-direction-second)" style="--pdf-delay:165ms"/>
+  <use class="pdf-direction-item" href="#pdf-direction-source" clip-path="url(#pdf-direction-third)" style="--pdf-delay:330ms"/>
+</svg></div></section>
 <section class="leaf problem-page pdf-page" data-pdf-page="82" aria-label="PDF 82페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-082.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:80.83333333333333%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-082.png" alt="" style="width:100%;height:123.71134020618557%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:80.83333333333333%;width:100%;height:10.925925925925926%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-082.png" alt="" style="width:100%;height:915.2542372881356%;left:0%;top:-739.8305084745762%"></div><div class="pdf-piece" style="left:0%;top:91.75925925925927%;width:100%;height:8.24074074074074%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-082.png" alt="" style="width:100%;height:1213.4831460674159%;left:0%;top:-1113.4831460674159%"></div></div><svg class="pdf-mascot-scene" viewBox="0 0 1920 1080" role="img" aria-label="SONA 로봇이 설명서를 가리키고 읽으며 사람들에게 설명합니다"><defs><clipPath id="mascot-background-patch"><path d="M1204 594H1260V424L1298 397H1392V348H1461V397H1538L1545 737H1204Z"/></clipPath></defs><image href="assets/mascot/sona-teaching-clean-plate.png" width="1920" height="1080" preserveAspectRatio="none" clip-path="url(#mascot-background-patch)"/><foreignObject x="1070" y="349" width="607" height="405"><div xmlns="http://www.w3.org/1999/xhtml" class="sona-presenter" aria-hidden="true"><span class="mascot-pose pose-point"></span><span class="mascot-pose pose-read"></span><span class="mascot-pose pose-explain"></span><span class="mascot-pose pose-nod"></span></div></foreignObject></svg></div></section>
 <section class="leaf problem-page pdf-page" data-pdf-page="83" aria-label="PDF 83페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-083.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:7.685185185185185%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-083.png" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:7.685185185185185%;width:100%;height:15.925925925925927%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-083.png" alt="" style="width:100%;height:627.906976744186%;left:0%;top:-48.25581395348837%"></div><div class="pdf-piece" style="left:0%;top:23.61111111111111%;width:100%;height:30.555555555555557%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-083.png" alt="" style="width:100%;height:327.27272727272725%;left:0%;top:-77.27272727272727%"></div><div class="pdf-piece" style="left:0%;top:54.166666666666664%;width:100%;height:23.333333333333332%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-083.png" alt="" style="width:100%;height:428.5714285714286%;left:0%;top:-232.14285714285717%"></div><div class="pdf-piece" style="left:0%;top:77.5%;width:100%;height:22.5%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-083.png" alt="" style="width:100%;height:444.44444444444446%;left:0%;top:-344.44444444444446%"></div></div></div></section><nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template>
 
@@ -7019,11 +7111,26 @@ THE SOFTWARE.
       "value": 62937,
       "size": 94,
       "decimals": 0,
-      "color": "#415f7a",
+      "color": "#445e78",
       "suffix": "건",
       "comma": true,
       "background": "rgb(212,221,227)",
-      "textY": 81
+      "textY": 81.8,
+      "textX": 4.9,
+      "textScale": [
+        1.014,
+        1.011
+      ],
+      "weight": 625,
+      "digitSlots": [
+        2,
+        65,
+        121,
+        147,
+        211,
+        270,
+        326
+      ]
     },
     {
       "type": "count",
@@ -7036,41 +7143,81 @@ THE SOFTWARE.
       "value": 49,
       "size": 78,
       "decimals": 0,
-      "color": "#2b68a8",
+      "color": "#2866a3",
       "suffix": "%",
-      "background": "rgb(231,237,242)"
+      "background": "rgb(231,237,242)",
+      "textX": 8.0,
+      "textY": 69.9,
+      "textScale": [
+        1.008,
+        1.068
+      ],
+      "weight": 650,
+      "digitSlots": [
+        6,
+        63,
+        118
+      ]
     },
     {
       "type": "count",
       "box": [
         170,
         779,
-        160,
+        168,
         47
       ],
       "value": 19.6,
       "size": 44,
       "decimals": 1,
-      "color": "#415f7a",
+      "color": "#445e78",
       "prefix": "+",
       "suffix": "%",
-      "background": "rgb(255,255,255)"
+      "background": "rgb(255,255,255)",
+      "textX": 0.9,
+      "textY": 40.9,
+      "textScale": [
+        1.047,
+        1.061
+      ],
+      "weight": 650,
+      "digitSlots": [
+        30,
+        50,
+        83,
+        96,
+        127
+      ]
     },
     {
       "type": "count",
       "box": [
         537,
         779,
-        160,
+        168,
         47
       ],
       "value": 12,
       "size": 44,
       "decimals": 1,
-      "color": "#415f7a",
+      "color": "#445e78",
       "prefix": "+",
       "suffix": "%",
-      "background": "rgb(255,255,255)"
+      "background": "rgb(255,255,255)",
+      "textX": 1.9,
+      "textY": 41.0,
+      "textScale": [
+        1.034,
+        1.029
+      ],
+      "weight": 675,
+      "digitSlots": [
+        30,
+        52,
+        83,
+        96,
+        127
+      ]
     },
     {
       "type": "donut",
@@ -7603,10 +7750,17 @@ THE SOFTWARE.
       "value": 13,
       "size": 56,
       "decimals": 0,
-      "color": "#415f7a",
+      "color": "#536675",
       "prefix": "약 ",
       "suffix": "분",
-      "background": "rgb(233,239,243)"
+      "background": "rgb(233,239,243)",
+      "textX": 5.1,
+      "textY": 51.4,
+      "textScale": [
+        0.935,
+        0.92
+      ],
+      "weight": 650
     },
     {
       "type": "count",
@@ -7619,10 +7773,17 @@ THE SOFTWARE.
       "value": 3,
       "size": 56,
       "decimals": 0,
-      "color": "#415f7a",
+      "color": "#445e78",
       "prefix": "약 ",
       "suffix": "분",
-      "background": "rgb(233,239,243)"
+      "background": "rgb(233,239,243)",
+      "textX": 3.0,
+      "textY": 54.8,
+      "textScale": [
+        1.048,
+        1.04
+      ],
+      "weight": 650
     },
     {
       "type": "bar",
@@ -7657,11 +7818,15 @@ THE SOFTWARE.
       "value": 780,
       "size": 39,
       "decimals": 0,
-      "color": "#161a1d",
-      "weight": 750,
+      "color": "#000000",
       "background": "rgb(250,249,246)",
-      "textX": 3,
-      "textY": 36
+      "textX": 10.2,
+      "textY": 35.2,
+      "textScale": [
+        0.805,
+        0.759
+      ],
+      "weight": 650
     },
     {
       "type": "count",
@@ -7674,11 +7839,15 @@ THE SOFTWARE.
       "value": 190,
       "size": 39,
       "decimals": 0,
-      "color": "#161a1d",
-      "weight": 750,
+      "color": "#000000",
       "background": "rgb(250,249,246)",
-      "textX": 3,
-      "textY": 36
+      "textX": 10.2,
+      "textY": 34.2,
+      "textScale": [
+        0.786,
+        0.793
+      ],
+      "weight": 675
     }
   ],
   "63": [
@@ -7693,10 +7862,17 @@ THE SOFTWARE.
       "value": 5,
       "size": 56,
       "decimals": 0,
-      "color": "#415f7a",
+      "color": "#536675",
       "prefix": "약 ",
       "suffix": "분",
-      "background": "rgb(233,239,243)"
+      "background": "rgb(233,239,243)",
+      "textX": 0.1,
+      "textY": 51.4,
+      "textScale": [
+        0.935,
+        0.92
+      ],
+      "weight": 650
     },
     {
       "type": "count",
@@ -7709,10 +7885,17 @@ THE SOFTWARE.
       "value": 2,
       "size": 56,
       "decimals": 0,
-      "color": "#415f7a",
+      "color": "#445e78",
       "prefix": "약 ",
       "suffix": "분",
-      "background": "rgb(233,239,243)"
+      "background": "rgb(233,239,243)",
+      "textX": 3.0,
+      "textY": 54.8,
+      "textScale": [
+        1.046,
+        1.04
+      ],
+      "weight": 650
     },
     {
       "type": "bar",
@@ -7747,11 +7930,14 @@ THE SOFTWARE.
       "value": 333,
       "size": 39,
       "decimals": 0,
-      "color": "#161a1d",
-      "weight": 750,
+      "color": "#000000",
       "background": "rgb(250,249,246)",
-      "textX": 3,
-      "textY": 36
+      "textX": 10.2,
+      "textY": 34.2,
+      "textScale": [
+        0.769,
+        0.759
+      ]
     },
     {
       "type": "count",
@@ -7764,11 +7950,15 @@ THE SOFTWARE.
       "value": 120,
       "size": 39,
       "decimals": 0,
-      "color": "#161a1d",
-      "weight": 750,
+      "color": "#000000",
       "background": "rgb(250,249,246)",
-      "textX": 3,
-      "textY": 36
+      "textX": 10.2,
+      "textY": 34.2,
+      "textScale": [
+        0.785,
+        0.759
+      ],
+      "weight": 675
     }
   ],
   "66": [
@@ -7776,8 +7966,8 @@ THE SOFTWARE.
       "type": "count",
       "size": 36,
       "decimals": 0,
-      "color": "#2b638c",
-      "textY": 30,
+      "color": "#265a87",
+      "textY": 30.9,
       "delay": 0,
       "box": [
         1460,
@@ -7790,8 +7980,18 @@ THE SOFTWARE.
       "from": 0,
       "scramble": true,
       "duration": 2400,
-      "textX": 3,
-      "backgroundWidth": 76
+      "textX": 5.9,
+      "textScale": [
+        1.065,
+        1.111
+      ],
+      "weight": 850,
+      "backgroundBox": [
+        5,
+        1,
+        69,
+        33
+      ]
     },
     {
       "type": "row",
@@ -8004,11 +8204,21 @@ THE SOFTWARE.
       "value": 556,
       "size": 36,
       "decimals": 0,
-      "color": "#415f7a",
+      "color": "#265a87",
       "background": "rgb(247,224,161)",
-      "textX": 3,
-      "textY": 33,
-      "backgroundWidth": 85
+      "textX": 5.0,
+      "textY": 34.9,
+      "textScale": [
+        1.049,
+        1.111
+      ],
+      "weight": 900,
+      "backgroundBox": [
+        4,
+        5,
+        76,
+        34
+      ]
     },
     {
       "type": "row",
@@ -8122,12 +8332,21 @@ THE SOFTWARE.
       "value": 228,
       "size": 35,
       "decimals": 0,
-      "color": "#415f7a",
+      "color": "#265a87",
       "background": "rgb(247,224,161)",
-      "backgroundWidth": 77,
-      "textY": 31,
-      "radius": 3,
-      "textX": 2
+      "textY": 33.9,
+      "textX": 1.9,
+      "textScale": [
+        1.068,
+        1.115
+      ],
+      "weight": 850,
+      "backgroundBox": [
+        1,
+        5,
+        73,
+        31
+      ]
     },
     {
       "type": "row",
@@ -8219,14 +8438,22 @@ THE SOFTWARE.
       "value": 63,
       "size": 38,
       "decimals": 0,
-      "color": "#2b638c",
+      "color": "#265a87",
       "background": "rgb(247,224,161)",
-      "textY": 30,
-      "textX": 1,
-      "fitWidth": true,
-      "radius": 3,
+      "textY": 29.0,
+      "textX": 1.1,
       "delay": 0,
-      "backgroundWidth": 49
+      "textScale": [
+        0.934,
+        0.966
+      ],
+      "weight": 900,
+      "backgroundBox": [
+        0,
+        1,
+        48,
+        31
+      ]
     },
     {
       "type": "count",
@@ -8239,14 +8466,22 @@ THE SOFTWARE.
       "value": 10,
       "size": 38,
       "decimals": 0,
-      "color": "#2b638c",
+      "color": "#265a87",
       "delay": 0,
       "background": "rgb(247,224,161)",
-      "textY": 30,
-      "textX": 1,
-      "fitWidth": true,
-      "radius": 3,
-      "backgroundWidth": 49
+      "textY": 30.0,
+      "textX": 6.1,
+      "textScale": [
+        0.92,
+        0.966
+      ],
+      "weight": 850,
+      "backgroundBox": [
+        5,
+        1,
+        43,
+        32
+      ]
     }
   ]
 }
@@ -8263,6 +8498,51 @@ THE SOFTWARE.
  const percent=(n,base)=>n/base*100+'%';
  function svgElement(tag,attrs){const node=document.createElementNS(svgNS,tag);for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);return node}
  function format(e,n){return (e.prefix||'')+(e.comma?n.toLocaleString('en-US',{maximumFractionDigits:0}):n.toFixed(e.decimals||0))+(e.suffix||'')}
+ // Replace individual changing glyphs in place. Unchanged digits, signs and
+ // units stay visible in the source artwork, including at the final value.
+ function mountDigitSlots(node,e,src){
+  const [pageX,pageY,w,h]=e.box;
+  const svg=svgElement('svg',{viewBox:`0 0 ${w} ${h}`,preserveAspectRatio:'none'});
+  const digits=value=>format(e,value).slice(e.prefix?.length||0);
+  const original=digits(e.value),bounds=[...e.digitSlots,w];
+  const backgrounds=svgElement('g',{}),glyphs=svgElement('g',{});
+  const slots=bounds.slice(0,-1).map((left,i)=>{
+   const width=bounds[i+1]-left,center=left+width/2;
+   const rect=svgElement('rect',{x:left,width,height:h,fill:e.background});
+   const crop=svgElement('svg',{y:0,height:h});
+   crop.append(svgElement('image',{href:src,width:1920,height:1080}));
+   const text=svgElement('text',{'text-anchor':'middle',fill:e.color,'font-size':e.size,
+    'font-weight':e.weight,'font-family':'P, sans-serif'});
+   backgrounds.append(rect);glyphs.append(crop,text);
+   return {center,rect,crop,text};
+  });
+  svg.append(backgrounds,glyphs);node.append(svg);
+  let previous='';
+  node._counter={e,delay:e.delay??0,update(value){
+   const number=digits(value);
+   if(number===previous)return;
+   const missing=original.length-number.length;
+   const label=number.padStart(original.length);
+   const shift=bounds[missing]-bounds[0];
+   node.dataset.counterValue=format(e,value);
+   slots.forEach(({center,rect,crop,text},i)=>{
+    const digit=label[i],x=center-shift;
+    const replace=missing>0||digit!==original[i];
+    const donor=original.indexOf(digit);
+    rect.style.visibility=replace?'visible':'hidden';
+    crop.style.visibility=replace&&donor>=0?'visible':'hidden';
+    text.textContent=replace&&donor<0?digit:'';
+    text.setAttribute('transform',`translate(${x} ${e.textY}) scale(${e.textScale.join(' ')})`);
+    if(replace&&donor>=0){
+     const left=bounds[donor],width=bounds[donor+1]-left;
+     crop.setAttribute('x',x-width/2);
+     crop.setAttribute('width',width);
+     crop.setAttribute('viewBox',`${pageX+left} ${pageY} ${width} ${h}`);
+    }
+   });
+   previous=number;
+  }};
+ }
  function mount(page){
   const effects=config[page.dataset.pdfPage];if(!effects)return null;
   const entranceDelay=['7','61','63','66','67','68','69'].includes(page.dataset.pdfPage)?0:1000;
@@ -8272,35 +8552,62 @@ THE SOFTWARE.
   for(const e of effects){
    const [x,y,w,h]=e.box,node=document.createElement('div');node.className='pdf-data-item pdf-data-'+e.type;
    node.style.cssText=`left:${percent(x,1920)};top:${percent(y,1080)};width:${percent(w,1920)};height:${percent(h,1080)};--data-delay:${entranceDelay+(e.delay||0)}ms;--data-bg:${e.background}`;
-   if(e.type==='count'){
+   if(e.digitSlots){
+    mountDigitSlots(node,e,src);
+   }else if(e.type==='count'){
     const svg=svgElement('svg',{viewBox:`0 0 ${w} ${h}`,preserveAspectRatio:'none'});
-    svg.append(svgElement('rect',{width:e.backgroundWidth??w,height:h,rx:e.radius||0,fill:e.background}));
-    const text=svgElement('text',{x:e.textX||0,y:e.textY??h*.81,fill:e.color,'font-size':e.size,'font-weight':e.weight||700,'font-family':'P, sans-serif'});
+    const [bgX,bgY,bgW,bgH]=e.backgroundBox??[0,0,e.backgroundWidth??w,h];
+    svg.append(svgElement('rect',{x:bgX,y:bgY,width:bgW,height:bgH,rx:e.radius||0,fill:e.background}));
+    const textX=e.textX??0,textY=e.textY??h*.81;
+    const text=svgElement('text',{x:e.textScale?0:textX,y:e.textScale?0:textY,fill:e.color,'font-size':e.size,'font-weight':e.weight||700,'font-family':'P, sans-serif'});
+    if(e.textScale)text.setAttribute('transform',`translate(${textX} ${textY}) scale(${e.textScale.join(' ')})`);
     const bar=waitsForMetricsStep(page)?effects.find(effect=>effect.type==='bar'&&effect.box[1]>=y&&effect.box[1]<y+h):null;
     if(bar){
-     node.classList.add('pdf-data-bar-number');
-     node.style.setProperty('--bar-label-shift',`${-bar.box[2]}px`);
+     if(!e.textScale){
+      node.classList.add('pdf-data-bar-number');
+      node.style.setProperty('--bar-label-shift',`${-bar.box[2]}px`);
+     }
      node.style.setProperty('--data-delay',`${entranceDelay+(bar.delay||0)}ms`);
     }
-    // Keep the original font size as the counter gains digits.
-    text.textContent=format(e,preparesCounters(page)||waitsForMetricsStep(page)?(e.from||0):e.value);svg.append(text);node.append(svg);node._counter={text,e,delay:bar?.delay??e.delay??0};
+    svg.append(text);node.append(svg);
+    node._counter={text,e,delay:bar?.delay??e.delay??0,originalValue:format(e,e.value)};
+    setCounterValue(node,preparesCounters(page)||waitsForMetricsStep(page)?(e.from||0):e.value);
    }else if(e.type==='bar'){
     const crop=document.createElement('div');crop.className='pdf-data-bar-crop';const img=new Image();img.src=src;img.alt='';
     img.style.cssText=`width:${1920/w*100}%;height:${1080/h*100}%;left:${-x/w*100}%;top:${-y/h*100}%`;
     crop.append(img);node.append(crop);
    }else if(e.type==='donut'){
+    // Reveal the source chart through the existing sweep. The neutral artwork
+    // contains the same label pixels, recolored only behind the left label.
     const svg=svgElement('svg',{viewBox:'0 0 314 314'});
-    svg.append(svgElement('rect',{width:314,height:314,fill:e.background}));
-    svg.append(svgElement('circle',{cx:157,cy:157,r:110,fill:'none',stroke:'#bfc8cf','stroke-width':94}));
-    svg.append(svgElement('circle',{class:'pdf-data-ring',cx:157,cy:157,r:110,fill:'none',stroke:'#2b68a8','stroke-width':94,pathLength:100,'stroke-dasharray':'49 100',transform:'translate(314 0) scale(-1 1) rotate(-90 157 157)'}));
-    for(const [x,fill,label] of [[43,'white','49'],[273,'#263b4a','51']]){const text=svgElement('text',{x,y:164,fill,'text-anchor':'middle','font-size':26,'font-family':'P, sans-serif'});text.textContent=label;svg.append(text)}node.append(svg);
+    const maskId='complaints-donut-reveal';
+    const mask=svgElement('mask',{id:maskId,maskUnits:'userSpaceOnUse',x:0,y:0,width:314,height:314});
+    mask.append(svgElement('rect',{width:157,height:314,fill:'white'}));
+    mask.append(svgElement('circle',{class:'pdf-data-ring',cx:157,cy:157,r:115,fill:'none',
+     stroke:'black','stroke-width':112,pathLength:100,'stroke-dasharray':'49 100',
+     transform:'translate(314 0) scale(-1 1) rotate(-90 157 157)'}));
+    svg.append(mask,svgElement('image',{href:src.replace('.png','-donut-neutral.png'),
+     width:314,height:314,mask:`url(#${maskId})`}));
+    node.append(svg);
    }
    layer.append(node);
   }
   page.querySelector('.pdf-frame').append(layer);return layer;
  }
+ function setCounterValue(node,value){
+  const {text,e,originalValue,update}=node._counter;
+  if(update){update(value);return}
+  const label=format(e,value);
+  if(text.textContent!==label)text.textContent=label;
+  // Use the original pixels as soon as the displayed value matches the slide.
+  // This keeps the settled frame exact without a second change after rounding.
+  if(e.textScale)node.style.visibility=label===originalValue?'hidden':'';
+ }
  function resetMetrics(layer){
-  for(const node of layer.children){node.style.visibility='';if(node._counter)node._counter.text.textContent=format(node._counter.e,node._counter.e.from||0);}
+  for(const node of layer.children){
+   node.style.visibility='';
+   if(node._counter)setCounterValue(node,node._counter.e.from||0);
+  }
  }
  function playMetrics(page,layer){
   const run=generation;
@@ -8313,11 +8620,18 @@ THE SOFTWARE.
    if(waitForArrival&&counterStart===null&&elapsed>=1250&&now-lastScroll>=150)counterStart=now;
    const counterElapsed=waitForArrival?(counterStart===null?0:now-counterStart):elapsed-entranceDelay;
    for(const node of layer.children){if(node.classList.contains('pdf-data-donut')&&counterElapsed>=1450)node.style.visibility='hidden';
-    if(!node._counter)continue;const {text,e,delay}=node._counter,p=Math.max(0,Math.min(1,(counterElapsed-delay)/(e.duration||1450))),ease=1-Math.pow(1-p,3),from=e.from||0;
+    if(!node._counter)continue;const {e,delay}=node._counter,p=Math.max(0,Math.min(1,(counterElapsed-delay)/(e.duration||1450))),ease=1-Math.pow(1-p,3),from=e.from||0;
     if(e.scramble&&p>0&&p<1){
-     if(!node._lastShuffle||now-node._lastShuffle>=60){const progress=Math.max(0,Math.min(1,ease+(Math.random()-.5)*.08*(1-p)));text.textContent=format(e,from+(e.value-from)*progress);node._lastShuffle=now}
-    }else{text.textContent=format(e,p===1?e.value:from+(e.value-from)*ease);node._lastShuffle=0}
-    if(p===1)node.style.visibility='hidden';
+     if(!node._lastShuffle||now-node._lastShuffle>=60){
+      const progress=Math.max(0,Math.min(1,ease+(Math.random()-.5)*.08*(1-p)));
+      const value=from+(e.value-from)*progress;
+      // A scrambled frame must not reveal the original before the run is complete.
+      const reachesOriginal=e.textScale&&format(e,value)===node._counter.originalValue;
+      setCounterValue(node,reachesOriginal?e.value-Math.sign(e.value-from)*10**-(e.decimals||0):value);
+      node._lastShuffle=now;
+     }
+    }else{setCounterValue(node,p===1?e.value:from+(e.value-from)*ease);node._lastShuffle=0}
+    if(p===1&&!e.textScale)node.style.visibility='hidden';
    }
    if(waitForArrival?(counterStart===null||now-counterStart<counterDuration):elapsed<5000)raf=requestAnimationFrame(tick);else raf=0;
   }
