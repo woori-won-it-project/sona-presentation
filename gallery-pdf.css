@@ -64,16 +64,17 @@ body>header{justify-content:flex-end}
 @media(prefers-reduced-motion:reduce){#essay .pdf-icon-motion{display:none}}
 
 /* Small joint movements keep the portrait arches and slide text stationary. */
-#essay .pdf-character-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:3}
+#essay .pdf-character-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:3;visibility:hidden}
+#essay .pdf-page.characters-running .pdf-character-motion{visibility:visible}
 .pdf-greeting-head{transform-origin:150px 474px}
 .pdf-nodding-head{transform-origin:490px 326px}
 .pdf-reader-head{transform-origin:626px 700px}
 .pdf-reader-book{transform-origin:693px 810px}
 @media(prefers-reduced-motion:no-preference){
- .pdf-page.current .pdf-greeting-head{animation:character-greeting 5.4s ease-in-out 1.4s infinite}
- .pdf-page.current .pdf-nodding-head{animation:character-nod 4.8s ease-in-out 1.5s infinite}
- .pdf-page.current .pdf-reader-head{animation:character-reading 5.6s ease-in-out 1.9s infinite}
- .pdf-page.current .pdf-reader-book{animation:character-book-adjust 5.6s ease-in-out 1.9s infinite}
+ .pdf-page.characters-running .pdf-greeting-head{animation:character-greeting 5.4s ease-in-out 0s infinite}
+ .pdf-page.characters-running .pdf-nodding-head{animation:character-nod 4.8s ease-in-out .1s infinite}
+ .pdf-page.characters-running .pdf-reader-head{animation:character-reading 5.6s ease-in-out .5s infinite}
+ .pdf-page.characters-running .pdf-reader-book{animation:character-book-adjust 5.6s ease-in-out .5s infinite}
  @keyframes character-greeting{0%,55%,100%{transform:none}15%{transform:rotate(2deg) translateY(2px)}28%{transform:rotate(-1deg)}40%{transform:none}}
  @keyframes character-nod{0%,48%,100%{transform:none}16%,34%{transform:translateY(3px) rotate(1.5deg) scaleY(.98)}25%,43%{transform:none}}
  @keyframes character-reading{0%,60%,100%{transform:none}18%{transform:rotate(2.5deg) translateY(3px)}30%{transform:rotate(1deg) translateY(1px)}42%{transform:rotate(2.5deg) translateY(3px)}54%{transform:none}}
@@ -106,3 +107,13 @@ body>header{justify-content:flex-end}
 
 /* Keep deployment seconds at zero while the incoming slide settles. */
 @media(prefers-reduced-motion:no-preference){#essay .pdf-page:is([data-pdf-page="54"],[data-pdf-page="69"]) .pdf-data-motion{display:block}}
+
+/* Compact the detail return controls and page navigation. */
+body.reading>header nav{font-size:clamp(10px,.75vw,12px);padding:.12em;gap:0}
+body.reading>header nav button{padding:.3em .5em}
+#essay .problem-nav{font-size:clamp(10px,.75vw,12px);padding:.12em .2em;gap:.15em}
+#essay .problem-nav button{padding:.3em .5em}
+#essay .problem-counter{min-width:2.8em}
+
+/* Hide detail controls while the document is in fullscreen presentation mode. */
+:fullscreen body.reading>header,:fullscreen #essay .problem-nav{display:none!important}
