@@ -113,27 +113,28 @@ body>header{justify-content:flex-end}
     animation:none;
   }
   #essay .pdf-collab-motion.current .pdf-pieces {
-    animation-duration:1.35s;
+    animation:none;
   }
   #essay .pdf-collab-motion .pdf-piece {
     background:rgb(250,249,246);
     --collab-enter:pdf-collab-rise;
-    --collab-duration:.5s;
+    --collab-duration:.8s;
   }
   #essay .pdf-collab-motion.current .pdf-piece {
-    animation:none;
+    /* Return each region to the original slide when its entrance finishes. */
+    animation:pdf-layers-hide var(--collab-duration) step-end var(--pdf-delay) both;
   }
   #essay .pdf-collab-motion.current .pdf-piece img {
-    animation:var(--collab-enter) var(--collab-duration) cubic-bezier(.2,.65,.25,1) var(--pdf-delay) both;
+    animation:var(--collab-enter) var(--collab-duration) cubic-bezier(.22,1,.36,1) var(--pdf-delay) both;
   }
   #essay .pdf-collab-motion .pdf-collab-fade {
     --collab-enter:pdf-collab-fade-in;
   }
   #essay .pdf-collab-motion .pdf-collab-wbs {
-    --collab-duration:.62s;
+    --collab-duration:.9s;
   }
   @keyframes pdf-collab-rise {
-    from { opacity:0; transform:translateY(.34cqw) }
+    from { opacity:0; transform:translateY(min(6px,.36cqw)) }
     to { opacity:1; transform:none }
   }
   @keyframes pdf-collab-fade-in {
