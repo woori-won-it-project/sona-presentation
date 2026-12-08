@@ -1529,6 +1529,78 @@ body>header{justify-content:flex-end}
     to { opacity:1 }
   }
 }
+
+/* Finale focus and card entrances keep the original slide heading and footer in place. */
+/* Use crops of the source slide so the cards keep their original artwork. */
+#essay .pdf-benefits-page.current .pdf-original { animation:none; }
+.pdf-benefits-cards { position:absolute; inset:0; pointer-events:none; }
+.pdf-benefits-card { visibility:hidden; transform:scale(1); }
+#essay .pdf-benefits-page.current[data-outcome-step="1"] .pdf-benefits-card:nth-child(1),
+#essay .pdf-benefits-page.current[data-outcome-step="2"] .pdf-benefits-card:nth-child(2),
+#essay .pdf-benefits-page.current[data-outcome-step="3"] .pdf-benefits-card:nth-child(3) {
+  visibility:visible;
+  transform:scale(1.045);
+  transition:transform var(--pdf-benefits-duration,.36s) cubic-bezier(.2,.7,.25,1);
+}
+@media(prefers-reduced-motion:reduce){
+  .pdf-benefits-card { --pdf-benefits-duration:0s; }
+}
+
+@media(prefers-reduced-motion:no-preference){
+  #essay .pdf-direction-page.current .pdf-piece { animation:none; }
+  #essay .pdf-direction-page.current .pdf-direction-item {
+    animation:pdf-direction-enter .42s cubic-bezier(.2,.7,.25,1) var(--pdf-delay) both;
+  }
+  @keyframes pdf-direction-enter{
+    from{opacity:0;transform:translateX(-.85cqw)}
+    to{opacity:1;transform:none}
+  }
+}
+
+#essay .pdf-outcome-page .pdf-pieces { display:none; }
+#essay .pdf-outcome-page.current .pdf-original,
+#essay .pdf-limits-motion.current .pdf-original { animation:none; }
+#essay .pdf-outcome-focus {
+  position:absolute; inset:21.481481% 0 7.592593%; overflow:hidden;
+  background:rgb(250,249,246); pointer-events:none;
+}
+#essay .pdf-outcome-scene { position:absolute; inset:0; }
+#essay .pdf-outcome-scene img {
+  position:absolute; display:block; width:100%; height:140.992167%; top:-30.287206%;
+  max-width:none; max-height:none; margin:0;
+}
+#essay .pdf-outcome-scene::before,
+#essay .pdf-outcome-scene::after {
+  content:""; position:absolute; inset:0; z-index:1; opacity:0; background:rgb(250,249,246);
+}
+#essay .pdf-outcome-scene::before {
+  clip-path:polygon(0 0,100% 0,100% 31%,63.4% 31%,54.8% 37.6%,45.2% 37.6%,36.6% 31%,0 31%);
+}
+#essay .pdf-outcome-scene::after {
+  clip-path:polygon(0 31%,36.6% 31%,45.2% 37.6%,54.8% 37.6%,63.4% 31%,100% 31%,100% 100%,0 100%);
+}
+#essay .pdf-outcome-page.current[data-outcome-step="1"] .pdf-outcome-scene::after,
+#essay .pdf-outcome-page.current[data-outcome-step="2"] .pdf-outcome-scene::before { opacity:.52; }
+@media(prefers-reduced-motion:no-preference) {
+  #essay .pdf-outcome-scene { transition:transform .58s cubic-bezier(.2,.65,.25,1); }
+  #essay .pdf-outcome-scene::before,
+  #essay .pdf-outcome-scene::after { transition:opacity .5s ease-in-out; }
+  #essay .pdf-outcome-page.current[data-outcome-step="1"] .pdf-outcome-scene {
+    transform:translateY(-2.3%) scale(1.06);
+  }
+  #essay .pdf-outcome-page.current[data-outcome-step="2"] .pdf-outcome-scene {
+    transform:translateY(-2.65%) scale(1.07);
+  }
+  #essay .pdf-limits-motion .pdf-piece { background:rgb(250,249,246); }
+  #essay .pdf-limits-motion.current .pdf-piece { animation:none; }
+  #essay .pdf-limits-motion.current .pdf-piece img {
+    animation:pdf-limits-reveal .55s cubic-bezier(.2,.65,.25,1) var(--pdf-delay) both;
+  }
+  @keyframes pdf-limits-reveal {
+    from { opacity:0; transform:translateY(min(6px,.36cqw)); }
+    to { opacity:1; transform:none; }
+  }
+}
 </style><body class="opening">
 <canvas id="room" aria-label="SONA 전시 공간"></canvas>
 <button id="skip">건너뛰기　→</button><header>
@@ -1652,10 +1724,25 @@ body>header{justify-content:flex-end}
 <nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template>
 
 <template id="finale-section-content"><section class="leaf problem-page pdf-page" data-pdf-page="77" aria-label="PDF 77페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-077.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:100%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-077.png" alt="" style="width:100%;height:100%;left:0%;top:0%"></div></div></div></section>
-<section class="leaf problem-page pdf-page" data-pdf-page="78" aria-label="PDF 78페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-078.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:7.685185185185185%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-078.png" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:7.685185185185185%;width:100%;height:4.722222222222222%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-078.png" alt="" style="width:100%;height:2117.6470588235293%;left:0%;top:-162.7450980392157%"></div><div class="pdf-piece" style="left:0%;top:12.407407407407407%;width:100%;height:11.203703703703702%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-078.png" alt="" style="width:100%;height:892.5619834710745%;left:0%;top:-110.74380165289257%"></div><div class="pdf-piece" style="left:0%;top:23.61111111111111%;width:30.677083333333332%;height:52.87037037037037%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-078.png" alt="" style="width:325.9762308998302%;height:189.14185639229424%;left:0%;top:-44.65849387040281%"></div><div class="pdf-piece" style="left:30.677083333333332%;top:23.61111111111111%;width:69.32291666666667%;height:52.87037037037037%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-078.png" alt="" style="width:144.25244177310293%;height:189.14185639229424%;left:-44.25244177310292%;top:-44.65849387040281%"></div><div class="pdf-piece" style="left:0%;top:76.48148148148148%;width:100%;height:5.462962962962963%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-078.png" alt="" style="width:100%;height:1830.5084745762713%;left:0%;top:-1400%"></div><div class="pdf-piece" style="left:0%;top:81.94444444444444%;width:100%;height:5.555555555555555%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-078.png" alt="" style="width:100%;height:1800%;left:0%;top:-1475%"></div><div class="pdf-piece" style="left:0%;top:87.5%;width:100%;height:12.5%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-078.png" alt="" style="width:100%;height:800%;left:0%;top:-700%"></div></div></div></section>
-<section class="leaf problem-page pdf-page" data-pdf-page="79" aria-label="PDF 79페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-079.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:11.481481481481481%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:100%;height:870.9677419354839%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:11.481481481481481%;width:100%;height:9.166666666666666%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:100%;height:1090.909090909091%;left:0%;top:-125.25252525252526%"></div><div class="pdf-piece" style="left:0%;top:20.64814814814815%;width:100%;height:6.666666666666667%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:100%;height:1500%;left:0%;top:-309.72222222222223%"></div><div class="pdf-piece" style="left:0%;top:27.314814814814813%;width:35.67708333333333%;height:58.611111111111114%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:280.29197080291976%;height:170.61611374407582%;left:0%;top:-46.603475513428116%"></div><div class="pdf-piece" style="left:35.67708333333333%;top:27.314814814814813%;width:29.531249999999996%;height:58.611111111111114%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:338.6243386243387%;height:170.61611374407582%;left:-120.81128747795414%;top:-46.603475513428116%"></div><div class="pdf-piece" style="left:65.20833333333333%;top:27.314814814814813%;width:34.791666666666664%;height:20.833333333333336%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:287.4251497005988%;height:479.99999999999994%;left:-187.4251497005988%;top:-131.1111111111111%"></div><div class="pdf-piece" style="left:65.20833333333333%;top:48.148148148148145%;width:34.791666666666664%;height:37.77777777777778%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:287.4251497005988%;height:264.70588235294116%;left:-187.4251497005988%;top:-127.45098039215685%"></div><div class="pdf-piece" style="left:0%;top:85.92592592592592%;width:100%;height:14.074074074074074%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:100%;height:710.5263157894736%;left:0%;top:-610.5263157894736%"></div></div></div></section>
-<section class="leaf problem-page pdf-page" data-pdf-page="80" aria-label="PDF 80페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-080.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:7.685185185185185%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:7.685185185185185%;width:100%;height:4.444444444444445%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:100%;height:2250%;left:0%;top:-172.91666666666666%"></div><div class="pdf-piece" style="left:0%;top:12.12962962962963%;width:100%;height:11.851851851851853%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:100%;height:843.7499999999999%;left:0%;top:-102.34375%"></div><div class="pdf-piece" style="left:0%;top:23.98148148148148%;width:50%;height:33.14814814814815%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:200%;height:301.67597765363126%;left:0%;top:-72.34636871508378%"></div><div class="pdf-piece" style="left:50%;top:23.98148148148148%;width:50%;height:33.14814814814815%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:200%;height:301.67597765363126%;left:-100%;top:-72.34636871508378%"></div><div class="pdf-piece" style="left:0%;top:57.12962962962963%;width:47.91666666666667%;height:32.407407407407405%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:208.69565217391303%;height:308.5714285714286%;left:0%;top:-176.2857142857143%"></div><div class="pdf-piece" style="left:47.91666666666667%;top:57.12962962962963%;width:52.083333333333336%;height:32.407407407407405%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:192%;height:308.5714285714286%;left:-92%;top:-176.2857142857143%"></div><div class="pdf-piece" style="left:0%;top:89.53703703703704%;width:100%;height:10.462962962962962%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:100%;height:955.7522123893806%;left:0%;top:-855.7522123893806%"></div></div></div></section>
-<section class="leaf problem-page pdf-page" data-pdf-page="81" aria-label="PDF 81페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-081.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:7.685185185185185%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:7.685185185185185%;width:100%;height:5.092592592592593%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:100%;height:1963.6363636363637%;left:0%;top:-150.9090909090909%"></div><div class="pdf-piece" style="left:0%;top:12.777777777777777%;width:100%;height:17.5%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:100%;height:571.4285714285714%;left:0%;top:-73.01587301587301%"></div><div class="pdf-piece" style="left:0%;top:30.277777777777775%;width:100%;height:17.314814814814813%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:100%;height:577.5401069518717%;left:0%;top:-174.86631016042782%"></div><div class="pdf-piece" style="left:0%;top:47.592592592592595%;width:100%;height:17.314814814814813%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:100%;height:577.5401069518717%;left:0%;top:-274.8663101604278%"></div><div class="pdf-piece" style="left:0%;top:64.9074074074074%;width:34.6875%;height:9.537037037037036%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:288.2882882882883%;height:1048.5436893203885%;left:0%;top:-680.5825242718447%"></div><div class="pdf-piece" style="left:34.6875%;top:64.9074074074074%;width:65.3125%;height:9.537037037037036%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:153.11004784688996%;height:1048.5436893203885%;left:-53.110047846889955%;top:-680.5825242718447%"></div><div class="pdf-piece" style="left:0%;top:74.44444444444444%;width:100%;height:12.12962962962963%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:100%;height:824.4274809160305%;left:0%;top:-613.7404580152672%"></div><div class="pdf-piece" style="left:0%;top:86.57407407407408%;width:100%;height:13.425925925925927%;--pdf-delay:520ms"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:100%;height:744.8275862068965%;left:0%;top:-644.8275862068965%"></div></div></div></section>
+<section class="leaf problem-page pdf-page pdf-outcome-page" data-pdf-page="78" aria-label="PDF 78페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-078.png" alt="" loading="lazy"><div class="pdf-outcome-focus" aria-hidden="true"><div class="pdf-outcome-scene"><img src="assets/slides/page-078.png" alt="" loading="lazy"></div></div><span class="team-zoom-status pdf-outcome-status" aria-live="polite"></span></div></section>
+<section class="leaf problem-page pdf-page pdf-benefits-page" data-pdf-page="79" aria-label="PDF 79페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-079.png" alt="" loading="lazy"><div class="pdf-benefits-cards" aria-hidden="true">
+  <div class="pdf-piece pdf-benefits-card" style="left:4.791666667%;top:29.074074074%;width:29.583333333%;height:54.444444444%"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:338.028169014%;height:183.673469388%;left:-16.197183099%;top:-53.401360544%"></div>
+  <div class="pdf-piece pdf-benefits-card" style="left:35.208333333%;top:29.351851852%;width:29.583333333%;height:54.444444444%"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:338.028169014%;height:183.673469388%;left:-119.014084507%;top:-53.911564626%"></div>
+  <div class="pdf-piece pdf-benefits-card" style="left:65.625000000%;top:29.351851852%;width:29.583333333%;height:54.444444444%"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:338.028169014%;height:183.673469388%;left:-221.830985915%;top:-53.911564626%"></div>
+</div><span class="team-zoom-status pdf-outcome-status" aria-live="polite"></span></div></section>
+<section class="leaf problem-page pdf-page pdf-limits-motion" data-pdf-page="80" aria-label="PDF 80페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-080.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true">
+  <div class="pdf-piece" style="left:5.31250000%;top:26.38888889%;width:43.22916667%;height:28.88888889%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:231.32530120%;height:346.15384615%;left:-12.28915663%;top:-91.34615385%"></div>
+  <div class="pdf-piece" style="left:51.56250000%;top:26.38888889%;width:43.12500000%;height:28.88888889%;--pdf-delay:240ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:231.88405797%;height:346.15384615%;left:-119.56521739%;top:-91.34615385%"></div>
+  <div class="pdf-piece" style="left:5.31250000%;top:59.07407407%;width:43.22916667%;height:28.88888889%;--pdf-delay:415ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:231.32530120%;height:346.15384615%;left:-12.28915663%;top:-204.48717949%"></div>
+  <div class="pdf-piece" style="left:51.56250000%;top:59.07407407%;width:43.12500000%;height:28.88888889%;--pdf-delay:590ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:231.88405797%;height:346.15384615%;left:-119.56521739%;top:-204.48717949%"></div>
+</div></div></section>
+<section class="leaf problem-page pdf-page pdf-direction-page" data-pdf-page="81" aria-label="PDF 81페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-081.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true">
+  <div class="pdf-piece" style="left:0.000000000%;top:0.000000000%;width:100.000000000%;height:37.037037037%"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:100.000000000%;height:270.000000000%;left:0.000000000%;top:0.000000000%"></div>
+  <div class="pdf-piece" style="left:0.000000000%;top:71.759259259%;width:100.000000000%;height:28.240740741%"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:100.000000000%;height:354.098360656%;left:0.000000000%;top:-254.098360656%"></div>
+  <div class="pdf-piece pdf-direction-item" style="left:7.291666667%;top:37.037037037%;width:25.000000000%;height:34.722222222%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:400.000000000%;height:288.000000000%;left:-29.166666667%;top:-106.666666667%"></div>
+  <div class="pdf-piece pdf-direction-item" style="left:37.500000000%;top:37.037037037%;width:25.000000000%;height:34.722222222%;--pdf-delay:165ms"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:400.000000000%;height:288.000000000%;left:-150.000000000%;top:-106.666666667%"></div>
+  <div class="pdf-piece pdf-direction-item" style="left:67.708333333%;top:37.037037037%;width:25.000000000%;height:34.722222222%;--pdf-delay:330ms"><img loading="lazy" src="assets/slides/page-081.png" alt="" style="width:400.000000000%;height:288.000000000%;left:-270.833333333%;top:-106.666666667%"></div>
+</div></div></section>
 <section class="leaf problem-page pdf-page" data-pdf-page="82" aria-label="PDF 82페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-082.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:80.83333333333333%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-082.png" alt="" style="width:100%;height:123.71134020618557%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:80.83333333333333%;width:100%;height:10.925925925925926%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-082.png" alt="" style="width:100%;height:915.2542372881356%;left:0%;top:-739.8305084745762%"></div><div class="pdf-piece" style="left:0%;top:91.75925925925927%;width:100%;height:8.24074074074074%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-082.png" alt="" style="width:100%;height:1213.4831460674159%;left:0%;top:-1113.4831460674159%"></div></div><svg class="pdf-mascot-scene" viewBox="0 0 1920 1080" role="img" aria-label="SONA 로봇이 설명서를 가리키고 읽으며 사람들에게 설명합니다"><defs><clipPath id="mascot-background-patch"><path d="M1204 594H1260V424L1298 397H1392V348H1461V397H1538L1545 737H1204Z"/></clipPath></defs><image href="assets/mascot/sona-teaching-clean-plate.png" width="1920" height="1080" preserveAspectRatio="none" clip-path="url(#mascot-background-patch)"/><foreignObject x="1070" y="349" width="607" height="405"><div xmlns="http://www.w3.org/1999/xhtml" class="sona-presenter" aria-hidden="true"><span class="mascot-pose pose-point"></span><span class="mascot-pose pose-read"></span><span class="mascot-pose pose-explain"></span><span class="mascot-pose pose-nod"></span></div></foreignObject></svg></div></section>
 <section class="leaf problem-page pdf-page" data-pdf-page="83" aria-label="PDF 83페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-083.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:7.685185185185185%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-083.png" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:7.685185185185185%;width:100%;height:15.925925925925927%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-083.png" alt="" style="width:100%;height:627.906976744186%;left:0%;top:-48.25581395348837%"></div><div class="pdf-piece" style="left:0%;top:23.61111111111111%;width:100%;height:30.555555555555557%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-083.png" alt="" style="width:100%;height:327.27272727272725%;left:0%;top:-77.27272727272727%"></div><div class="pdf-piece" style="left:0%;top:54.166666666666664%;width:100%;height:23.333333333333332%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-083.png" alt="" style="width:100%;height:428.5714285714286%;left:0%;top:-232.14285714285717%"></div><div class="pdf-piece" style="left:0%;top:77.5%;width:100%;height:22.5%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-083.png" alt="" style="width:100%;height:444.44444444444446%;left:0%;top:-344.44444444444446%"></div></div></div></section><nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template>
 
@@ -6160,6 +6247,11 @@ function Qh() {
   const pages = [...xe.querySelectorAll(".problem-page")];
   const index = pages.findLastIndex(page => page.offsetTop <= Yt.scrollTop + Yt.clientHeight * .46);
   if (index < 0 || index === activeProblemPage) return;
+  const previousPage = pages[activeProblemPage];
+  if (previousPage?.hasAttribute("data-outcome-step")) {
+    delete previousPage.dataset.outcomeStep;
+    previousPage.querySelector(".pdf-outcome-status").textContent = "";
+  }
   activeProblemPage = index;
   pages.forEach((page, position) => page.classList.toggle("current", index === position));
   if (Qt === 2) {
@@ -6186,8 +6278,22 @@ function Qh() {
   next.disabled = isLastPage && !nextSection && !we;
 }
 
+function stepOutcomeFocus(direction) {
+  if (!xe || Yt.hidden) return false;
+  const page = xe.querySelector(".pdf-outcome-page.current, .pdf-benefits-page.current");
+  if (!page) return false;
+  const step = Number(page.dataset.outcomeStep || 0) + direction;
+  if (step < 0 || step > 3) return false;
+  page.dataset.outcomeStep = step;
+  const labels = page.classList.contains("pdf-benefits-page")
+    ? ["기대효과 전체 보기", "보험사 검수자", "보험 고객", "금융소비자 보호"]
+    : ["프로젝트 성과 전체 보기", "상단 성과 2개", "하단 성과 3개", "프로젝트 성과 전체 보기"];
+  page.querySelector(".pdf-outcome-status").textContent = labels[step];
+  return true;
+}
+
 function stepProblem(direction, immediate = false) {
-  if (window.sonaTeamZoomStep?.(direction)) return;
+  if (window.sonaTeamZoomStep?.(direction) || stepOutcomeFocus(direction)) return;
   if (direction < 0 && activeProblemPage === 0) {
     if (we) fi();
   } else if (direction > 0 && activeProblemPage === xe.querySelectorAll(".problem-page").length - 1) {
@@ -6226,7 +6332,8 @@ addEventListener("wheel", event => {
   if (!current || current.offsetHeight > Yt.clientHeight + 2) return;
   event.preventDefault();
   const now = performance.now();
-  if (now - lastProblemWheel > 220) or(activeProblemPage + Math.sign(event.deltaY));
+  const direction = Math.sign(event.deltaY);
+  if (now - lastProblemWheel > 220 && !stepOutcomeFocus(direction)) or(activeProblemPage + direction);
   lastProblemWheel = now;
 }, { passive: false });
 
@@ -6287,7 +6394,7 @@ function e0(i,t){let e=["0","50%","100%"],n=i?["\uD55C\uB3C4\uB97C \uCCAB \uC904
   co();
   if (Yt.hidden) Fi();
   r0(scene - filmScenes);
-}function zl(i){if(i<0)return;if(i>=_s.length){kl();return}De=i;let[t,e]=_s[i];Qt!==t&&(co(),Yt.hidden||fi(),Yn(t)),mn=[t,e],Bl(),!we||Te>.995&&Math.abs(En-galleryPosition(t))<.005?jh():qn()}function kl(){let i=De>=0;at("#tour-cover").hidden=true;mn=null,De=-1,document.body.classList.remove("touring"),co(),i&&we?(Yt.hidden||fi(),ro()):!we&&Yt.hidden&&Fi()}function ho(i){if(window.sonaTeamZoomStep?.(i))return;if(clearTimeout(Fl),ao=!1,De>=0){zl(De+i);return}Li+i>=di[Qt]?(co(),Fi()):Li+i>=0&&lo(Li+i)}at("#quick").onclick=()=>{Ui();Yt.hidden||fi();Yn(teamWork)};at("#tour").onclick=()=>tu(!1);function tu(problemOnly, startSection = problemOnly ? 0 : teamWork) {
+}function zl(i){if(i<0)return;if(i>=_s.length){kl();return}De=i;let[t,e]=_s[i];Qt!==t&&(co(),Yt.hidden||fi(),Yn(t)),mn=[t,e],Bl(),!we||Te>.995&&Math.abs(En-galleryPosition(t))<.005?jh():qn()}function kl(){let i=De>=0;at("#tour-cover").hidden=true;mn=null,De=-1,document.body.classList.remove("touring"),co(),i&&we?(Yt.hidden||fi(),ro()):!we&&Yt.hidden&&Fi()}function ho(i){if(window.sonaTeamZoomStep?.(i)||stepOutcomeFocus(i))return;if(clearTimeout(Fl),ao=!1,De>=0){zl(De+i);return}Li+i>=di[Qt]?(co(),Fi()):Li+i>=0&&lo(Li+i)}at("#quick").onclick=()=>{Ui();Yt.hidden||fi();Yn(teamWork)};at("#tour").onclick=()=>tu(!1);function tu(problemOnly, startSection = problemOnly ? 0 : teamWork) {
   const slides = problemOnly ? so.filter(([section]) => section === 0) : so;
   _s = [];
   for (const [section, slide] of slides) {
@@ -7904,6 +8011,7 @@ THE SOFTWARE.
 (()=>{
  const detail=document.querySelector('#detail'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
  let active=null,raf=0;
+ const gestureRange=1.4;
  const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
  const pulse=(t,a,b)=>t<=a||t>=b?0:Math.sin(Math.PI*(t-a)/(b-a))**2;
  function pose(x,y,t){
@@ -7914,14 +8022,14 @@ THE SOFTWARE.
    const dx=x-cx,dy=y-cy,c=Math.cos(angle),s=Math.sin(angle);
    px+=(dx*c-dy*s-dx)*weight;py+=(dx*s+dy*c-dy)*weight;
   }
-  const head=(1-smooth(300,354,y))*smooth(180,232,x)*(1-smooth(544,580,x));
+  const head=(1-smooth(300,354,y))*smooth(157,232,x)*(1-smooth(544,635,x));
   const nod=pulse(phase,1.2,2.5)+.7*pulse(phase,2.65,3.65);
-  joint(390,332,(nod*2.8+Math.sin(t*Math.PI*2/9)*.7)*Math.PI/180,head);
-  py+=head*nod*2.5;
+  joint(390,332,(nod*2.8+Math.sin(t*Math.PI*2/9)*.7)*gestureRange*Math.PI/180,head);
+  py+=head*nod*2.5*gestureRange;
   const right=smooth(426,510,x)*smooth(286,330,y);
-  joint(450,396,(-5*pulse(phase,3.4,7.8)+Math.sin(t*Math.PI*2/4.5)*.7)*Math.PI/180,right);
+  joint(450,396,(-5*pulse(phase,3.65,8.05)+Math.sin(t*Math.PI*2/4.5)*.7)*gestureRange*Math.PI/180,right);
   const left=(1-smooth(250,310,x))*smooth(316,348,y);
-  joint(286,380,(2.2*pulse(phase,0,3.3)-1.2*pulse(phase,4.2,8.6))*Math.PI/180,left);
+  joint(286,380,(2.28*pulse(phase,.25,3.55)-1.2*pulse(phase,4.35,8.75))*gestureRange*Math.PI/180,left);
   const upper=1-smooth(440,500,y);
   return [px+upper*Math.sin(t*Math.PI*2/9)*1.2,py-upper*breath*1.1];
  }

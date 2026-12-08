@@ -2,6 +2,7 @@
 (()=>{
  const detail=document.querySelector('#detail'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
  let active=null,raf=0;
+ const gestureRange=1.4;
  const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
  const pulse=(t,a,b)=>t<=a||t>=b?0:Math.sin(Math.PI*(t-a)/(b-a))**2;
  function pose(x,y,t){
@@ -12,14 +13,14 @@
    const dx=x-cx,dy=y-cy,c=Math.cos(angle),s=Math.sin(angle);
    px+=(dx*c-dy*s-dx)*weight;py+=(dx*s+dy*c-dy)*weight;
   }
-  const head=(1-smooth(300,354,y))*smooth(180,232,x)*(1-smooth(544,580,x));
+  const head=(1-smooth(300,354,y))*smooth(157,232,x)*(1-smooth(544,635,x));
   const nod=pulse(phase,1.2,2.5)+.7*pulse(phase,2.65,3.65);
-  joint(390,332,(nod*2.8+Math.sin(t*Math.PI*2/9)*.7)*Math.PI/180,head);
-  py+=head*nod*2.5;
+  joint(390,332,(nod*2.8+Math.sin(t*Math.PI*2/9)*.7)*gestureRange*Math.PI/180,head);
+  py+=head*nod*2.5*gestureRange;
   const right=smooth(426,510,x)*smooth(286,330,y);
-  joint(450,396,(-5*pulse(phase,3.4,7.8)+Math.sin(t*Math.PI*2/4.5)*.7)*Math.PI/180,right);
+  joint(450,396,(-5*pulse(phase,3.65,8.05)+Math.sin(t*Math.PI*2/4.5)*.7)*gestureRange*Math.PI/180,right);
   const left=(1-smooth(250,310,x))*smooth(316,348,y);
-  joint(286,380,(2.2*pulse(phase,0,3.3)-1.2*pulse(phase,4.2,8.6))*Math.PI/180,left);
+  joint(286,380,(2.28*pulse(phase,.25,3.55)-1.2*pulse(phase,4.35,8.75))*gestureRange*Math.PI/180,left);
   const upper=1-smooth(440,500,y);
   return [px+upper*Math.sin(t*Math.PI*2/9)*1.2,py-upper*breath*1.1];
  }
