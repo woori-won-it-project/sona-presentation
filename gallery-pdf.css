@@ -1,4 +1,6 @@
 /* Keep the original gallery and detail pager. Only replace the slide surface. */
+#essay .pdf-page{--pdf-top:clamp(48px,4svh,60px);--pdf-bottom:clamp(42px,4svh,60px);padding:var(--pdf-top) .75vw var(--pdf-bottom)}
+#essay .pdf-page .pdf-frame{width:min(100%,calc((100svh - var(--pdf-top) - var(--pdf-bottom))*1.7777778));aspect-ratio:16/9;min-height:0}
 #essay .pdf-frame{padding:0;border:0}
 #essay .pdf-frame .pdf-original{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .pdf-pieces{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -34,3 +36,13 @@
 @keyframes pdf-ring-grow{from{stroke-dasharray:0 100}to{stroke-dasharray:49 100}}
 @keyframes pdf-row-focus{0%,100%{background:transparent;box-shadow:none}35%,65%{background:#609dd520;box-shadow:inset 3px 0 #487da9,inset 0 0 0 1px #79a0bd55}}
 @media(prefers-reduced-motion:reduce){.pdf-page.data-running .pdf-data-motion{display:none}}
+
+/* Five team-member crops animate from their original positions into focus. */
+.team-zoom{position:absolute;inset:0;z-index:4;pointer-events:none}
+.team-zoom-shade{position:absolute;inset:0;background:#f8f7f5e8;opacity:0;transition:opacity .45s}
+.team-zoom-card{position:absolute;top:35.65%;width:17.5%;height:44.91%;overflow:hidden;background:#faf9f7;border-radius:1cqw;opacity:0;transform:translate(0,0) scale(1);transform-origin:center;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .35s,box-shadow .55s;will-change:transform}
+#essay .team-zoom-card img{display:block;position:absolute;top:-79.38%;width:571.4286%;height:222.6804%;max-width:none;max-height:none;object-fit:fill;margin:0}
+.team-zoom-active .team-zoom-shade{opacity:1}
+.team-zoom-active .team-zoom-card.selected{opacity:1;transform:translate(var(--team-shift),-.9cqw) scale(1.5);box-shadow:0 1.2cqw 4cqw #23415b26}
+.team-zoom-status{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.team-zoom-shade,.team-zoom-card{transition:none}}

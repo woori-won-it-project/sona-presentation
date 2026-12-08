@@ -1329,6 +1329,8 @@ body:has(#essay.problem-section) #route { background:#557d9f; }
 #essay.finale-section .finale-qa .problem-mast { position:absolute; inset:0 0 auto; }
 
 /* Keep the original gallery and detail pager. Only replace the slide surface. */
+#essay .pdf-page{--pdf-top:clamp(48px,4svh,60px);--pdf-bottom:clamp(42px,4svh,60px);padding:var(--pdf-top) .75vw var(--pdf-bottom)}
+#essay .pdf-page .pdf-frame{width:min(100%,calc((100svh - var(--pdf-top) - var(--pdf-bottom))*1.7777778));aspect-ratio:16/9;min-height:0}
 #essay .pdf-frame{padding:0;border:0}
 #essay .pdf-frame .pdf-original{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .pdf-pieces{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -1364,6 +1366,16 @@ body:has(#essay.problem-section) #route { background:#557d9f; }
 @keyframes pdf-ring-grow{from{stroke-dasharray:0 100}to{stroke-dasharray:49 100}}
 @keyframes pdf-row-focus{0%,100%{background:transparent;box-shadow:none}35%,65%{background:#609dd520;box-shadow:inset 3px 0 #487da9,inset 0 0 0 1px #79a0bd55}}
 @media(prefers-reduced-motion:reduce){.pdf-page.data-running .pdf-data-motion{display:none}}
+
+/* Five team-member crops animate from their original positions into focus. */
+.team-zoom{position:absolute;inset:0;z-index:4;pointer-events:none}
+.team-zoom-shade{position:absolute;inset:0;background:#f8f7f5e8;opacity:0;transition:opacity .45s}
+.team-zoom-card{position:absolute;top:35.65%;width:17.5%;height:44.91%;overflow:hidden;background:#faf9f7;border-radius:1cqw;opacity:0;transform:translate(0,0) scale(1);transform-origin:center;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .35s,box-shadow .55s;will-change:transform}
+#essay .team-zoom-card img{display:block;position:absolute;top:-79.38%;width:571.4286%;height:222.6804%;max-width:none;max-height:none;object-fit:fill;margin:0}
+.team-zoom-active .team-zoom-shade{opacity:1}
+.team-zoom-active .team-zoom-card.selected{opacity:1;transform:translate(var(--team-shift),-.9cqw) scale(1.5);box-shadow:0 1.2cqw 4cqw #23415b26}
+.team-zoom-status{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.team-zoom-shade,.team-zoom-card{transition:none}}
 
 </style><body class="opening">
 <canvas id="room" aria-label="SONA 전시 공간"></canvas>
@@ -5769,6 +5781,7 @@ function Qh() {
 }
 
 function stepProblem(direction, immediate = false) {
+  if (window.sonaTeamZoomStep?.(direction)) return;
   if (direction < 0 && activeProblemPage === 0) {
     if (we) fi();
   } else if (direction > 0 && activeProblemPage === xe.querySelectorAll(".problem-page").length - 1) {
@@ -5868,7 +5881,7 @@ function e0(i,t){let e=["0","50%","100%"],n=i?["\uD55C\uB3C4\uB97C \uCCAB \uC904
   co();
   if (Yt.hidden) Fi();
   r0(scene - filmScenes);
-}function zl(i){if(i<0)return;if(i>=_s.length){kl();return}De=i;let[t,e]=_s[i];Qt!==t&&(co(),Yt.hidden||fi(),Yn(t)),mn=[t,e],Bl(),!we||Te>.995&&Math.abs(En-galleryPosition(t))<.005?jh():qn()}function kl(){let i=De>=0;at("#tour-cover").hidden=true;mn=null,De=-1,document.body.classList.remove("touring"),co(),i&&we?(Yt.hidden||fi(),ro()):!we&&Yt.hidden&&Fi()}function ho(i){if(clearTimeout(Fl),ao=!1,De>=0){zl(De+i);return}Li+i>=di[Qt]?(co(),Fi()):Li+i>=0&&lo(Li+i)}at("#quick").onclick=()=>{Ui();Yt.hidden||fi();Yn(teamWork)};at("#tour").onclick=()=>tu(!1);function tu(problemOnly, startSection = problemOnly ? 0 : teamWork) {
+}function zl(i){if(i<0)return;if(i>=_s.length){kl();return}De=i;let[t,e]=_s[i];Qt!==t&&(co(),Yt.hidden||fi(),Yn(t)),mn=[t,e],Bl(),!we||Te>.995&&Math.abs(En-galleryPosition(t))<.005?jh():qn()}function kl(){let i=De>=0;at("#tour-cover").hidden=true;mn=null,De=-1,document.body.classList.remove("touring"),co(),i&&we?(Yt.hidden||fi(),ro()):!we&&Yt.hidden&&Fi()}function ho(i){if(window.sonaTeamZoomStep?.(i))return;if(clearTimeout(Fl),ao=!1,De>=0){zl(De+i);return}Li+i>=di[Qt]?(co(),Fi()):Li+i>=0&&lo(Li+i)}at("#quick").onclick=()=>{Ui();Yt.hidden||fi();Yn(teamWork)};at("#tour").onclick=()=>tu(!1);function tu(problemOnly, startSection = problemOnly ? 0 : teamWork) {
   const slides = problemOnly ? so.filter(([section]) => section === 0) : so;
   _s = [];
   for (const [section, slide] of slides) {
@@ -7415,6 +7428,40 @@ THE SOFTWARE.
  }
  new MutationObserver(sync).observe(detail,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
  reduced.addEventListener('change',()=>{if(active)active.classList.remove('data-running');active=null;sync()});
+ sync();
+})();
+</script><script>/* Existing presentation arrows step through the five members on PDF page 4. */
+(()=>{
+ const detail=document.querySelector('#detail');
+ const members=[{name:'김동하',x:88},{name:'김예지',x:440},{name:'선예린',x:792},{name:'엄지인',x:1144},{name:'이승태',x:1496}];
+ let active=null;
+ function mount(page){
+  if(page._teamZoom)return page._teamZoom;
+  const frame=page.querySelector('.pdf-frame'),layer=document.createElement('div');layer.className='team-zoom';
+  const shade=document.createElement('div');shade.className='team-zoom-shade';layer.append(shade);
+  const cards=members.map((member,index)=>{
+   const card=document.createElement('div');card.className='team-zoom-card';card.setAttribute('aria-hidden','true');
+   card.style.cssText=`left:${member.x/1920*100}%;--team-shift:${(960-member.x-168)/19.2}cqw`;
+   const image=new Image();image.src=page.querySelector('.pdf-original').getAttribute('src');image.alt='';
+   image.style.cssText=`left:${-member.x/336*100}%;`;card.append(image);layer.append(card);return card;
+  });
+  let index=-1;
+  const status=document.createElement('span');status.className='team-zoom-status';status.setAttribute('aria-live','polite');
+  layer.append(status);frame.append(layer);
+  function select(value){
+   index=Math.max(-1,Math.min(4,value));frame.classList.toggle('team-zoom-active',index>=0);
+   cards.forEach((card,i)=>card.classList.toggle('selected',i===index));
+   status.textContent=index<0?'팀원 전체 보기':members[index].name+' · '+(index+1)+' / 5';
+  }
+  select(-1);const api={reset:()=>select(-1),step:direction=>{if(direction>0&&index<4){select(index+1);return true}if(direction<0&&index>=0){select(index-1);return true}return false},close:()=>{if(index<0)return false;select(-1);return true}};page._teamZoom=api;return api;
+ }
+ function sync(){
+  const page=detail.hidden?null:detail.querySelector('.pdf-page[data-pdf-page="4"].current');
+  if(page===active)return;if(active)active._teamZoom?.reset();active=page;if(page)mount(page).reset();
+ }
+ new MutationObserver(sync).observe(detail,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
+ window.sonaTeamZoomStep=direction=>!detail.hidden&&!!active?._teamZoom.step(direction);
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&active?._teamZoom.close()){event.preventDefault();event.stopImmediatePropagation()}},true);
  sync();
 })();
 </script></html>
