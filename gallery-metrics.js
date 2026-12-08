@@ -101,6 +101,13 @@
     svg.append(svgElement('rect',{x:bgX,y:bgY,width:bgW,height:bgH,rx:e.radius||0,fill:e.background}));
     const textX=e.textX??0,textY=e.textY??h*.81;
     const text=svgElement('text',{x:e.textScale?0:textX,y:e.textScale?0:textY,fill:e.color,'font-size':e.size,'font-weight':e.weight||700,'font-family':'P, sans-serif'});
+    const keepText=page.dataset.pdfPage==='54';
+    if(keepText){
+     text.setAttribute('x',w/2);
+     text.setAttribute('text-anchor','middle');
+     // Let wide values fit without moving the original background patch.
+     svg.style.overflow=node.style.overflow='visible';
+    }
     if(e.textScale)text.setAttribute('transform',`translate(${textX} ${textY}) scale(${e.textScale.join(' ')})`);
     const bar=waitsForMetricsStep(page)?effects.find(effect=>effect.type==='bar'&&effect.box[1]>=y&&effect.box[1]<y+h):null;
     if(bar){
@@ -111,7 +118,7 @@
      node.style.setProperty('--data-delay',`${entranceDelay+(bar.delay||0)}ms`);
     }
     svg.append(text);node.append(svg);
-    node._counter={text,e,delay:bar?.delay??e.delay??0,originalValue:format(e,e.value)};
+    node._counter={text,e,delay:bar?.delay??e.delay??0,originalValue:format(e,e.value),keepText};
     setCounterValue(node,preparesCounters(page)||waitsForMetricsStep(page)?(e.from||0):e.value);
    }else if(e.type==='bar'){
     const crop=document.createElement('div');crop.className='pdf-data-bar-crop';const img=new Image();img.src=src;img.alt='';
@@ -164,7 +171,7 @@
       node._lastShuffle=now;
      }
     }else{setCounterValue(node,p===1?e.value:from+(e.value-from)*ease);node._lastShuffle=0}
-    if(p===1&&!e.textScale)node.style.visibility='hidden';
+    if(p===1&&!e.textScale&&!node._counter.keepText)node.style.visibility='hidden';
    }
    if(waitForArrival?(counterStart===null||now-counterStart<counterDuration):elapsed<endsAt)raf=requestAnimationFrame(tick);else raf=0;
   }

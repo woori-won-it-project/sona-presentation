@@ -20,8 +20,23 @@
   pointer-events: none;
 }
 
-#essay.tech-section .profile-expanded .tech-slide-motion {
-  visibility: hidden;
+#essay.tech-section .pdf-frame .tech-lens-repair {
+  position: absolute;
+  display: block;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tech-lens-travel {
+    animation: pdf-collab-lens-travel .8s cubic-bezier(.2,.65,.25,1) both;
+  }
+
+  .tech-lens-connect {
+    animation: pdf-collab-lens-connect .8s cubic-bezier(.2,.65,.25,1) both;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

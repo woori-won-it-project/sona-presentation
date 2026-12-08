@@ -139,41 +139,6 @@ body>header{justify-content:flex-end}
 .mascot-rig{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
 .mascot-rig-ready .mascot-pose{display:none}
 
-/* Enlarge the persona profile after the slide entrance, keeping it readable. */
-.persona-profile-focus{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0}
-.persona-profile-shade{position:absolute;inset:0;background:#faf9f699}
-.persona-profile-card{position:absolute;left:43.854167%;top:29.62963%;width:23.229167%;height:36.944444%;z-index:2;overflow:hidden;background:#faf9f6;transform:translate(-23.5426%,22.5564%) scale(2);transform-origin:center;box-shadow:0 1cqw 3cqw #23415b30}
-/* Cover the black edge baked into the original slide image. */
-.pdf-page[data-pdf-page="42"]:not(.profile-expanded) .pdf-frame::after{
-  position:absolute;left:43.75%;top:29.444444%;width:23.4375%;height:37.222222%;
-}
-.pdf-page[data-pdf-page="42"]:not(.profile-expanded) .pdf-frame::after,
-.persona-profile-card::after{
-  content:"";box-sizing:border-box;z-index:1;pointer-events:none;
-  border:max(2px,.16cqw) solid white;
-  box-shadow:0 0 4px #fffc;
-}
-.persona-profile-card::after{position:absolute;inset:0}
-#essay .persona-profile-card img{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;object-fit:contain}
-.pdf-page.profile-expanded .persona-profile-focus{opacity:1}
-@media(prefers-reduced-motion:no-preference){
- .pdf-page.profile-expanded .persona-profile-focus{animation:persona-profile-reveal .25s ease both}
- .pdf-page.profile-expanded .persona-profile-focus::before{
-  content:"";position:absolute;z-index:1;left:16.5%;top:73.6%;width:22.5%;height:8%;
-  box-sizing:border-box;border:2px solid white;border-radius:.65cqw;
-  animation:persona-profile-source .56s ease-out both;
- }
- .pdf-page.profile-expanded .persona-profile-card{animation:persona-profile-enlarge .85s cubic-bezier(.2,.7,.2,1) both}
- @keyframes persona-profile-reveal{from{opacity:0}to{opacity:1}}
- @keyframes persona-profile-source{0%,30%{opacity:1}to{opacity:0}}
- @keyframes persona-profile-enlarge{
-  /* Start at Kim Jin-su's avatar in the bottom row of the source slide. */
-  from{transform:translate(-158%,80.1%) scale(.15);box-shadow:none}
-  16%{transform:translate(-149%,75%) scale(.24);box-shadow:none}
-  to{transform:translate(-23.5426%,22.5564%) scale(2);box-shadow:0 1cqw 3cqw #23415b30}
- }
-}
-
 /* Keep deployment seconds at zero while the incoming slide settles. */
 @media(prefers-reduced-motion:no-preference){#essay .pdf-page:is([data-pdf-page="54"],[data-pdf-page="69"]) .pdf-data-motion{display:block}}
 
@@ -199,8 +164,7 @@ body.reading>header nav button{padding:.3em .5em}
 /* The technology stack enters as one complete slide, with no piece animations. */
 #essay .pdf-page[data-pdf-page="35"] .pdf-pieces{display:none}
 @media(prefers-reduced-motion:no-preference){
- #essay .pdf-page[data-pdf-page="35"].current .pdf-original{animation:tech-stack-page-enter .65s ease-out both}
- @keyframes tech-stack-page-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+ #essay .pdf-page[data-pdf-page="35"].current .pdf-original{animation:pdf-content-enter .55s cubic-bezier(.2,.65,.25,1) both}
 }
 
 /* These process slides enter together, without staggered element reveals. */
@@ -217,8 +181,9 @@ body.reading>header nav button{padding:.3em .5em}
 
 /* The collaboration-tool slide and its card groups enter together. */
 #essay .pdf-page[data-pdf-page="71"].current .pdf-original{animation:none;visibility:visible}
+#essay .pdf-page[data-pdf-page="71"] .pdf-pieces{display:none}
 @media(prefers-reduced-motion:no-preference){
- #essay .pdf-page[data-pdf-page="71"].current .pdf-frame{animation:process-page-enter .65s ease-out both}
+ #essay .pdf-page[data-pdf-page="71"].current .pdf-frame{animation:pdf-content-enter .55s cubic-bezier(.2,.65,.25,1) both}
 /* Mask each original region while its complete crop animates over the slide. */
 @media(prefers-reduced-motion:no-preference) {
   #essay .pdf-collab-motion.current .pdf-original,
@@ -234,10 +199,6 @@ body.reading>header nav button{padding:.3em .5em}
     --collab-start:.96;
     --collab-peak:1.01;
     --collab-lift:clamp(3px,.45cqw,6px);
-  }
-  #essay .pdf-collab-motion[data-pdf-page="71"] .pdf-piece {
-    --collab-duration:.52s;
-    --collab-peak:1.015;
   }
   #essay .pdf-collab-motion.current .pdf-piece {
     /* Replace the overlay with the original as soon as its group settles. */
@@ -265,6 +226,15 @@ body.reading>header nav button{padding:.3em .5em}
   #essay .pdf-collab-motion .pdf-collab-alerts {
     --collab-duration:.48s;
   }
+  /* Use the report section's standard entrance for content groups.
+     The GitHub/Discord slide keeps its authored reveal and lens timings. */
+  #essay .pdf-collab-motion:not([data-pdf-page="73"]) .pdf-piece {
+    --collab-enter:pdf-content-enter;
+    --collab-duration:.55s;
+  }
+  #essay .pdf-collab-motion:not([data-pdf-page="73"]) .pdf-collab-fade {
+    --collab-enter:pdf-collab-fade-in;
+  }
   #essay .pdf-collab-motion .pdf-collab-lens {
     --collab-duration:.8s;
     /* The original inset is centered at (1202, 472) within the 466 ? 442 crop. */
@@ -286,8 +256,8 @@ body.reading>header nav button{padding:.3em .5em}
   }
   @keyframes pdf-collab-lens-travel {
     /* Start at (614, 658), on the merged PR in the second Discord capture. */
-    from { opacity:0; transform:translate(-126.18%,42.08%) scale(.18) }
-    12% { opacity:1; transform:translate(-123%,41%) scale(.21) }
+    from { opacity:0; transform:translate(var(--lens-start-x,-126.18%),var(--lens-start-y,42.08%)) scale(.18) }
+    12% { opacity:1; transform:translate(var(--lens-rise-x,-123%),var(--lens-rise-y,41%)) scale(.21) }
     82% { opacity:1; transform:translate(0,0) scale(1.012) }
     to { opacity:1; transform:translate(0,0) scale(1) }
   }
