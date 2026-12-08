@@ -51,7 +51,7 @@
    for(const node of layer.children){if(!node._counter)continue;const {text,e}=node._counter,p=Math.max(0,Math.min(1,(elapsed-entranceDelay-(e.delay||0))/1450)),ease=1-Math.pow(1-p,3),from=e.from||0;
     text.textContent=format(e,p===1?e.value:from+(e.value-from)*ease);
    }
-   if(elapsed<5000)raf=requestAnimationFrame(tick);else page.classList.remove('data-running');
+   if(elapsed<5000)raf=requestAnimationFrame(tick);else raf=0;
   }
   raf=requestAnimationFrame(tick);
  }
