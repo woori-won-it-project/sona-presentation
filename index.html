@@ -1449,14 +1449,14 @@ body>header{justify-content:flex-end}
 
 /* Section 07 scenes. The original slide images supply the evidence and illustrations. */
 #essay .collab-scene-page .collab-scene {
-  --scene-ink:#29465d; --scene-accent:#50718c; --scene-paper:#f7f6ee;
-  --scene-rule:#afc1ce; --scene-soft:#dfe9f3;
-  display:flex; flex-direction:column; gap:1.25cqw;
-  padding:1.9cqw 4.1cqw 2.55cqw; background:var(--scene-paper); color:var(--scene-ink);
+  --scene-ink:#243e55; --scene-accent:#436683; --scene-paper:#f9f7f0;
+  --scene-rule:#b9cbd8; --scene-soft:#e2ecf5;
+  display:flex; flex-direction:column; gap:1.35cqw; height:100%;
+  padding:2cqw 4cqw 2.7cqw; background:var(--scene-paper); color:var(--scene-ink);
 }
 #essay .collab-scene-page .collab-scene-dark {
-  --scene-ink:#f7f6ee; --scene-accent:#bfd5e7; --scene-rule:#82a3bb60; --scene-soft:#29465d;
-  --scene-paper:#182f44;
+  --scene-ink:#f9f7f0; --scene-accent:#c4daec; --scene-rule:#58768e; --scene-soft:#29465d;
+  --scene-paper:#172d42;
 }
 #essay .collab-scene-page .collab-scene-blue { --scene-paper:#e5edf4; }
 #essay .collab-scene-mast {
@@ -1466,7 +1466,7 @@ body>header{justify-content:flex-end}
 }
 .collab-scene-mast b { font-size:1.55cqw; font-weight:850; letter-spacing:-.035em; }
 #essay .collab-scene h1 {
-  margin:0; text-align:left; color:inherit; font-size:4.1cqw; font-weight:790; line-height:1.08;
+  margin:0; text-align:left; color:inherit; font-size:4.1cqw; font-weight:790; line-height:1.12;
 }
 #essay .collab-scene :is(h2, p, ul, ol, dl, dd, figure, article) { margin:0; color:inherit; }
 #essay .collab-scene :is(ul,ol) { padding:0; list-style:none; }
@@ -1487,115 +1487,123 @@ body>header{justify-content:flex-end}
   left:calc(-100% * var(--crop-x) / var(--crop-w)); top:calc(-100% * var(--crop-y) / var(--crop-h)); object-fit:fill;
 }
 
-.collab-scene-tools { display:grid; grid-template-columns:.29fr 1fr; gap:2.15cqw; }
+.collab-scene-tools { display:grid; grid-template-columns:19cqw minmax(0,1fr); gap:2.6cqw; align-items:stretch; }
 #essay strong.collab-scene-six {
-  background:#dfe9f3; color:#29465d; display:grid; place-items:center; border-radius:1.35cqw;
-  font-size:19cqw; line-height:1; font-weight:770; letter-spacing:-.04em;
+  background:#25435c; color:#dfebf4; display:grid; place-items:center; border-radius:1.25cqw;
+  font-size:19cqw; line-height:1; font-weight:790; letter-spacing:-.04em;
 }
-.collab-scene-tools-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.95cqw; }
+.collab-scene-tools-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2cqw; }
 .collab-scene-tools-grid > li {
-  padding:.95cqw 1.18cqw; border-radius:.78cqw; background:#fffdf8;
-  border:1px solid #d8e1ea; box-shadow:0 .35cqw .9cqw #29465d10;
+  padding:1.4cqw 1.25cqw; border-radius:.9cqw; background:#fffdf8;
+  box-shadow:0 .55cqw 1.15cqw #29465d1a;
 }
-#essay .collab-scene-tools-grid h2 { display:flex; align-items:center; gap:.7cqw; margin-bottom:.34cqw; font-size:1.83cqw; }
-.collab-scene-tools-grid .collab-crop { flex:none; width:2.9cqw; border-radius:.62cqw; }
-.collab-scene-tools-grid > li > ul { display:grid; gap:.15cqw; font-size:1.27cqw; line-height:1.25; }
+.collab-scene-tools-grid > li:is(:nth-child(2), :nth-child(6)) { background:var(--scene-soft); }
+#essay .collab-scene-tools-grid h2 { display:flex; align-items:center; gap:.7cqw; margin-bottom:.75cqw; font-size:1.9cqw; }
+.collab-scene-tools-grid .collab-crop { flex:none; width:3.25cqw; border-radius:.62cqw; }
+.collab-scene-tools-grid > li > ul { display:grid; gap:.38cqw; font-size:1.34cqw; line-height:1.3; }
 .collab-scene-tools-grid > li > ul > li::before { content:"– "; color:#50718c; }
 
-.collab-scene-meetings { display:grid; grid-template-columns:1.4fr .9fr; gap:2.6cqw; align-items:center; }
-.collab-scene-records { display:grid; grid-template-columns:.78fr 1fr; gap:1.1cqw; }
+.collab-scene-meetings { display:grid; grid-template-columns:1.6fr .9fr; gap:2.8cqw; align-items:center; }
+.collab-scene-records { display:grid; grid-template-columns:.76fr 1fr; gap:1.25cqw; }
 .collab-scene-records figcaption { margin-bottom:.7cqw; color:var(--scene-accent); font-size:1.43cqw; font-weight:690; }
-.collab-scene-meeting-notes { clip-path:polygon(0 0,72.7% 0,72.7% 26.8%,100% 26.8%,100% 100%,22.9% 100%,22.9% 69%,0 69%); }
-.collab-scene-counts { display:grid; gap:.66cqw; }
-.collab-scene-counts > div { padding:.55cqw 0 .65cqw; border-bottom:1px solid var(--scene-rule); }
+.collab-scene-meeting-notes { clip-path:polygon(0 0,72.6% 0,72.6% 26.9%,100% 26.9%,100% 100%,23% 100%,23% 69%,0 69%); }
+.collab-scene-counts { display:grid; padding-left:1.7cqw; border-left:1px solid var(--scene-rule); }
+.collab-scene-counts > div { padding:1cqw 0; border-bottom:1px solid var(--scene-rule); }
 .collab-scene-counts > div:last-child { border:0; }
-.collab-scene-counts dt { font-size:1.75cqw; font-weight:720; color:var(--scene-accent); line-height:1.1; }
-#essay .collab-scene-counts dt strong { display:inline; color:var(--scene-ink); font-size:2.7cqw; line-height:1; letter-spacing:normal; }
-.collab-scene-counts dd { margin-top:.45cqw!important; font-size:1.44cqw; line-height:1.35; }
+.collab-scene-counts dt { display:flex; align-items:baseline; justify-content:space-between; gap:.5cqw; font-size:1.65cqw; font-weight:720; color:var(--scene-accent); line-height:1.1; }
+#essay .collab-scene-counts dt strong { color:var(--scene-ink); font-size:2.95cqw; line-height:1; letter-spacing:normal; font-variant-numeric:tabular-nums; }
+.collab-scene-counts dd { margin-top:.5cqw!important; font-size:1.5cqw; line-height:1.35; }
 
-.collab-scene-workflow-grid { display:grid; grid-template-columns:1.65fr .78fr 1fr; gap:1.7cqw; align-items:center; }
-.collab-scene-alerts { display:grid; grid-template-columns:1fr 1fr; gap:.55cqw; }
-.collab-scene-alerts .collab-crop { border:1px solid var(--scene-rule); }
-#essay .collab-scene-lens { position:relative; z-index:1; margin-left:-.65cqw; }
-.collab-scene-lens::before { content:""; position:absolute; top:53%; left:-1.9cqw; width:2.2cqw; height:1px; background:var(--scene-accent); transform:rotate(-13deg); transform-origin:right; }
-.collab-scene-lens .collab-crop { border-radius:50%; outline:1px solid var(--scene-accent); }
-.collab-scene-steps { display:grid; gap:1.05cqw; }
-.collab-scene-steps li { display:grid; gap:.34cqw; padding-bottom:.78cqw; border-bottom:1px solid var(--scene-rule); }
-.collab-scene-steps li:last-child { border:0; }
+.collab-scene-workflow-grid { display:grid; grid-template-columns:2.25fr 1fr; gap:3cqw; align-items:center; }
+.collab-scene-evidence { display:grid; grid-template-columns:2.3fr 1fr; gap:1.7cqw; align-items:center; }
+.collab-scene-alerts { display:grid; grid-template-columns:411fr 434fr; gap:.55cqw; }
+.collab-scene-alerts .collab-crop { border-radius:.35cqw; }
+#essay .collab-scene-lens { position:relative; z-index:1; }
+.collab-scene-lens::before { content:""; position:absolute; top:64%; right:99%; width:5.5cqw; height:1px; background:var(--scene-accent); transform:rotate(-32deg); transform-origin:right; }
+.collab-scene-lens .collab-crop { border-radius:50%; outline:2px solid var(--scene-accent); }
+.collab-scene-steps { display:grid; gap:1.3cqw; }
+.collab-scene-steps li { display:grid; gap:.35cqw; }
+.collab-scene-steps li:not(:last-child)::after { content:""; width:1.7cqw; height:1px; margin-top:.35cqw; background:var(--scene-rule); }
 .collab-scene-steps b { font-size:2.14cqw; font-weight:760; color:var(--scene-accent); }
-.collab-scene-steps span { font-size:1.35cqw; line-height:1.25; }
+.collab-scene-steps span { font-size:1.52cqw; line-height:1.3; }
 
 .collab-scene-wbs { display:grid; }
 #essay .collab-scene-wbs figure { width:100%; margin:auto; }
-.collab-scene-wbs .collab-crop { border-radius:.55cqw; box-shadow:0 .35cqw 1.3cqw #29465d16; }
+.collab-scene-wbs .collab-crop { clip-path:polygon(0 0,54.3% 0,54.3% 21.5%,100% 21.5%,100% 100%,42.6% 100%,42.6% 85.1%,0 85.1%); }
 .collab-scene-flow { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:1.65cqw; }
-#essay .collab-scene-flow figure { display:grid; gap:.55cqw; padding:1.12cqw; border-radius:.85cqw; background:#fffdf9; border:1px solid #cbd8e4; }
-#essay .collab-scene-flow figure p,#essay .collab-scene-flow figcaption { font-size:1.31cqw; font-weight:650; line-height:1.3; }
+#essay .collab-scene-flow figure { display:grid; gap:.65cqw; }
+#essay .collab-scene-flow figure p,#essay .collab-scene-flow figcaption { font-size:1.5cqw; font-weight:650; line-height:1.3; }
 #essay .collab-scene-flow figure p { color:var(--scene-accent); }
-.collab-scene-arrow { color:var(--scene-accent); font-size:3.1cqw; font-weight:730; line-height:1; }
+.collab-scene-arrow { color:var(--scene-accent); font-size:3.2cqw; font-weight:730; line-height:1; }
 
 #essay .collab-scene-subtitle { color:var(--scene-accent); font-size:1.48cqw; font-weight:690; }
 .collab-scene-docs { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); gap:1.15cqw; align-items:stretch; }
 #essay .collab-scene-docs article {
-  display:grid; align-content:center; align-items:center; text-align:center; gap:.7cqw; width:auto; padding:1cqw .6cqw;
-  border-top:1px solid var(--scene-rule); font-size:1.32cqw; line-height:1.3; letter-spacing:normal;
+  display:grid; grid-template-rows:11.5cqw auto auto 1fr; justify-items:center;
+  text-align:center; gap:.9cqw; width:auto; padding:1.45cqw .6cqw;
+  background:var(--scene-soft); border-radius:1cqw; font-size:1.51cqw; line-height:1.35; letter-spacing:normal;
 }
-.collab-scene-docs .collab-crop { width:10cqw; margin:auto; mix-blend-mode:multiply; }
-.collab-scene-docs .collab-scene-arrow { align-self:center; font-size:2.4cqw; }
+.collab-scene-docs article:nth-of-type(2) { background:#eef1f3; }
+.collab-scene-docs article:nth-of-type(3) { background:#eee8dd; }
+.collab-scene-docs .collab-crop { width:calc(var(--crop-w) * .052cqw); margin:auto; mix-blend-mode:multiply; }
+.collab-scene-docs .collab-scene-arrow { align-self:center; font-size:2.5cqw; }
 #essay .collab-scene-docs .collab-scene-doc-role { color:var(--scene-accent); font-weight:750; }
+#essay .collab-scene-docs .collab-scene-decision { color:inherit; font-weight:820; }
 
 @media (prefers-reduced-motion:no-preference) {
-  .collab-scene [data-beat="1"] { --scene-delay:100ms; }
-  .collab-scene [data-beat="2"] { --scene-delay:200ms; }
-  .collab-scene [data-beat="3"] { --scene-delay:300ms; }
-  .collab-scene [data-beat="4"] { --scene-delay:400ms; }
-  .collab-scene [data-beat="5"] { --scene-delay:500ms; }
-  .collab-playing [data-beat] { animation:collab-scene-arrive .4s cubic-bezier(.2,.65,.25,1) var(--scene-delay,0ms) both; }
+  .collab-scene [data-beat="1"] { --scene-delay:65ms; }
+  .collab-scene [data-beat="2"] { --scene-delay:130ms; }
+  .collab-scene [data-beat="3"] { --scene-delay:195ms; }
+  .collab-scene [data-beat="4"] { --scene-delay:260ms; }
+  .collab-scene [data-beat="5"] { --scene-delay:325ms; }
+  .collab-playing [data-beat] { animation:problem-rise .36s var(--slide-ease) var(--scene-delay,0ms) both; }
   .collab-playing [data-motion="forward"] { animation-name:collab-scene-forward; }
   .collab-playing [data-motion="focus"] { animation-name:collab-scene-focus; }
-  .collab-playing [data-motion="wipe"] { animation-name:collab-scene-wipe; animation-duration:.56s; }
-  @keyframes collab-scene-arrive { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:none} }
-  @keyframes collab-scene-forward { from{opacity:0;transform:translateX(-5px)} to{opacity:1;transform:none} }
-  @keyframes collab-scene-focus { from{opacity:0;transform:translateX(-4px) scale(.98)} to{opacity:1;transform:none} }
+  .collab-playing [data-motion="wipe"] { animation-name:collab-scene-wipe; animation-duration:.58s; }
+  @keyframes collab-scene-forward { from{opacity:0;transform:translateX(-6px)} to{opacity:1;transform:none} }
+  @keyframes collab-scene-focus { from{opacity:0;transform:translateX(-6px) scale(.985)} to{opacity:1;transform:none} }
   @keyframes collab-scene-wipe { from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0)} }
 }
 
 @media (max-width:650px) and (orientation:portrait) {
   #essay .collab-scene-page { height:auto; }
-  #essay .collab-scene-page .collab-scene { width:100%; min-height:0; aspect-ratio:auto; padding:4cqw 4.3cqw 6cqw; gap:3.15cqw; }
+  #essay .collab-scene-page .pdf-frame { width:100%; aspect-ratio:auto; }
+  #essay .collab-scene-page .collab-scene { height:auto; padding:4cqw 4.3cqw 6cqw; gap:3.15cqw; }
   #essay .collab-scene h1 { font-size:5.85cqw; }
-  #essay .collab-scene-mast,.collab-scene-number { font-size:2.55cqw; }
+  #essay .collab-scene-mast,.collab-scene-number { font-size:max(11px,2.55cqw); }
   .collab-scene-mast b { font-size:3.3cqw; }
   .collab-scene-number { bottom:1.5cqw; }
   .collab-scene-tools { grid-template-columns:1fr; gap:2cqw; }
   #essay strong.collab-scene-six { min-height:15cqw; font-size:13cqw; }
-  .collab-scene-tools-grid { gap:1.5cqw; }
+  .collab-scene-tools-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5cqw; }
   .collab-scene-tools-grid > li { padding:1.2cqw 1.55cqw; }
   #essay .collab-scene-tools-grid h2 { font-size:3.2cqw; gap:1cqw; }
   .collab-scene-tools-grid .collab-crop { width:5.6cqw; }
-  .collab-scene-tools-grid > li > ul { font-size:2.7cqw; }
+  .collab-scene-tools-grid > li > ul { font-size:max(12px,2.7cqw); }
   .collab-scene-meetings { grid-template-columns:1fr; gap:2.6cqw; }
   .collab-scene-records { gap:2.1cqw; }
-  .collab-scene-records figcaption { font-size:2.85cqw; }
-  .collab-scene-counts { grid-template-columns:1fr 1fr; gap:1cqw 2.8cqw; }
+  .collab-scene-records figcaption { font-size:max(12px,2.85cqw); }
+  .collab-scene-counts { grid-template-columns:1fr 1fr; gap:1cqw 2.8cqw; padding-left:0; border-left:0; }
+  .collab-scene-counts > div:nth-last-child(2) { border:0; }
   .collab-scene-counts dt { font-size:3.05cqw; }
   #essay .collab-scene-counts dt strong { font-size:4.8cqw; }
-  .collab-scene-counts dd { font-size:2.65cqw; }
-  .collab-scene-workflow-grid { grid-template-columns:1.7fr 1fr; gap:2.2cqw; }
+  .collab-scene-counts dd { font-size:max(12px,2.65cqw); }
+  .collab-scene-workflow-grid { grid-template-columns:1fr; gap:3cqw; }
+  .collab-scene-evidence { width:min(100%,81cqw); margin-inline:auto; }
   .collab-scene-steps { grid-column:1 / -1; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.4cqw; }
-  .collab-scene-steps li { border:0; }
+  .collab-scene-steps li:not(:last-child)::after { display:none; }
   .collab-scene-steps b { font-size:3.35cqw; }
-  .collab-scene-steps span { font-size:2.65cqw; }
-  #essay .collab-scene .collab-scene-summary { font-size:2.65cqw; padding:1.65cqw 1cqw; }
+  .collab-scene-steps span { font-size:max(12px,2.65cqw); }
+  #essay .collab-scene .collab-scene-summary { font-size:max(12px,2.65cqw); padding:1.65cqw 1cqw; }
   .collab-scene-flow { gap:1.2cqw; }
-  #essay .collab-scene-flow figure { gap:1cqw; padding:1.25cqw; }
+  #essay .collab-scene-flow figure { gap:1cqw; }
   #essay .collab-scene h2 { font-size:3.35cqw; }
-  #essay .collab-scene-flow figure p,#essay .collab-scene-flow figcaption { font-size:2.48cqw; }
+  #essay .collab-scene-flow figure p,#essay .collab-scene-flow figcaption { font-size:max(12px,2.48cqw); }
   .collab-scene-arrow { font-size:4.2cqw; }
   #essay .collab-scene-subtitle { font-size:3cqw; }
   .collab-scene-docs { gap:.8cqw; }
-  #essay .collab-scene-docs article { font-size:2.5cqw; gap:1.5cqw; padding:1.5cqw 0; }
-  .collab-scene-docs .collab-crop { width:16cqw; }
+  #essay .collab-scene-docs article { grid-template-rows:17cqw auto auto 1fr; font-size:max(12px,2.5cqw); gap:1.5cqw; padding:1.5cqw .6cqw; }
+  .collab-scene-docs .collab-crop { width:calc(var(--crop-w) * .077cqw); }
   .collab-scene-docs .collab-scene-arrow { font-size:2.7cqw; }
 }
 </style><body class="opening">
@@ -1677,97 +1685,111 @@ body>header{justify-content:flex-end}
 
 <template id="collab-section-content"><section class="leaf problem-page pdf-page" data-pdf-page="70" aria-label="PDF 70페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-070.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:100%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-070.png" alt="" style="width:100%;height:100%;left:0%;top:0%"></div></div></div></section>
 <section class="leaf problem-page pdf-page collab-scene-page" data-pdf-page="71" aria-label="58페이지 협업 도구와 활용 목적">
-  <div class="problem-frame pdf-frame collab-scene">
-    <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
-    <h1>협업 도구와 활용 목적</h1>
-    <div class="collab-scene-body collab-scene-tools">
-      <strong class="collab-scene-six">6</strong>
-      <ul class="collab-scene-tools-grid">
-        <li data-beat="0"><h2><span class="collab-crop" style="--crop-x:134;--crop-y:379;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>Notion</h2><ul><li>회의록과 기획안 작성</li><li>팀 진행 상황 공유</li></ul></li>
-        <li data-beat="1"><h2><span class="collab-crop" style="--crop-x:718;--crop-y:379;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>Google Sheets</h2><ul><li>WBS·요구사항·기능명세 관리</li><li>산출물과 테스트 결과 기록</li></ul></li>
-        <li data-beat="2"><h2><span class="collab-crop" style="--crop-x:1303;--crop-y:379;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>Figma</h2><ul><li>와이어프레임·UI 설계</li><li>화면 흐름과 프로토타입 공유</li></ul></li>
-        <li data-beat="3"><h2><span class="collab-crop" style="--crop-x:134;--crop-y:667;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>Swagger</h2><ul><li>API 요청·응답 구조 확인</li><li>호출 테스트와 FE·BE 연동</li></ul></li>
-        <li data-beat="4"><h2><span class="collab-crop" style="--crop-x:718;--crop-y:667;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>GitHub</h2><ul><li>Issue 관리와 PR 병합</li><li>버전 관리 및 CI/CD</li></ul></li>
-        <li data-beat="5"><h2><span class="collab-crop" style="--crop-x:1303;--crop-y:667;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>Discord</h2><ul><li>온라인 회의와 이슈 공유</li><li>GitHub 활동 알림</li></ul></li>
-      </ul>
+  <div class="problem-frame pdf-frame">
+    <div class="collab-scene">
+      <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
+      <h1>협업 도구와 활용 목적</h1>
+      <div class="collab-scene-body collab-scene-tools">
+        <strong class="collab-scene-six">6</strong>
+        <ul class="collab-scene-tools-grid">
+          <li data-beat="0"><h2><span class="collab-crop" style="--crop-x:134;--crop-y:379;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>Notion</h2><ul><li>회의록과 기획안 작성</li><li>팀 진행 상황 공유</li></ul></li>
+          <li data-beat="1"><h2><span class="collab-crop" style="--crop-x:718;--crop-y:379;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>Google Sheets</h2><ul><li>WBS·요구사항·기능명세 관리</li><li>산출물과 테스트 결과 기록</li></ul></li>
+          <li data-beat="2"><h2><span class="collab-crop" style="--crop-x:1303;--crop-y:379;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>Figma</h2><ul><li>와이어프레임·UI 설계</li><li>화면 흐름과 프로토타입 공유</li></ul></li>
+          <li data-beat="3"><h2><span class="collab-crop" style="--crop-x:134;--crop-y:667;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>Swagger</h2><ul><li>API 요청·응답 구조 확인</li><li>호출 테스트와 FE·BE 연동</li></ul></li>
+          <li data-beat="4"><h2><span class="collab-crop" style="--crop-x:718;--crop-y:667;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>GitHub</h2><ul><li>Issue 관리와 PR 병합</li><li>버전 관리 및 CI/CD</li></ul></li>
+          <li data-beat="5"><h2><span class="collab-crop" style="--crop-x:1303;--crop-y:667;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>Discord</h2><ul><li>온라인 회의와 이슈 공유</li><li>GitHub 활동 알림</li></ul></li>
+        </ul>
+      </div>
+      <span class="collab-scene-number">58</span>
     </div>
-    <span class="collab-scene-number">58</span>
   </div>
 </section>
 <section class="leaf problem-page pdf-page collab-scene-page" data-pdf-page="72" aria-label="59페이지 회의와 의사결정 공유">
-  <div class="problem-frame pdf-frame collab-scene collab-scene-dark">
-    <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
-    <h1>회의와 의사결정 공유</h1>
-    <div class="collab-scene-body collab-scene-meetings">
-      <div class="collab-scene-records" data-beat="0">
-        <figure><figcaption>회의 일정 관리</figcaption><span class="collab-crop" style="--crop-x:134;--crop-y:361;--crop-w:428;--crop-h:581"><img src="assets/slides/page-072.png" alt="회의 일정 관리 표" loading="lazy"></span></figure>
-        <figure><figcaption>회의록 및 의사결정 기록</figcaption><span class="collab-crop collab-scene-meeting-notes" style="--crop-x:603;--crop-y:361;--crop-w:562;--crop-h:621"><img src="assets/slides/page-072.png" alt="회의록과 의사결정 기록 두 장" loading="lazy"></span></figure>
+  <div class="problem-frame pdf-frame">
+    <div class="collab-scene collab-scene-dark">
+      <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
+      <h1>회의와 의사결정 공유</h1>
+      <div class="collab-scene-body collab-scene-meetings">
+        <div class="collab-scene-records" data-beat="0">
+          <figure><figcaption>회의 일정 관리</figcaption><span class="collab-crop" style="--crop-x:134;--crop-y:361;--crop-w:428;--crop-h:581"><img src="assets/slides/page-072.png" alt="회의 일정 관리 표" loading="lazy"></span></figure>
+          <figure><figcaption>회의록 및 의사결정 기록</figcaption><span class="collab-crop collab-scene-meeting-notes" style="--crop-x:603;--crop-y:361;--crop-w:562;--crop-h:621"><img src="assets/slides/page-072.png" alt="회의록과 의사결정 기록 두 장" loading="lazy"></span></figure>
+        </div>
+        <dl class="collab-scene-counts" data-beat="1">
+          <div><dt>기획 회의 <span>·</span> <strong>8회</strong></dt><dd>주제 선정과 서비스 기능 설계</dd></div>
+          <div><dt>주간 회의 <span>·</span> <strong>4회</strong></dt><dd>매주 목요일 진척도 점검과 다음 주 일정 수립</dd></div>
+          <div><dt>스크럼 <span>·</span> <strong>3회</strong></dt><dd>개발 현황·기술 이슈 공유와 당일 업무 조율</dd></div>
+          <div><dt>임시 회의 <span>·</span> <strong>3회</strong></dt><dd>주말 통합 테스트 결과 검토와 개선 업무 분담</dd></div>
+        </dl>
       </div>
-      <dl class="collab-scene-counts" data-beat="1">
-        <div><dt>기획 회의 <span>·</span> <strong>8회</strong></dt><dd>주제 선정과 서비스 기능 설계</dd></div>
-        <div><dt>주간 회의 <span>·</span> <strong>4회</strong></dt><dd>매주 목요일 진척도 점검과 다음 주 일정 수립</dd></div>
-        <div><dt>스크럼 <span>·</span> <strong>3회</strong></dt><dd>개발 현황·기술 이슈 공유와 당일 업무 조율</dd></div>
-        <div><dt>임시 회의 <span>·</span> <strong>3회</strong></dt><dd>주말 통합 테스트 결과 검토와 개선 업무 분담</dd></div>
-      </dl>
+      <span class="collab-scene-number">59</span>
     </div>
-    <span class="collab-scene-number">59</span>
   </div>
 </section>
 <section class="leaf problem-page pdf-page collab-scene-page" data-pdf-page="73" aria-label="60페이지 GitHub와 Discord 개발 협업">
-  <div class="problem-frame pdf-frame collab-scene collab-scene-dark collab-scene-workflow">
-    <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
-    <h1>GitHub와 Discord 개발 협업</h1>
-    <div class="collab-scene-body collab-scene-workflow-grid">
-      <div class="collab-scene-alerts" data-beat="0"><span class="collab-crop" style="--crop-x:96;--crop-y:341;--crop-w:411;--crop-h:578"><img src="assets/slides/page-073.png" alt="Discord의 PR 생성 및 Push 알림" loading="lazy"></span><span class="collab-crop" style="--crop-x:526;--crop-y:341;--crop-w:434;--crop-h:578"><img src="assets/slides/page-073.png" alt="Discord의 Push 및 PR 병합 알림" loading="lazy"></span></div>
-      <figure class="collab-scene-lens" data-beat="2" data-motion="focus"><span class="collab-crop" style="--crop-x:995;--crop-y:265;--crop-w:414;--crop-h:414"><img src="assets/slides/page-073.png" alt="PR 병합 알림 확대" loading="lazy"></span></figure>
-      <ol class="collab-scene-steps" data-beat="3">
-        <li><b>Issue 생성</b><span>작업 목적과 범위 공유</span></li>
-        <li><b>PR 생성</b><span>변경사항과 테스트 결과 공유</span></li>
-        <li><b>Merge</b><span>dev 브랜치 반영 확인</span></li>
-      </ol>
+  <div class="problem-frame pdf-frame">
+    <div class="collab-scene collab-scene-dark">
+      <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
+      <h1>GitHub와 Discord 개발 협업</h1>
+      <div class="collab-scene-body collab-scene-workflow-grid">
+        <div class="collab-scene-evidence">
+          <div class="collab-scene-alerts" data-beat="0"><span class="collab-crop" style="--crop-x:96;--crop-y:341;--crop-w:411;--crop-h:578"><img src="assets/slides/page-073.png" alt="Discord의 PR 생성 및 Push 알림" loading="lazy"></span><span class="collab-crop" style="--crop-x:526;--crop-y:341;--crop-w:434;--crop-h:578"><img src="assets/slides/page-073.png" alt="Discord의 Push 및 PR 병합 알림" loading="lazy"></span></div>
+          <figure class="collab-scene-lens" data-beat="2" data-motion="focus"><span class="collab-crop" style="--crop-x:995;--crop-y:265;--crop-w:414;--crop-h:414"><img src="assets/slides/page-073.png" alt="PR 병합 알림 확대" loading="lazy"></span></figure>
+        </div>
+        <ol class="collab-scene-steps" data-beat="1">
+          <li><b>Issue 생성</b><span>작업 목적과 범위 공유</span></li>
+          <li><b>PR 생성</b><span>변경사항과 테스트 결과 공유</span></li>
+          <li><b>Merge</b><span>dev 브랜치 반영 확인</span></li>
+        </ol>
+      </div>
+      <p class="collab-scene-summary">GitHub와 Discord를 연동해 작업 시작부터 병합까지 팀 채널에 실시간 알림</p>
+      <span class="collab-scene-number">60</span>
     </div>
-    <p class="collab-scene-summary">GitHub와 Discord를 연동해 작업 시작부터 병합까지 팀 채널에 실시간 알림</p>
-    <span class="collab-scene-number">60</span>
   </div>
 </section>
 <section class="leaf problem-page pdf-page collab-scene-page" data-pdf-page="74" aria-label="61페이지 WBS 일정 관리">
-  <div class="problem-frame pdf-frame collab-scene">
-    <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
-    <h1>WBS 일정 관리</h1>
-    <div class="collab-scene-body collab-scene-wbs">
-      <figure data-beat="0" data-motion="wipe"><span class="collab-crop" style="--crop-x:90;--crop-y:298;--crop-w:1740;--crop-h:580"><img src="assets/slides/page-074.png" alt="겹쳐 놓은 원본 WBS 일정표 두 장" loading="lazy"></span></figure>
+  <div class="problem-frame pdf-frame">
+    <div class="collab-scene">
+      <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
+      <h1>WBS 일정 관리</h1>
+      <div class="collab-scene-body collab-scene-wbs">
+        <figure data-beat="0" data-motion="wipe"><span class="collab-crop" style="--crop-x:90;--crop-y:298;--crop-w:1740;--crop-h:580"><img src="assets/slides/page-074.png" alt="겹쳐 놓은 원본 WBS 일정표 두 장" loading="lazy"></span></figure>
+      </div>
+      <p class="collab-scene-summary">단계별 일정 수립 · 개발 이슈에 따른 일정과 우선순위 조율</p>
+      <span class="collab-scene-number">61</span>
     </div>
-    <p class="collab-scene-summary">단계별 일정 수립 · 개발 이슈에 따른 일정과 우선순위 조율</p>
-    <span class="collab-scene-number">61</span>
   </div>
 </section>
 <section class="leaf problem-page pdf-page collab-scene-page" data-pdf-page="75" aria-label="62페이지 화면 설계와 API 연동">
-  <div class="problem-frame pdf-frame collab-scene collab-scene-blue">
-    <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
-    <h1>화면 설계와 API 연동</h1>
-    <div class="collab-scene-body collab-scene-flow">
-      <figure data-beat="0"><h2>Figma</h2><p>와이어프레임 및 UI 설계</p><span class="collab-crop" style="--crop-x:124;--crop-y:426;--crop-w:707;--crop-h:412"><img src="assets/slides/page-075.png" alt="Figma 와이어프레임 보드" loading="lazy"></span><figcaption>화면별 기능과 사용자 흐름 구체화</figcaption></figure>
-      <span class="collab-scene-arrow" data-beat="2" data-motion="forward" aria-hidden="true">→</span>
-      <figure data-beat="3"><h2>Swagger</h2><p>API 명세 확인 및 연동</p><span class="collab-crop" style="--crop-x:1100;--crop-y:426;--crop-w:699;--crop-h:412"><img src="assets/slides/page-075.png" alt="Swagger API 명세 화면" loading="lazy"></span><figcaption>API 요청·응답 확인 및 FE·BE 연동</figcaption></figure>
+  <div class="problem-frame pdf-frame">
+    <div class="collab-scene collab-scene-blue">
+      <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
+      <h1>화면 설계와 API 연동</h1>
+      <div class="collab-scene-body collab-scene-flow">
+        <figure data-beat="0" data-motion="forward"><h2>Figma</h2><p>와이어프레임 및 UI 설계</p><span class="collab-crop" style="--crop-x:124;--crop-y:426;--crop-w:707;--crop-h:412"><img src="assets/slides/page-075.png" alt="Figma 와이어프레임 보드" loading="lazy"></span><figcaption>화면별 기능과 사용자 흐름 구체화</figcaption></figure>
+        <span class="collab-scene-arrow" data-beat="2" data-motion="forward" aria-hidden="true">→</span>
+        <figure data-beat="3" data-motion="forward"><h2>Swagger</h2><p>API 명세 확인 및 연동</p><span class="collab-crop" style="--crop-x:1100;--crop-y:426;--crop-w:699;--crop-h:412"><img src="assets/slides/page-075.png" alt="Swagger API 명세 화면" loading="lazy"></span><figcaption>API 요청·응답 확인 및 FE·BE 연동</figcaption></figure>
+      </div>
+      <p class="collab-scene-summary">화면 설계와 API 명세를 기반으로 프론트엔드·백엔드 협업</p>
+      <span class="collab-scene-number">62</span>
     </div>
-    <p class="collab-scene-summary" data-beat="4">화면 설계와 API 명세를 기반으로 프론트엔드·백엔드 협업</p>
-    <span class="collab-scene-number">62</span>
   </div>
 </section>
 <section class="leaf problem-page pdf-page collab-scene-page" data-pdf-page="76" aria-label="63페이지 AI Convention">
-  <div class="problem-frame pdf-frame collab-scene">
-    <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
-    <h1>AI Convention</h1>
-    <p class="collab-scene-subtitle">AI 개발 도구의 일관된 작업 수행을 위한 공통 문서 체계 구축</p>
-    <div class="collab-scene-body collab-scene-docs">
-      <article data-beat="0"><span class="collab-crop" style="--crop-x:287;--crop-y:338;--crop-w:166;--crop-h:196"><img src="assets/slides/page-076.png" alt="" loading="lazy"></span><h2>AGENTS.md</h2><p class="collab-scene-doc-role">AI가 지킬 작업 규칙</p><p>브랜치 · 커밋 · PR 규칙<br>기준과 다르면 멈추고 질문</p></article>
-      <span class="collab-scene-arrow" data-beat="1" data-motion="forward" aria-hidden="true">›››</span>
-      <article data-beat="2"><span class="collab-crop" style="--crop-x:862;--crop-y:351;--crop-w:211;--crop-h:179"><img src="assets/slides/page-076.png" alt="" loading="lazy"></span><h2>SPEC.md</h2><p class="collab-scene-doc-role">주요 결정 사항과 근거</p><p>확정된 결정 44건 기록<br>결정마다 이유까지 남김</p></article>
-      <span class="collab-scene-arrow" data-beat="3" data-motion="forward" aria-hidden="true">›››</span>
-      <article data-beat="4"><span class="collab-crop" style="--crop-x:1438;--crop-y:362;--crop-w:216;--crop-h:169"><img src="assets/slides/page-076.png" alt="" loading="lazy"></span><h2>README.md</h2><p class="collab-scene-doc-role">누구나 같은 방법으로 실행</p><p>역할별 실행 방법<br>데이터 복원 · 스키마 변경 절차</p></article>
+  <div class="problem-frame pdf-frame">
+    <div class="collab-scene">
+      <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
+      <h1>AI Convention</h1>
+      <p class="collab-scene-subtitle">AI 개발 도구의 일관된 작업 수행을 위한 공통 문서 체계 구축</p>
+      <div class="collab-scene-body collab-scene-docs">
+        <article data-beat="0"><span class="collab-crop" style="--crop-x:287;--crop-y:338;--crop-w:166;--crop-h:196"><img src="assets/slides/page-076.png" alt="" loading="lazy"></span><h2>AGENTS.md</h2><p class="collab-scene-doc-role">AI가 지킬 작업 규칙</p><p>브랜치 · 커밋 · PR 규칙<br>기준과 다르면 멈추고 질문</p></article>
+        <span class="collab-scene-arrow" data-beat="1" data-motion="forward" aria-hidden="true">›››</span>
+        <article data-beat="2"><span class="collab-crop" style="--crop-x:862;--crop-y:351;--crop-w:211;--crop-h:179"><img src="assets/slides/page-076.png" alt="" loading="lazy"></span><h2>SPEC.md</h2><p class="collab-scene-doc-role">주요 결정 사항과 근거</p><p>확정된 결정 44건 기록<br>결정마다 이유까지 남김</p></article>
+        <span class="collab-scene-arrow" data-beat="3" data-motion="forward" aria-hidden="true">›››</span>
+        <article data-beat="4"><span class="collab-crop" style="--crop-x:1438;--crop-y:362;--crop-w:216;--crop-h:169"><img src="assets/slides/page-076.png" alt="" loading="lazy"></span><h2>README.md</h2><p class="collab-scene-doc-role">누구나 같은 방법으로 실행</p><p>역할별 실행 방법<br>데이터 복원 · 스키마 변경 절차</p></article>
+      </div>
+      <p class="collab-scene-summary">Claude Code · Codex는 작업 전에 이 문서를 먼저 읽고, server · front 두 저장소 모두 같은 구조로 운영</p>
+      <span class="collab-scene-number">63</span>
     </div>
-    <p class="collab-scene-summary" data-beat="5">Claude Code · Codex는 작업 전에 이 문서를 먼저 읽고, server · front 두 저장소 모두 같은 구조로 운영</p>
-    <span class="collab-scene-number">63</span>
   </div>
 </section>
 <nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template>
