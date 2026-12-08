@@ -795,75 +795,54 @@
   "66": [
     {
       "type": "count",
+      "size": 38,
+      "decimals": 0,
+      "color": "#2b638c",
+      "textY": 32,
+      "delay": 0,
       "box": [
-        117,
-        307,
-        95,
-        44
+        1447,
+        751,
+        70,
+        39
       ],
-      "value": 77.1,
-      "size": 32,
-      "decimals": 1,
-      "color": "#111",
-      "suffix": "%",
-      "background": "rgb(255,255,255)",
-      "fitWidth": true,
-      "textY": 30.78,
-      "textX": 2
+      "value": 917,
+      "background": "rgb(247,225,162)",
+      "from": 0
     },
     {
       "type": "count",
-      "box": [
-        574,
-        307,
-        116,
-        44
-      ],
-      "value": 71.93,
-      "size": 32,
+      "size": 38,
       "decimals": 2,
-      "color": "#111",
-      "suffix": "%",
-      "background": "rgb(255,255,255)",
-      "fitWidth": true,
-      "textY": 30.78,
-      "textX": 2
-    },
-    {
-      "type": "count",
+      "color": "#2b638c",
+      "textY": 32,
+      "delay": 220,
       "box": [
-        1016,
-        307,
-        117,
-        44
-      ],
-      "value": 71.65,
-      "size": 32,
-      "decimals": 2,
-      "color": "#111",
-      "suffix": "%",
-      "background": "rgb(255,255,255)",
-      "fitWidth": true,
-      "textY": 30.78,
-      "textX": 2
-    },
-    {
-      "type": "count",
-      "box": [
-        1465,
-        312,
-        124,
-        44
+        1483,
+        805,
+        131,
+        40
       ],
       "value": 80.23,
-      "size": 32,
-      "decimals": 2,
-      "color": "#111",
       "suffix": "%",
-      "background": "rgb(255,255,255)",
-      "fitWidth": true,
-      "textY": 30.78,
-      "textX": 2
+      "background": "rgb(247,225,162)"
+    },
+    {
+      "type": "count",
+      "size": 38,
+      "decimals": 2,
+      "color": "#2b638c",
+      "textY": 32,
+      "delay": 440,
+      "box": [
+        1483,
+        857,
+        131,
+        40
+      ],
+      "value": 71.93,
+      "suffix": "%",
+      "background": "rgb(247,225,162)"
     },
     {
       "type": "row",
@@ -1184,16 +1163,18 @@
       "type": "count",
       "box": [
         1168,
-        643,
-        67,
-        40
+        647,
+        73,
+        33
       ],
       "value": 228,
-      "size": 39,
+      "size": 36,
       "decimals": 0,
       "color": "#415f7a",
       "background": "rgb(247,225,162)",
-      "fitWidth": true
+      "backgroundWidth": 67,
+      "textY": 29,
+      "radius": 3
     },
     {
       "type": "row",
@@ -1277,31 +1258,40 @@
     {
       "type": "count",
       "box": [
-        1097,
-        828,
-        47,
-        41
+        1096,
+        833,
+        49,
+        33
       ],
       "value": 63,
-      "size": 40,
+      "size": 38,
       "decimals": 0,
       "color": "#2b638c",
-      "background": "rgb(247,225,162)"
+      "background": "rgb(247,225,162)",
+      "textY": 30,
+      "textX": 1,
+      "fitWidth": true,
+      "radius": 3,
+      "delay": 0
     },
     {
       "type": "count",
       "box": [
-        1097,
-        880,
-        47,
-        41
+        1096,
+        885,
+        49,
+        34
       ],
       "value": 10,
-      "size": 40,
+      "size": 38,
       "decimals": 0,
       "color": "#2b638c",
-      "delay": 240,
-      "background": "rgb(247,225,162)"
+      "delay": 0,
+      "background": "rgb(247,225,162)",
+      "textY": 30,
+      "textX": 1,
+      "fitWidth": true,
+      "radius": 3
     }
   ]
 }

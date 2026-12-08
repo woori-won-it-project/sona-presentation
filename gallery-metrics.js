@@ -3,7 +3,8 @@
  const config=JSON.parse(document.querySelector('#pdf-motion-data').textContent);
  const detail=document.querySelector('#detail'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
  let active=null,raf=0,generation=0,lastScroll=performance.now();
- const waitsForArrival=page=>['54','69'].includes(page.dataset.pdfPage);
+ const preparesCounters=page=>['54','66','69'].includes(page.dataset.pdfPage);
+ const waitsForArrival=page=>page.dataset.pdfPage==='54';
  detail.addEventListener('scroll',()=>{lastScroll=performance.now()},{passive:true});
  const svgNS='http://www.w3.org/2000/svg';
  const percent=(n,base)=>n/base*100+'%';
@@ -11,7 +12,7 @@
  function format(e,n){return (e.prefix||'')+(e.comma?n.toLocaleString('en-US',{maximumFractionDigits:0}):n.toFixed(e.decimals||0))+(e.suffix||'')}
  function mount(page){
   const effects=config[page.dataset.pdfPage];if(!effects)return null;
-  const entranceDelay=['7','61','63','66','67','68'].includes(page.dataset.pdfPage)?0:1000;
+  const entranceDelay=['7','61','63','66','67','68','69'].includes(page.dataset.pdfPage)?0:1000;
   let layer=page.querySelector('.pdf-data-motion');if(layer)return layer;
   layer=document.createElement('div');layer.className='pdf-data-motion';layer.setAttribute('aria-hidden','true');
   const src=page.querySelector('.pdf-original').getAttribute('src');
@@ -20,10 +21,10 @@
    node.style.cssText=`left:${percent(x,1920)};top:${percent(y,1080)};width:${percent(w,1920)};height:${percent(h,1080)};--data-delay:${entranceDelay+(e.delay||0)}ms;--data-bg:${e.background}`;
    if(e.type==='count'){
     const svg=svgElement('svg',{viewBox:`0 0 ${w} ${h}`,preserveAspectRatio:'none'});
-    svg.append(svgElement('rect',{width:w,height:h,fill:e.background}));
+    svg.append(svgElement('rect',{width:e.backgroundWidth??w,height:h,rx:e.radius||0,fill:e.background}));
     const text=svgElement('text',{x:e.textX||0,y:e.textY??h*.81,fill:e.color,'font-size':e.size,'font-weight':e.weight||700,'font-family':'P, sans-serif'});
-    if(e.fitWidth){text.setAttribute('textLength',w-2-(e.textX||0));text.setAttribute('lengthAdjust','spacingAndGlyphs')}
-    text.textContent=format(e,waitsForArrival(page)?(e.from||0):e.value);svg.append(text);node.append(svg);node._counter={text,e};
+    // Keep the original font size as the counter gains digits.
+    text.textContent=format(e,preparesCounters(page)?(e.from||0):e.value);svg.append(text);node.append(svg);node._counter={text,e};
    }else if(e.type==='bar'){
     const crop=document.createElement('div');crop.className='pdf-data-bar-crop';const img=new Image();img.src=src;img.alt='';
     img.style.cssText=`width:${1920/w*100}%;height:${1080/h*100}%;left:${-x/w*100}%;top:${-y/h*100}%`;
@@ -40,15 +41,15 @@
   page.querySelector('.pdf-frame').append(layer);return layer;
  }
  function sync(){
-  if(!reduced.matches)for(const prepared of detail.querySelectorAll('.pdf-page:is([data-pdf-page="54"],[data-pdf-page="69"])'))mount(prepared);
+  if(!reduced.matches)for(const prepared of detail.querySelectorAll('.pdf-page:is([data-pdf-page="54"],[data-pdf-page="66"],[data-pdf-page="69"])'))mount(prepared);
   const page=detail.hidden?null:detail.querySelector('.pdf-page.current');
   if(page===active)return;
-  generation++;cancelAnimationFrame(raf);if(active){active.classList.remove('data-running');if(waitsForArrival(active))for(const node of active.querySelectorAll('.pdf-data-item'))if(node._counter)node._counter.text.textContent=format(node._counter.e,node._counter.e.from||0)}active=page;
+  generation++;cancelAnimationFrame(raf);if(active){active.classList.remove('data-running');if(preparesCounters(active))for(const node of active.querySelectorAll('.pdf-data-item'))if(node._counter)node._counter.text.textContent=format(node._counter.e,node._counter.e.from||0)}active=page;
   if(!page||reduced.matches)return;
   const layer=mount(page);if(!layer)return;
   const run=generation;
   for(const node of layer.children)if(node._counter)node._counter.text.textContent=format(node._counter.e,node._counter.e.from||0);
-  page.classList.add('data-running');const start=performance.now(),entranceDelay=['7','61','63','66','67','68'].includes(page.dataset.pdfPage)?0:1000;
+  page.classList.add('data-running');const start=performance.now(),entranceDelay=['7','61','63','66','67','68','69'].includes(page.dataset.pdfPage)?0:1000;
   const waitForArrival=waitsForArrival(page),counterDuration=1450+Math.max(0,...config[page.dataset.pdfPage].map(e=>e.delay||0));let counterStart=null;
   function tick(now){
    if(run!==generation||!page.isConnected)return;
