@@ -6,7 +6,8 @@
 .exhibition-heading::before{content:"";display:block;width:clamp(132px,13.2vw,189.2px);aspect-ratio:1;margin:0 auto clamp(15px,1.9svh,23px);background:url('assets/sona-intro-logo.png') center 52%/150% auto no-repeat}
 #exhibition-intro h1{font-family:P,sans-serif;font-size:clamp(29px,3.55vw,58px);font-weight:600;letter-spacing:-.035em;line-height:1.22;margin:clamp(14px,2.2svh,24px) auto clamp(12px,1.7svh,20px);max-width:1080px;text-wrap:balance}
 #exhibition-intro p{color:#60594c;font-size:clamp(17px,1.48vw,23px);font-weight:450;letter-spacing:.012em;margin:0 auto;line-height:1.5}
-.opening #skip{z-index:5;opacity:var(--intro-visibility,1);background:#29465d;border:0;border-radius:9px;color:#f8f4ec;font-size:clamp(13px,1vw,16px);font-weight:550;line-height:1.25;min-height:48px;padding:10px 20px}
+.opening #skip{z-index:5;opacity:var(--intro-visibility,1);border-radius:999px}
+.opening #skip{background:#29465d;border:0;color:#f8f4ec;font-size:clamp(13px,1vw,16px);font-weight:550;line-height:1.25;min-height:48px;padding:10px 20px}
 .opening #skip:hover{background:#203b50}
 .opening #skip:focus-visible{outline:2px solid #29465d;outline-offset:3px}
 .gallery-wordmark{font-size:15px;font-weight:600;letter-spacing:.16em;color:#29465d;white-space:nowrap}
