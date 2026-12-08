@@ -1448,6 +1448,9 @@ body>header{justify-content:flex-end}
 @media(prefers-reduced-motion:no-preference){#essay .pdf-page:is([data-pdf-page="54"],[data-pdf-page="69"]) .pdf-data-motion{display:block}}
 
 /* Animate the Section 07 crops over the original slide. Each matte masks only its own region. */
+@media(prefers-reduced-motion:reduce) {
+  #essay .pdf-collab-outgoing { display:none; }
+}
 @media(prefers-reduced-motion:no-preference) {
   #essay .pdf-collab-motion.current .pdf-original {
     animation:none;
@@ -1458,7 +1461,7 @@ body>header{justify-content:flex-end}
   #essay .pdf-collab-motion .pdf-piece {
     background:rgb(250,249,246);
     --collab-enter:pdf-collab-rise;
-    --collab-duration:.8s;
+    --collab-duration:.98s;
   }
   #essay .pdf-collab-motion.current .pdf-piece {
     /* Return each region to the original slide when its entrance finishes. */
@@ -1471,10 +1474,34 @@ body>header{justify-content:flex-end}
     --collab-enter:pdf-collab-fade-in;
   }
   #essay .pdf-collab-motion .pdf-collab-wbs {
-    --collab-duration:.9s;
+    --collab-duration:1s;
+  }
+  #essay .pdf-collab-motion .pdf-piece:first-child {
+    /* Keep the incoming heading faintly visible during the page dissolve. */
+    --collab-initial-opacity:.28;
+  }
+  #essay .pdf-collab-entering > .pdf-frame > .pdf-pieces > .pdf-piece,
+  #essay .pdf-collab-entering > .pdf-frame > .pdf-pieces > .pdf-piece > img {
+    animation-play-state:paused;
+  }
+  #essay .pdf-collab-outgoing {
+    position:absolute; inset:0; z-index:5; pointer-events:none;
+    background:rgb(250,249,246);
+  }
+  #essay .pdf-collab-motion .pdf-collab-lens {
+    --collab-enter:pdf-collab-lens-in;
+  }
+  #essay .pdf-collab-lens > img {
+    /* Origin and crop bounds in the source slide, centered on the circular inset. */
+    transform-origin:62.604167% 43.703704%;
+    clip-path:inset(23.611111% 25.729167% 35.462963% 50%);
+  }
+  @keyframes pdf-collab-lens-in {
+    from { opacity:0; transform:scale(.96) }
+    to { opacity:1; transform:none }
   }
   @keyframes pdf-collab-rise {
-    from { opacity:0; transform:translateY(min(6px,.36cqw)) }
+    from { opacity:var(--collab-initial-opacity,0); transform:translateY(min(6px,.36cqw)) }
     to { opacity:1; transform:none }
   }
   @keyframes pdf-collab-fade-in {
@@ -1562,53 +1589,53 @@ body>header{justify-content:flex-end}
 <template id="collab-section-content"><section class="leaf problem-page pdf-page" data-pdf-page="70" aria-label="PDF 70페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-070.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:100%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-070.png" alt="" style="width:100%;height:100%;left:0%;top:0%"></div></div></div></section>
 <section class="leaf problem-page pdf-page pdf-collab-motion" data-pdf-page="71" aria-label="PDF 71페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-071.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true">
   <div class="pdf-piece" style="left:31.25000000%;top:12.03703704%;width:36.45833333%;height:10.64814815%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:274.28571429%;height:939.13043478%;left:-85.71428571%;top:-113.04347826%"></div>
-  <div class="pdf-piece" style="left:3.90625000%;top:30.09259259%;width:30.78125000%;height:26.29629630%;--pdf-delay:220ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:324.87309645%;height:380.28169014%;left:-12.69035533%;top:-114.43661972%"></div>
-  <div class="pdf-piece" style="left:34.68750000%;top:30.09259259%;width:30.52083333%;height:26.29629630%;--pdf-delay:445ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:327.64505119%;height:380.28169014%;left:-113.65187713%;top:-114.43661972%"></div>
-  <div class="pdf-piece" style="left:65.20833333%;top:30.09259259%;width:30.88541667%;height:26.29629630%;--pdf-delay:670ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:323.77740304%;height:380.28169014%;left:-211.12984823%;top:-114.43661972%"></div>
-  <div class="pdf-piece" style="left:3.90625000%;top:56.48148148%;width:30.78125000%;height:26.85185185%;--pdf-delay:900ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:324.87309645%;height:372.41379310%;left:-12.69035533%;top:-210.34482759%"></div>
-  <div class="pdf-piece" style="left:34.68750000%;top:56.48148148%;width:30.52083333%;height:26.85185185%;--pdf-delay:1125ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:327.64505119%;height:372.41379310%;left:-113.65187713%;top:-210.34482759%"></div>
-  <div class="pdf-piece" style="left:65.20833333%;top:56.48148148%;width:30.88541667%;height:26.85185185%;--pdf-delay:1350ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:323.77740304%;height:372.41379310%;left:-211.12984823%;top:-210.34482759%"></div>
+  <div class="pdf-piece" style="left:3.90625000%;top:30.09259259%;width:30.78125000%;height:26.29629630%;--pdf-delay:310ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:324.87309645%;height:380.28169014%;left:-12.69035533%;top:-114.43661972%"></div>
+  <div class="pdf-piece" style="left:34.68750000%;top:30.09259259%;width:30.52083333%;height:26.29629630%;--pdf-delay:620ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:327.64505119%;height:380.28169014%;left:-113.65187713%;top:-114.43661972%"></div>
+  <div class="pdf-piece" style="left:65.20833333%;top:30.09259259%;width:30.88541667%;height:26.29629630%;--pdf-delay:930ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:323.77740304%;height:380.28169014%;left:-211.12984823%;top:-114.43661972%"></div>
+  <div class="pdf-piece" style="left:3.90625000%;top:56.48148148%;width:30.78125000%;height:26.85185185%;--pdf-delay:1260ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:324.87309645%;height:372.41379310%;left:-12.69035533%;top:-210.34482759%"></div>
+  <div class="pdf-piece" style="left:34.68750000%;top:56.48148148%;width:30.52083333%;height:26.85185185%;--pdf-delay:1570ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:327.64505119%;height:372.41379310%;left:-113.65187713%;top:-210.34482759%"></div>
+  <div class="pdf-piece" style="left:65.20833333%;top:56.48148148%;width:30.88541667%;height:26.85185185%;--pdf-delay:1880ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:323.77740304%;height:372.41379310%;left:-211.12984823%;top:-210.34482759%"></div>
 </div></div></section>
 <section class="leaf problem-page pdf-page pdf-collab-motion" data-pdf-page="72" aria-label="PDF 72페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-072.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true">
   <div class="pdf-piece" style="left:33.85416667%;top:12.96296296%;width:32.29166667%;height:10.00000000%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:309.67741935%;height:1000.00000000%;left:-104.83870968%;top:-129.62962963%"></div>
-  <div class="pdf-piece" style="left:5.72916667%;top:26.85185185%;width:24.47916667%;height:62.50000000%;--pdf-delay:230ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:408.51063830%;height:160.00000000%;left:-23.40425532%;top:-42.96296296%"></div>
-  <div class="pdf-piece" style="left:30.46875000%;top:26.85185185%;width:31.25000000%;height:65.27777778%;--pdf-delay:460ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:320.00000000%;height:153.19148936%;left:-97.50000000%;top:-41.13475177%"></div>
-  <div class="pdf-piece" style="left:64.84375000%;top:32.87037037%;width:27.34375000%;height:11.11111111%;--pdf-delay:685ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:365.71428571%;height:900.00000000%;left:-237.14285714%;top:-295.83333333%"></div>
-  <div class="pdf-piece" style="left:64.84375000%;top:47.22222222%;width:27.34375000%;height:13.33333333%;--pdf-delay:895ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:365.71428571%;height:750.00000000%;left:-237.14285714%;top:-354.16666667%"></div>
-  <div class="pdf-piece" style="left:64.84375000%;top:61.57407407%;width:27.34375000%;height:13.14814815%;--pdf-delay:1105ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:365.71428571%;height:760.56338028%;left:-237.14285714%;top:-468.30985915%"></div>
-  <div class="pdf-piece" style="left:64.84375000%;top:76.01851852%;width:27.34375000%;height:13.42592593%;--pdf-delay:1315ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:365.71428571%;height:744.82758621%;left:-237.14285714%;top:-566.20689655%"></div>
+  <div class="pdf-piece" style="left:5.72916667%;top:26.85185185%;width:24.47916667%;height:62.50000000%;--pdf-delay:320ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:408.51063830%;height:160.00000000%;left:-23.40425532%;top:-42.96296296%"></div>
+  <div class="pdf-piece" style="left:30.46875000%;top:26.85185185%;width:31.25000000%;height:65.27777778%;--pdf-delay:675ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:320.00000000%;height:153.19148936%;left:-97.50000000%;top:-41.13475177%"></div>
+  <div class="pdf-piece" style="left:64.84375000%;top:32.87037037%;width:27.34375000%;height:11.11111111%;--pdf-delay:1005ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:365.71428571%;height:900.00000000%;left:-237.14285714%;top:-295.83333333%"></div>
+  <div class="pdf-piece" style="left:64.84375000%;top:47.22222222%;width:27.34375000%;height:13.33333333%;--pdf-delay:1305ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:365.71428571%;height:750.00000000%;left:-237.14285714%;top:-354.16666667%"></div>
+  <div class="pdf-piece" style="left:64.84375000%;top:61.57407407%;width:27.34375000%;height:13.14814815%;--pdf-delay:1605ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:365.71428571%;height:760.56338028%;left:-237.14285714%;top:-468.30985915%"></div>
+  <div class="pdf-piece" style="left:64.84375000%;top:76.01851852%;width:27.34375000%;height:13.42592593%;--pdf-delay:1905ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:365.71428571%;height:744.82758621%;left:-237.14285714%;top:-566.20689655%"></div>
 </div></div></section>
 <section class="leaf problem-page pdf-page pdf-collab-motion" data-pdf-page="73" aria-label="PDF 73페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-073.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true">
   <div class="pdf-piece" style="left:28.64583333%;top:12.96296296%;width:42.44791667%;height:9.90740741%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:235.58282209%;height:1009.34579439%;left:-67.48466258%;top:-130.84112150%"></div>
-  <div class="pdf-piece" style="left:4.06250000%;top:30.18518519%;width:22.91666667%;height:56.57407407%;--pdf-delay:225ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:436.36363636%;height:176.75941080%;left:-17.72727273%;top:-53.35515548%"></div>
-  <div class="pdf-piece" style="left:26.97916667%;top:30.18518519%;width:23.02083333%;height:56.57407407%;--pdf-delay:450ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:434.38914027%;height:176.75941080%;left:-117.19457014%;top:-53.35515548%"></div>
-  <div class="pdf-piece pdf-collab-fade" style="left:50.00000000%;top:23.61111111%;width:24.27083333%;height:40.92592593%;--pdf-delay:675ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:412.01716738%;height:244.34389140%;left:-206.00858369%;top:-57.69230769%"></div>
-  <div class="pdf-piece" style="left:63.54166667%;top:65.18518519%;width:29.16666667%;height:5.64814815%;--pdf-delay:900ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:342.85714286%;height:1770.49180328%;left:-217.85714286%;top:-1154.09836066%"></div>
-  <div class="pdf-piece" style="left:63.54166667%;top:71.66666667%;width:29.16666667%;height:5.27777778%;--pdf-delay:1110ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:342.85714286%;height:1894.73684211%;left:-217.85714286%;top:-1357.89473684%"></div>
-  <div class="pdf-piece" style="left:63.54166667%;top:77.96296296%;width:29.16666667%;height:6.11111111%;--pdf-delay:1320ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:342.85714286%;height:1636.36363636%;left:-217.85714286%;top:-1275.75757576%"></div>
-  <div class="pdf-piece pdf-collab-fade" style="left:15.10416667%;top:89.81481481%;width:69.27083333%;height:6.48148148%;--pdf-delay:1550ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:144.36090226%;height:1542.85714286%;left:-21.80451128%;top:-1385.71428571%"></div>
+  <div class="pdf-piece" style="left:4.06250000%;top:30.18518519%;width:22.91666667%;height:56.57407407%;--pdf-delay:300ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:436.36363636%;height:176.75941080%;left:-17.72727273%;top:-53.35515548%"></div>
+  <div class="pdf-piece" style="left:26.97916667%;top:30.18518519%;width:23.02083333%;height:56.57407407%;--pdf-delay:600ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:434.38914027%;height:176.75941080%;left:-117.19457014%;top:-53.35515548%"></div>
+  <div class="pdf-piece pdf-collab-lens" style="left:50.00000000%;top:23.61111111%;width:24.27083333%;height:40.92592593%;--pdf-delay:940ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:412.01716738%;height:244.34389140%;left:-206.00858369%;top:-57.69230769%"></div>
+  <div class="pdf-piece" style="left:63.54166667%;top:65.18518519%;width:29.16666667%;height:5.64814815%;--pdf-delay:1300ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:342.85714286%;height:1770.49180328%;left:-217.85714286%;top:-1154.09836066%"></div>
+  <div class="pdf-piece" style="left:63.54166667%;top:71.66666667%;width:29.16666667%;height:5.27777778%;--pdf-delay:1600ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:342.85714286%;height:1894.73684211%;left:-217.85714286%;top:-1357.89473684%"></div>
+  <div class="pdf-piece" style="left:63.54166667%;top:77.96296296%;width:29.16666667%;height:6.11111111%;--pdf-delay:1900ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:342.85714286%;height:1636.36363636%;left:-217.85714286%;top:-1275.75757576%"></div>
+  <div class="pdf-piece pdf-collab-fade" style="left:15.10416667%;top:89.81481481%;width:69.27083333%;height:6.48148148%;--pdf-delay:2220ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:144.36090226%;height:1542.85714286%;left:-21.80451128%;top:-1385.71428571%"></div>
 </div></div></section>
 <section class="leaf problem-page pdf-page pdf-collab-motion" data-pdf-page="74" aria-label="PDF 74페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-074.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true">
   <div class="pdf-piece" style="left:38.02083333%;top:13.24074074%;width:23.43750000%;height:8.88888889%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-074.png" alt="" style="width:426.66666667%;height:1125.00000000%;left:-162.22222222%;top:-148.95833333%"></div>
-  <div class="pdf-piece pdf-collab-wbs" style="left:3.75000000%;top:25.27777778%;width:92.60416667%;height:58.05555556%;--pdf-delay:245ms"><img loading="lazy" src="assets/slides/page-074.png" alt="" style="width:107.98650169%;height:172.24880383%;left:-4.04949381%;top:-43.54066986%"></div>
-  <div class="pdf-piece pdf-collab-fade" style="left:23.43750000%;top:86.48148148%;width:52.60416667%;height:6.01851852%;--pdf-delay:495ms"><img loading="lazy" src="assets/slides/page-074.png" alt="" style="width:190.09900990%;height:1661.53846154%;left:-44.55445545%;top:-1436.92307692%"></div>
+  <div class="pdf-piece pdf-collab-wbs" style="left:3.75000000%;top:25.27777778%;width:92.60416667%;height:58.05555556%;--pdf-delay:310ms"><img loading="lazy" src="assets/slides/page-074.png" alt="" style="width:107.98650169%;height:172.24880383%;left:-4.04949381%;top:-43.54066986%"></div>
+  <div class="pdf-piece pdf-collab-fade" style="left:23.43750000%;top:86.48148148%;width:52.60416667%;height:6.01851852%;--pdf-delay:750ms"><img loading="lazy" src="assets/slides/page-074.png" alt="" style="width:190.09900990%;height:1661.53846154%;left:-44.55445545%;top:-1436.92307692%"></div>
 </div></div></section>
 <section class="leaf problem-page pdf-page pdf-collab-motion" data-pdf-page="75" aria-label="PDF 75페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-075.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true">
   <div class="pdf-piece" style="left:34.11458333%;top:12.03703704%;width:31.77083333%;height:9.07407407%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:314.75409836%;height:1102.04081633%;left:-107.37704918%;top:-132.65306122%"></div>
-  <div class="pdf-piece" style="left:5.26041667%;top:25.18518519%;width:39.01041667%;height:59.62962963%;--pdf-delay:230ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:256.34178905%;height:167.70186335%;left:-13.48464619%;top:-42.23602484%"></div>
-  <div class="pdf-piece pdf-collab-fade" style="left:46.35416667%;top:53.24074074%;width:7.55208333%;height:12.40740741%;--pdf-delay:450ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:1324.13793103%;height:805.97014925%;left:-613.79310345%;top:-429.10447761%"></div>
-  <div class="pdf-piece" style="left:56.25000000%;top:25.18518519%;width:38.54166667%;height:59.62962963%;--pdf-delay:670ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:259.45945946%;height:167.70186335%;left:-145.94594595%;top:-42.23602484%"></div>
-  <div class="pdf-piece pdf-collab-fade" style="left:24.47916667%;top:87.59259259%;width:52.08333333%;height:6.85185185%;--pdf-delay:910ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:192.00000000%;height:1459.45945946%;left:-47.00000000%;top:-1278.37837838%"></div>
+  <div class="pdf-piece" style="left:5.26041667%;top:25.18518519%;width:39.01041667%;height:59.62962963%;--pdf-delay:320ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:256.34178905%;height:167.70186335%;left:-13.48464619%;top:-42.23602484%"></div>
+  <div class="pdf-piece pdf-collab-fade" style="left:46.35416667%;top:53.24074074%;width:7.55208333%;height:12.40740741%;--pdf-delay:655ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:1324.13793103%;height:805.97014925%;left:-613.79310345%;top:-429.10447761%"></div>
+  <div class="pdf-piece" style="left:56.25000000%;top:25.18518519%;width:38.54166667%;height:59.62962963%;--pdf-delay:960ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:259.45945946%;height:167.70186335%;left:-145.94594595%;top:-42.23602484%"></div>
+  <div class="pdf-piece pdf-collab-fade" style="left:24.47916667%;top:87.59259259%;width:52.08333333%;height:6.85185185%;--pdf-delay:1290ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:192.00000000%;height:1459.45945946%;left:-47.00000000%;top:-1278.37837838%"></div>
 </div></div></section>
 <section class="leaf problem-page pdf-page pdf-collab-motion" data-pdf-page="76" aria-label="PDF 76페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-076.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true">
   <div class="pdf-piece" style="left:36.45833333%;top:12.12962963%;width:26.56250000%;height:8.05555556%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:376.47058824%;height:1241.37931034%;left:-137.25490196%;top:-150.57471264%"></div>
-  <div class="pdf-piece pdf-collab-fade" style="left:28.33333333%;top:20.92592593%;width:43.17708333%;height:5.83333333%;--pdf-delay:175ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:231.60434258%;height:1714.28571429%;left:-65.62123040%;top:-358.73015873%"></div>
-  <div class="pdf-piece" style="left:8.80208333%;top:29.81481481%;width:20.67708333%;height:46.94444444%;--pdf-delay:400ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:483.62720403%;height:213.01775148%;left:-42.56926952%;top:-63.51084813%"></div>
-  <div class="pdf-piece pdf-collab-fade" style="left:31.19791667%;top:37.50000000%;width:4.94791667%;height:6.48148148%;--pdf-delay:610ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:2021.05263158%;height:1542.85714286%;left:-630.52631579%;top:-578.57142857%"></div>
-  <div class="pdf-piece" style="left:39.79166667%;top:29.81481481%;width:20.52083333%;height:46.94444444%;--pdf-delay:820ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:487.30964467%;height:213.01775148%;left:-193.90862944%;top:-63.51084813%"></div>
-  <div class="pdf-piece pdf-collab-fade" style="left:62.50000000%;top:37.50000000%;width:5.31250000%;height:6.48148148%;--pdf-delay:1030ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:1882.35294118%;height:1542.85714286%;left:-1176.47058824%;top:-578.57142857%"></div>
-  <div class="pdf-piece" style="left:70.36458333%;top:29.81481481%;width:20.78125000%;height:46.94444444%;--pdf-delay:1240ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:481.20300752%;height:213.01775148%;left:-338.59649123%;top:-63.51084813%"></div>
-  <div class="pdf-piece pdf-collab-fade" style="left:11.09375000%;top:80.74074074%;width:75.88541667%;height:11.75925926%;--pdf-delay:1480ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:131.77762526%;height:850.39370079%;left:-14.61908030%;top:-686.61417323%"></div>
+  <div class="pdf-piece pdf-collab-fade" style="left:28.33333333%;top:20.92592593%;width:43.17708333%;height:5.83333333%;--pdf-delay:300ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:231.60434258%;height:1714.28571429%;left:-65.62123040%;top:-358.73015873%"></div>
+  <div class="pdf-piece" style="left:8.80208333%;top:29.81481481%;width:20.67708333%;height:46.94444444%;--pdf-delay:620ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:483.62720403%;height:213.01775148%;left:-42.56926952%;top:-63.51084813%"></div>
+  <div class="pdf-piece pdf-collab-fade" style="left:31.19791667%;top:37.50000000%;width:4.94791667%;height:6.48148148%;--pdf-delay:945ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:2021.05263158%;height:1542.85714286%;left:-630.52631579%;top:-578.57142857%"></div>
+  <div class="pdf-piece" style="left:39.79166667%;top:29.81481481%;width:20.52083333%;height:46.94444444%;--pdf-delay:1245ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:487.30964467%;height:213.01775148%;left:-193.90862944%;top:-63.51084813%"></div>
+  <div class="pdf-piece pdf-collab-fade" style="left:62.50000000%;top:37.50000000%;width:5.31250000%;height:6.48148148%;--pdf-delay:1570ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:1882.35294118%;height:1542.85714286%;left:-1176.47058824%;top:-578.57142857%"></div>
+  <div class="pdf-piece" style="left:70.36458333%;top:29.81481481%;width:20.78125000%;height:46.94444444%;--pdf-delay:1870ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:481.20300752%;height:213.01775148%;left:-338.59649123%;top:-63.51084813%"></div>
+  <div class="pdf-piece pdf-collab-fade" style="left:11.09375000%;top:80.74074074%;width:75.88541667%;height:11.75925926%;--pdf-delay:2230ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:131.77762526%;height:850.39370079%;left:-14.61908030%;top:-686.61417323%"></div>
 </div></div></section>
 <nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template>
 
@@ -6109,9 +6136,66 @@ function Xg(brandImage) {
 var pn=0,Xn=0,Qt=null,Te=0,En=0,ja=!1,Vn=!1,Nl=i=>Math.max(0,Math.min(galleryOrder.length-1,i));function Ul(){let i=Qt??galleryOrder[Math.round(pn)],position=galleryPosition(i);at("#caption-progress").textContent=gs(i)+" / "+String(galleryOrder.length).padStart(2,"0"),at("#caption-title").textContent=ce[i][0],at("#prev").disabled=position<=0,at("#next").disabled=position===galleryOrder.length-1,Yt.hidden&&(at("#route").style.width=100*(pn+1)/galleryOrder.length+"%")}function qn(){if(!we||ja)return;ja=!0;let i=performance.now();function t(e){let n=ui.matches?1:1-Math.exp(-Math.min(.05,Math.max(.001,(e-i)/1e3))*8);i=e;let s=(p,_)=>Math.abs(p-_)<.001?_:p+(_-p)*n,r=Qt===null?0:1;Te=s(Te,r),pn=s(pn,Xn),En=s(En,Qt===null?En:galleryPosition(Qt));let a=innerWidth/innerHeight,o=a<=1,l=pn*eo-(a>=1.55?.2:.17),c=En*eo,h=fn.lerp(l,c,Te);fe.position.copy(rr(fn.lerp(19.45,Ci-3.94,Te),h,1.68+.55*Te)),fe.rotation.order="YXZ",fe.rotation.y=h-fn.lerp(o?.68:a>=1.55?.23:.38,Math.PI/2,Te),fe.rotation.x=.055*(1-Te),fe.aspect=a,fe.fov=fn.lerp(o?Math.max(68,2*Math.atan(.31/a)*180/Math.PI):52,Math.max(52,2*Math.atan(.39/a)*180/Math.PI),Te);let u=1-fn.smoothstep(Te,0,.25);if(Wn){let p=sr===null?0:Math.min(1,(e-sr)/Wg),_=fn.smootherstep,y=1-(1-p)**3,m=_(p,0,.94),d=fn.lerp(7.8,19.45,m),S=fn.lerp(.77,l,y);fe.position.copy(rr(d,S,2.23-.55*m)),fe.rotation.y=S-fn.lerp(1.53,l-fe.rotation.y,m),fe.rotation.x=.055*m,fe.fov+=10*(1-m),u=_(d,18.58,19.4),p===1&&Ui()}for(let p of Jh)p.opacity=u,p.visible=u>.001;fe.updateProjectionMatrix(),fe.projectionMatrix.elements[8]=0,fe.projectionMatrix.elements[9]=-.045*Te,fe.projectionMatrixInverse.copy(fe.projectionMatrix).invert(),Dl.forEach((p,_)=>{_%2===0&&(p.visible=Te<.65)}),we.render(Pi,fe),at("#inspect").hidden=Qt===null||Te<.96||Math.abs(En-galleryPosition(Qt))>.025,Ul(),Wn&&sr===null&&(sr=performance.now()),ja=Wn||pn!==Xn||Te!==r||Qt!==null&&En!==galleryPosition(Qt),at("#again").hidden=at("#inspect").hidden||!di[Qt],mn&&Te>.995&&Math.abs(En-galleryPosition(Qt))<.005&&jh(),ja&&requestAnimationFrame(t)}requestAnimationFrame(t)}var qg=["#ffa781","#adc7ff","#ffda7e","#a6bdff","#bbe4cb","#f3b9da","#ffe098","#ffe3a0"],Yg=[["\uC0C1\uD488 \uAE30\uD68D|\uBB38\uAD6C \uAC80\uC218|\uCD9C\uC2DC","\uC0C1\uD488\uAE30\uD68D|\uC57D\uAD00 \uAC80\uC218|\uC18C\uBE44\uC790\uBCF4\uD638"],["\uBB38\uC11C \uB4F1\uB85D|\uC7C1\uC810 \uAC80\uC0C9|\uC0AC\uB78C\uC774 \uC2B9\uC778","\uC624\uB2F5 \uD655\uC778|\uBB38\uAD6C \uC218\uC815|\uAC19\uC740 \uC870\uAC74 \uC7AC\uAC80\uC99D"],["487\uAC74 \uAC80\uC0C9|\uAD00\uB828 \uBD84\uC7C1|\uC785\uC6D0 \uD55C\uB3C4","\uC0C1\uD488 \uBB38\uC11C|\uC9C0\uAE09 \uC870\uAC74|120\uC77C"],["","\uAC00\uC0C1 \uD504\uB85C\uD544|\uC77D\uAE30 \uC2B5\uAD00|\uACE0\uC815 \uD328\uB110"],["\uBB38\uC7A5 \uC120\uD0DD|\uC6A9\uC5B4 \uAC00\uB9BC|\uBA54\uBAA8","\uBB38\uC11C \uB2EB\uAE30|\uBCF4\uAE30 \uC120\uD0DD|\uCF54\uB4DC \uCC44\uC810"],["\uC0C1\uD488\uBCC4 \uC22B\uC790|\uC138 \uAC00\uC9C0 \uBCF4\uAE30|\uBA54\uBAA8\uB85C \uB2F5\uBCC0","\uAC19\uC740 \uACE0\uAC1D|\uAC19\uC740 \uC9C8\uBB38|\uB2E4\uB978 \uC124\uBA85\uC11C"],[],["\uBC31\uC5D4\uB4DC 3\uBA85|\uD504\uB860\uD2B8 2\uBA85|\uACF5\uD1B5 \uBA85\uC138","\uCF54\uB4DC \uB9AC\uBDF0|\uC790\uB3D9 \uAC80\uC0AC|\uD1B5\uD569 \uAC80\uC99D"]],no=new IntersectionObserver(i=>{for(let t of i)t.isIntersecting&&(t.target.classList.add("shown"),no.unobserve(t.target))},{root:Yt,rootMargin:"0px 0px -12% 0px"});function Zg(i,t){return i===6?(t?[58.1,75]:[38.9,74.7]).map((e,n)=>'<div class="measure '+(n?"":"original")+'"><span>'+(n?"\uC218\uC815\uBCF8":"\uC6D0\uBCF8")+'</span><div><i style="width:'+e+'%"></i></div>'+e.toFixed(1)+"%</div>").join(""):i===3&&!t?'<div class="dots" aria-label="\uAC00\uC0C1 \uACE0\uAC1D 81\uBA85">'+Array.from({length:81},(e,n)=>'<i style="--delay:'+n*12+'ms"></i>').join("")+"</div>":'<div class="diagram">'+Yg[i][t].split("|").map((e,n)=>'<span style="--delay:'+n*170+'ms">'+e+"</span>").join("")+"</div>"}var Jg=[];function Hh(i){return Jg[i]??=to[i].toDataURL("image/jpeg",.94)}function Yn(i){ce[i]&&(Qt===null&&(Xn=pn),Te<.01&&(En=galleryPosition(i)),at("#inspect").hidden=!0,Qt=i,mn=we&&De<0&&di[i]?[i,0]:null,document.body.classList.add("focus"),at("#back").hidden=!we,at("#inspect").textContent=ce[i][0]+"\u3000\xB7\u3000\uC790\uC138\uD788 \uBCF4\uAE30 \u2197",!we&&De<0&&Fi(),Ul(),qn())}function Fi(){mn=null;let i=Qt;if(i===null||!Yt.hidden)return;
 if(document.body.classList.add("reading"),document.body.style.setProperty("--accent",qg[i]),at("#edit").hidden=!1,at("#return").hidden=!we,[0,1,2,3,5,6,7,8].includes(i)){document.body.style.setProperty("--accent","#92d5ff"),Yt.hidden=!1,Yt.scrollTop=0,t0(),Yt.focus({preventScroll:!0}),Yt.onscroll(),ui.matches||xe.animate([{opacity:.65},{opacity:1}],{duration:300});return}at("#flat").src=Hh(i),at("#flat").alt=ce[i][0];let t=at("article");t.replaceChildren(),no.disconnect();for(let[n,s]of[[0,1,2],[3,4],[5,6,7]].entries()){let r=document.createElement("div");r.className="chapter";for(let a of s){let o=document.createElement(["b","h1","p","h2","p","h2","p","small"][a]);o.textContent=a?ce[i][a]:gs(i)+" / 08\u3000 "+ce[i][0],a&&(o.contentEditable=Vn?"plaintext-only":"false",o.oninput=()=>{ce[i][a]=o.innerText,at("#save").hidden=!1}),r.append(o),(a===4||a===6)&&r.insertAdjacentHTML("beforeend",Zg(i,n-1))}if(!n){let a=document.createElement("button");a.textContent="\uC544\uB798\uB85C \uC77D\uAE30\u3000\u2193",a.onclick=()=>r.nextElementSibling.scrollIntoView({behavior:ui.matches?"instant":"smooth"}),r.append(a)}t.append(r),no.observe(r)}let e=at(".related div");e.replaceChildren();for(let n=1;n<=3;n++){let s=galleryOrder[(galleryPosition(i)+n)%galleryOrder.length],r=document.createElement("button"),a=document.createElement("img");a.src=Hh(s),a.alt="",r.append(a,gs(s)+"\u3000"+ce[s][0]+" \u2197"),r.onclick=()=>{fi(),Yn(s)},e.append(r)}if(Yt.hidden=!1,Yt.scrollTop=0,Yt.focus({preventScroll:!0}),Yt.onscroll(),we&&!ui.matches){let n=at("#flat").getBoundingClientRect(),s=Zh[i],r=s.localToWorld(new z(0,1.35,0)).project(fe),a=s.localToWorld(new z(0,-1.35,0)).project(fe),o=(r.y-a.y)*innerHeight/2/n.height,l=(1+r.x)*innerWidth/2-n.left-n.width/2,c=(1-(r.y+a.y)/2)*innerHeight/2-n.top-n.height/2,h={duration:680,easing:"cubic-bezier(.22,.65,.2,1)"};at("#flat").animate([{transform:"translate("+l+"px,"+c+"px) scale("+o+")"},{transform:"none"}],h),Yt.animate([{backgroundColor:"transparent"},{backgroundColor:"#101316"}],{duration:240})}}Yt.onscroll=()=>{Qh(),Yt.hidden||(at("#route").style.width=100*Yt.scrollTop/Math.max(1,Yt.scrollHeight-Yt.clientHeight)+"%")};function fi(){xe?.remove(),xe=null,document.body.classList.remove("essay"),no.disconnect(),Yt.classList.remove("team-detail"),Yt.hidden=!0,document.body.classList.remove("reading"),at("#return").hidden=at("#edit").hidden=!0,Vn=!1,at("#edit").textContent="\uD3B8\uC9D1",at("#inspect").focus({preventScroll:!0}),Ul()}at("#return").onclick=fi;at("#inspect").onclick=Fi;function ro(){we&&(mn=null,Qt=null,at("#inspect").hidden=!0,Yt.hidden=!0,at("#back").hidden=at("#edit").hidden=!0,document.body.classList.remove("focus"),qn())}function io(i){Qt!==null?Yn(galleryOrder[galleryPosition(Qt)+i]):(Xn=Nl(Math.round(Xn)+i),qn())}var Wh=new Ws;function Kh(i){if(!(Wn||!Yt.hidden||(Qt===null?Te>.02:at("#inspect").hidden)))return Wh.setFromCamera(new Xt(i.clientX/innerWidth*2-1,1-i.clientY/innerHeight*2),fe),Wh.intersectObjects(Dl)[0]?.object.userData.index}var Hn;Di.onpointerdown=i=>{if(Wn){Ui();return}Hn={y:i.clientY,x:i.clientX,start:pn},Di.setPointerCapture(i.pointerId)};Di.onpointermove=i=>{Hn&&Qt===null?(Xn=Nl(Hn.start+(Hn.y-i.clientY)/(innerHeight*.48)),qn()):Di.style.cursor=Kh(i)===void 0?"default":"pointer"};Di.onpointerup=i=>{if(Hn&&Math.hypot(i.clientY-Hn.y,i.clientX-Hn.x)<8){let t=Kh(i);t!==void 0&&(t===Qt?Fi():Yn(t))}Hn=null};Di.onpointercancel=()=>Hn=null;addEventListener("wheel",i=>{Qt!==null||Ni.open||i.ctrlKey||(i.preventDefault(),Wn&&Ui(),Xn=Nl(Xn+i.deltaY*(i.deltaMode===1?16:i.deltaMode===2?500:1)/510),qn())},{passive:!1});at("#caption").onclick=()=>Yn(galleryOrder[Math.round(pn)]);at("#back").onclick=ro;at("#prev").onclick=()=>io(-1);at("#next").onclick=()=>io(1);at("#menu").onclick=()=>Ni.showModal();at("#closeMenu").onclick=()=>Ni.close();galleryOrder.forEach(t=>{let i=ce[t],e=document.createElement("button");e.textContent=gs(t)+"\u3000"+i[0],e.onclick=()=>{Ni.close(),Yn(t)},Ni.append(e)});at("#full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();addEventListener("keydown",i=>{if(!(Ni.open||i.target.isContentEditable)){if(!Yt.hidden){i.key==="Escape"&&we&&fi();return}if(i.key==="Enter"&&Qt!==null&&i.target.tagName!=="BUTTON"&&!at("#inspect").hidden){i.preventDefault(),Fi();return}i.key==="Escape"&&ro(),i.key==="Enter"&&Qt===null&&i.target.tagName!=="BUTTON"&&Yn(galleryOrder[Math.round(pn)]),(i.key==="ArrowRight"||Qt===null&&i.key==="ArrowDown")&&io(1),(i.key==="ArrowLeft"||Qt===null&&i.key==="ArrowUp")&&io(-1)}});at("#edit").onclick=()=>{Vn=!Vn,at("#edit").textContent=Vn?"\uD3B8\uC9D1 \uC885\uB8CC":"\uD3B8\uC9D1",(xe||at("article")).querySelectorAll("[contenteditable]").forEach(i=>i.contentEditable=Vn?"plaintext-only":"false")};at("#save").onclick=()=>{let i=document.documentElement.cloneNode(!0);i.querySelector("#data").textContent=JSON.stringify(ce).replaceAll("<","\\u003c"),i.querySelector("body").className="opening",i.querySelectorAll("dialog button:not(:first-child)").forEach(e=>e.remove()),i.querySelector("#essay")?.remove(),i.querySelector("#detail").classList.remove("team-detail"),i.querySelector("#detail").hidden=!0,i.querySelector("article").replaceChildren(),i.querySelector(".scene").replaceChildren(),i.querySelector("#cinema").removeAttribute("style");for(let e of["pilot","cinema","again"])i.querySelector("#"+e).hidden=!0;i.querySelector(".related div").replaceChildren(),i.querySelector("#flat").removeAttribute("src"),i.querySelector("#edit").textContent="\uD3B8\uC9D1";for(let e of["edit","save","back","detail","inspect","return"])i.querySelector("#"+e).hidden=!0;let t=document.createElement("a");t.href=URL.createObjectURL(new Blob(["<!doctype html>",i.outerHTML],{type:"text/html;charset=utf-8"})),t.download="SONA-opening.html",t.click(),setTimeout(()=>URL.revokeObjectURL(t.href),3e4)};var He=at("#cinema"),$g=at("#pilot"),di={4:4},Kg=galleryOrder.slice(1),Qg=[[[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,0],[0,0],[1,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,1],[0,0],[1,1],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[0,1],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[1,1],[1,1],[0,0],[1,1],[1,1],[0,0],[0,0],[1,1],[0,0],[0,1],[1,0],[1,0],[1,1],[1,1],[1,1],[1,0],[1,0],[0,0],[1,1],[1,1],[1,1],[1,1],[1,1],[0,0],[1,1],[0,0],[0,0],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,0],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,0],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,1],[1,1],[1,1],[1,1],[0,1],[0,0],[1,1],[1,1],[1,1],[1,1],[0,0],[1,1],[1,1],[0,0],[0,0],[0,0]]],problemPageCount=at("#problem-section-content").content.querySelectorAll(".problem-page").length,servicePageCount=at("#service-section-content").content.querySelectorAll(".problem-page").length,featuresPageCount=at("#features-section-content").content.querySelectorAll(".problem-page").length,techPageCount=at("#tech-section-content").content.querySelectorAll(".problem-page").length,qaPageCount=at("#qa-section-content").content.querySelectorAll(".problem-page").length,collabPageCount=at("#collab-section-content").content.querySelectorAll(".problem-page").length,finalePageCount=at("#finale-section-content").content.querySelectorAll(".problem-page").length,so=[...Array.from({length:1},(_,i)=>[teamWork,i]),...Kg.flatMap(i=>Array.from({length:(di[i]||0)+(i===0?problemPageCount:i===1?servicePageCount:i===2?featuresPageCount:i===3?techPageCount:i===5?qaPageCount:i===6?finalePageCount:i===7?collabPageCount:3)},(t,e)=>[i,e]))],_s=so,De=-1,Li=0,mn=null,Fl,ao=!1,oo=JSON.parse(at("#images").textContent), activeProblemPage = -1, xe, lastProblemWheel = -Infinity;
 
+let collabTransition;
+
+function crossfadeCollabPage(essay, current, target) {
+  const sourceFrame = current.querySelector(".pdf-frame");
+  const targetFrame = target.querySelector(".pdf-frame");
+  const outgoing = document.createElement("div");
+  outgoing.className = "pdf-collab-outgoing";
+  outgoing.setAttribute("aria-hidden", "true");
+
+  // Freeze the outgoing slide at the point where the presenter navigated away.
+  for (const source of sourceFrame.children) {
+    const copy = source.cloneNode(true);
+    const copiedParts = [copy, ...copy.querySelectorAll(".pdf-piece, img")];
+    [source, ...source.querySelectorAll(".pdf-piece, img")].forEach((part, index) => {
+      const { visibility, opacity, transform } = getComputedStyle(part);
+      Object.assign(copiedParts[index].style, { animation: "none", visibility, opacity, transform });
+      if (copiedParts[index] instanceof HTMLImageElement) copiedParts[index].loading = "eager";
+    });
+    outgoing.append(copy);
+  }
+
+  const transition = { essay, queued: null };
+  collabTransition = transition;
+  target.classList.add("pdf-collab-entering");
+  targetFrame.append(outgoing);
+  Yt.scrollTo({ top: target.offsetTop, behavior: "instant" });
+  Qh();
+
+  function finish() {
+    outgoing.remove();
+    target.classList.remove("pdf-collab-entering");
+    if (collabTransition !== transition) return;
+    collabTransition = null;
+    if (xe === essay && transition.queued) or(...transition.queued);
+  }
+
+  outgoing.animate([{ opacity: 1 }, { opacity: 0 }], {
+    duration: 800,
+    easing: "ease-in-out",
+  }).finished.then(() => {
+    outgoing.remove();
+    setTimeout(finish, 200);
+  }, finish);
+}
+
 function or(index, immediate = false) {
-  const target = xe?.querySelectorAll(".problem-page")[index];
+  const pages = xe?.querySelectorAll(".problem-page");
+  const target = pages?.[index];
   if (!target) return;
+  if (collabTransition?.essay === xe && !ui.matches) {
+    collabTransition.queued = [index, immediate];
+    return;
+  }
+  const current = pages[activeProblemPage];
+  if (!ui.matches && Math.abs(index - activeProblemPage) === 1 &&
+      current?.classList.contains("pdf-collab-motion") && target.classList.contains("pdf-collab-motion") &&
+      target.querySelector(".pdf-original").naturalWidth) {
+    crossfadeCollabPage(xe, current, target);
+    return;
+  }
   Yt.scrollTo({ top: target.offsetTop, behavior: immediate || ui.matches ? "instant" : "smooth" });
   if (immediate || ui.matches) Qh();
 }

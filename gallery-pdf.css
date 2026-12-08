@@ -108,6 +108,9 @@ body>header{justify-content:flex-end}
 @media(prefers-reduced-motion:no-preference){#essay .pdf-page:is([data-pdf-page="54"],[data-pdf-page="69"]) .pdf-data-motion{display:block}}
 
 /* Animate the Section 07 crops over the original slide. Each matte masks only its own region. */
+@media(prefers-reduced-motion:reduce) {
+  #essay .pdf-collab-outgoing { display:none; }
+}
 @media(prefers-reduced-motion:no-preference) {
   #essay .pdf-collab-motion.current .pdf-original {
     animation:none;
@@ -118,7 +121,7 @@ body>header{justify-content:flex-end}
   #essay .pdf-collab-motion .pdf-piece {
     background:rgb(250,249,246);
     --collab-enter:pdf-collab-rise;
-    --collab-duration:.8s;
+    --collab-duration:.98s;
   }
   #essay .pdf-collab-motion.current .pdf-piece {
     /* Return each region to the original slide when its entrance finishes. */
@@ -131,10 +134,34 @@ body>header{justify-content:flex-end}
     --collab-enter:pdf-collab-fade-in;
   }
   #essay .pdf-collab-motion .pdf-collab-wbs {
-    --collab-duration:.9s;
+    --collab-duration:1s;
+  }
+  #essay .pdf-collab-motion .pdf-piece:first-child {
+    /* Keep the incoming heading faintly visible during the page dissolve. */
+    --collab-initial-opacity:.28;
+  }
+  #essay .pdf-collab-entering > .pdf-frame > .pdf-pieces > .pdf-piece,
+  #essay .pdf-collab-entering > .pdf-frame > .pdf-pieces > .pdf-piece > img {
+    animation-play-state:paused;
+  }
+  #essay .pdf-collab-outgoing {
+    position:absolute; inset:0; z-index:5; pointer-events:none;
+    background:rgb(250,249,246);
+  }
+  #essay .pdf-collab-motion .pdf-collab-lens {
+    --collab-enter:pdf-collab-lens-in;
+  }
+  #essay .pdf-collab-lens > img {
+    /* Origin and crop bounds in the source slide, centered on the circular inset. */
+    transform-origin:62.604167% 43.703704%;
+    clip-path:inset(23.611111% 25.729167% 35.462963% 50%);
+  }
+  @keyframes pdf-collab-lens-in {
+    from { opacity:0; transform:scale(.96) }
+    to { opacity:1; transform:none }
   }
   @keyframes pdf-collab-rise {
-    from { opacity:0; transform:translateY(min(6px,.36cqw)) }
+    from { opacity:var(--collab-initial-opacity,0); transform:translateY(min(6px,.36cqw)) }
     to { opacity:1; transform:none }
   }
   @keyframes pdf-collab-fade-in {
