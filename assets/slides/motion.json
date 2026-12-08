@@ -808,41 +808,9 @@
       ],
       "value": 917,
       "background": "rgb(247,225,162)",
-      "from": 0
-    },
-    {
-      "type": "count",
-      "size": 38,
-      "decimals": 2,
-      "color": "#2b638c",
-      "textY": 32,
-      "delay": 220,
-      "box": [
-        1483,
-        805,
-        131,
-        40
-      ],
-      "value": 80.23,
-      "suffix": "%",
-      "background": "rgb(247,225,162)"
-    },
-    {
-      "type": "count",
-      "size": 38,
-      "decimals": 2,
-      "color": "#2b638c",
-      "textY": 32,
-      "delay": 440,
-      "box": [
-        1483,
-        857,
-        131,
-        40
-      ],
-      "value": 71.93,
-      "suffix": "%",
-      "background": "rgb(247,225,162)"
+      "from": 0,
+      "scramble": true,
+      "duration": 2400
     },
     {
       "type": "row",
