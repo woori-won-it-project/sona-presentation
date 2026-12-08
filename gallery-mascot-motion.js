@@ -18,9 +18,9 @@
   joint(390,332,(nod*4.8+Math.sin(t*Math.PI*2/7.2)*1.1)*Math.PI/180,head);
   py+=head*nod*4;
   const right=smooth(410,560,x)*smooth(260,350,y);
-  joint(450,396,(-12*pulse(phase,3.4,6.2)+4*pulse(phase,6,8.3)+Math.sin(t*Math.PI*2/3.6)*1.2)*Math.PI/180,right);
+  joint(450,396,(-12*pulse(phase,3.65,6.2)+4*pulse(phase,6,8.3)+Math.sin(t*Math.PI*2/3.6)*1.2)*Math.PI/180,right);
   const left=(1-smooth(200,340,x))*smooth(290,365,y);
-  joint(286,380,(5.5*pulse(phase,0,3.3)-3.5*pulse(phase,4.2,8.6))*Math.PI/180,left);
+  joint(286,380,(5.5*pulse(phase,.25,3.55)-3.5*pulse(phase,4.35,8.75))*Math.PI/180,left);
   const upper=1-smooth(440,500,y);
   const turn=Math.sin(t*Math.PI*2/7.2)*1.2*Math.PI/180,c=Math.cos(turn),s=Math.sin(turn),dx=px-380,dy=py-478;
   return [px+(dx*c-dy*s-dx)*upper+upper*Math.sin(t*Math.PI*2/7.2)*2.2,py+(dx*s+dy*c-dy)*upper-upper*breath*2.4];
