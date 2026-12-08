@@ -172,18 +172,6 @@ body.reading>header nav button{padding:.3em .5em}
  @keyframes tech-stack-page-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
 
-/* Enlarge only the original magnified callout and its connecting arrow. */
-.download-page-surface{position:absolute;inset:0}
-#essay .download-detail-layer{position:absolute;inset:0;z-index:5;pointer-events:none}
-.download-detail-shade{position:absolute;inset:0;background:#faf9f699;opacity:0;transition:opacity .35s}
-.download-detail-card{position:absolute;left:44.270833%;top:31.944444%;width:19.791667%;height:33.796296%;visibility:hidden;transform-origin:center;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
-#essay .download-detail-card img{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none;max-height:none;margin:0;object-fit:contain}
-.pdf-page.current .download-detail-card{visibility:visible}
-.pdf-page.profile-expanded .download-detail-shade{opacity:1}
-.pdf-page.profile-expanded .download-detail-card{transform:translate(-21.052632%,3.424658%) scale(2.5)}
-@media(prefers-reduced-motion:no-preference){.pdf-page.current .download-detail-card{animation:download-detail-ready 1.25s step-end both}@keyframes download-detail-ready{from{visibility:hidden}to{visibility:visible}}}
-@media(prefers-reduced-motion:reduce){.download-detail-card,.download-detail-shade{transition:none}}
-
 /* These process slides enter together, without staggered element reveals. */
 #essay .pdf-page:is([data-pdf-page="51"],[data-pdf-page="54"]) .pdf-pieces{display:none}
 #essay .pdf-page:is([data-pdf-page="51"],[data-pdf-page="54"]).current .pdf-original{animation:none;visibility:visible}

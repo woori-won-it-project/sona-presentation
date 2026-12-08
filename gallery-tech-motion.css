@@ -1,0 +1,31 @@
+#essay.tech-section .pdf-page[data-tech-motion] .pdf-original {
+  animation: none;
+  visibility: visible;
+}
+
+#essay.tech-section .pdf-page[data-tech-motion] :is(.pdf-pieces, .pdf-still-region) {
+  display: none;
+}
+
+#essay.tech-section .pdf-page[data-tech-motion].current .pdf-frame {
+  animation: none;
+}
+
+#essay.tech-section .tech-slide-motion {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#essay.tech-section .profile-expanded .tech-slide-motion {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #essay.tech-section .tech-slide-motion {
+    display: none;
+  }
+}
