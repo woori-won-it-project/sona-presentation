@@ -19,11 +19,11 @@
   const status=document.createElement('span');status.className='team-zoom-status';status.setAttribute('aria-live','polite');
   layer.append(status);frame.append(layer);
   function select(value){
-   index=Math.max(-1,Math.min(groups.length-1,value));frame.classList.toggle('team-zoom-active',index>=0);
-   cards.forEach((card,i)=>card.classList.toggle('selected',index>=0&&groups[index].includes(i)));
-   status.textContent=index<0?'팀원 전체 보기':groups[index].map(i=>members[i].name).join(' · ')+' · '+(index+1)+' / '+groups.length;
+   index=Math.max(-1,Math.min(groups.length,value));frame.classList.toggle('team-zoom-active',index>=0&&index<groups.length);
+   cards.forEach((card,i)=>card.classList.toggle('selected',index>=0&&index<groups.length&&groups[index].includes(i)));
+   status.textContent=index<0||index===groups.length?'팀원 전체 보기':groups[index].map(i=>members[i].name).join(' · ')+' · '+(index+1)+' / '+groups.length;
   }
-  select(-1);const api={reset:()=>select(-1),step:direction=>{if(direction>0&&index<groups.length-1){select(index+1);return true}if(direction<0&&index>=0){select(index-1);return true}return false},close:()=>{if(index<0)return false;select(-1);return true}};page._teamZoom=api;return api;
+  select(-1);const api={reset:()=>select(-1),step:direction=>{if(direction>0&&index<groups.length){select(index+1);return true}if(direction<0&&index>=0){select(index-1);return true}return false},close:()=>{if(index<0||index===groups.length)return false;select(-1);return true}};page._teamZoom=api;return api;
  }
  function sync(){
   const page=detail.hidden?null:detail.querySelector('.pdf-page[data-pdf-page="4"].current');

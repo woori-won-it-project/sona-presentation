@@ -87,14 +87,9 @@ body>header{justify-content:flex-end}
 #essay .pdf-mascot-scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .sona-presenter{position:relative;width:100%;height:100%;clip-path:inset(0 0 4% 0)}
 .mascot-pose{position:absolute;inset:0;background-image:url('assets/mascot/sona-teaching-sprites-v2.png');background-size:200% 200%;background-repeat:no-repeat;opacity:0}
-.pose-point{background-position:0 0;opacity:1}.pose-read{background-position:100% 0}.pose-explain{background-position:0 100%}.pose-nod{background-position:100% 100%}
-@media(prefers-reduced-motion:no-preference){
- .pdf-page.current .mascot-pose{animation:sona-teaching-poses 6s linear infinite}
- .pdf-page.current .pose-read{animation-delay:-4.5s}
- .pdf-page.current .pose-explain{animation-delay:-3s}
- .pdf-page.current .pose-nod{animation-delay:-1.5s}
- @keyframes sona-teaching-poses{0%,21%{opacity:1}25%,96%{opacity:0}100%{opacity:1}}
-}
+.pose-point,.pose-read,.pose-nod{opacity:0}.pose-explain{background-position:0 100%;opacity:1}
+.mascot-rig{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.mascot-rig-ready .mascot-pose{display:none}
 
 /* Enlarge the persona profile after the slide entrance, keeping it readable. */
 .persona-profile-focus{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0}
