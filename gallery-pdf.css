@@ -4,6 +4,7 @@ body>header{justify-content:flex-end}
 #essay .pdf-page .pdf-frame{width:min(100%,calc((100svh - var(--pdf-top) - var(--pdf-bottom))*1.7777778));aspect-ratio:16/9;min-height:0}
 #essay .pdf-frame{padding:0;border:0}
 #essay .pdf-frame .pdf-original{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#essay .pdf-still-region{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .pdf-pieces{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .pdf-piece{position:absolute;overflow:hidden}
 #essay .pdf-piece img{position:absolute;max-width:none;max-height:none;display:block;margin:0;object-fit:fill}
@@ -17,9 +18,9 @@ body>header{justify-content:flex-end}
 }
 @media(prefers-reduced-motion:reduce){.pdf-pieces{display:none}}
 
-/* The insurance statistics slide appears immediately; only its data animates. */
-#essay .pdf-page[data-pdf-page="7"].current .pdf-original{animation:none;visibility:visible}
-#essay .pdf-page[data-pdf-page="7"] .pdf-pieces{display:none}
+/* Statistics and processing-time comparison slides show immediately. */
+#essay .pdf-page:is([data-pdf-page="7"],[data-pdf-page="61"],[data-pdf-page="63"],[data-pdf-page="66"],[data-pdf-page="67"],[data-pdf-page="68"]).current .pdf-original{animation:none;visibility:visible}
+#essay .pdf-page:is([data-pdf-page="7"],[data-pdf-page="61"],[data-pdf-page="63"],[data-pdf-page="66"],[data-pdf-page="67"],[data-pdf-page="68"]) .pdf-pieces{display:none}
 #essay .pdf-page[data-pdf-page="7"] .pdf-data-ring{animation-delay:0s}
 
 /* Keep animated data at its final values until the page is left. */
@@ -53,9 +54,11 @@ body>header{justify-content:flex-end}
 .pdf-question-icon{transform-origin:666px 406px}
 .pdf-phone-icon{transform-origin:1475px 470px}
 @media(prefers-reduced-motion:no-preference){
- .pdf-page.current .pdf-question-icon{animation:pdf-question-wonder 3.8s ease-in-out 1.3s infinite}
+ .pdf-page.current .pdf-icon-motion{animation:pdf-icons-join-photo 1.3s step-end both}
+ .pdf-page.current .pdf-question-icon{animation:pdf-question-wonder 2.2s ease-in-out 1.3s infinite}
  .pdf-page.current .pdf-phone-icon{animation:pdf-phone-ring 3s ease-in-out 1.6s infinite}
- @keyframes pdf-question-wonder{0%,45%,100%{transform:none}10%{transform:translateY(-5px) rotate(-5deg) scale(1.04)}20%{transform:translateY(-7px) rotate(5deg) scale(1.07)}32%{transform:translateY(-3px) rotate(-3deg) scale(1.03)}}
+ @keyframes pdf-icons-join-photo{from{visibility:hidden}to{visibility:visible}}
+ @keyframes pdf-question-wonder{0%,75%,100%{transform:none}16%{transform:translateY(-5px) rotate(-5deg) scale(1.04)}34%{transform:translateY(-7px) rotate(5deg) scale(1.07)}54%{transform:translateY(-3px) rotate(-3deg) scale(1.03)}}
  @keyframes pdf-phone-ring{0%,40%,100%{transform:none}5%,15%,25%{transform:rotate(-6deg)}10%,20%,30%{transform:rotate(6deg)}35%{transform:rotate(-2deg)}}
 }
 @media(prefers-reduced-motion:reduce){#essay .pdf-icon-motion{display:none}}
@@ -77,3 +80,18 @@ body>header{justify-content:flex-end}
  @keyframes character-book-adjust{0%,60%,100%{transform:none}18%,42%{transform:translateY(-2px) rotate(-1deg)}30%{transform:translateY(-1px)}54%{transform:none}}
 }
 @media(prefers-reduced-motion:reduce){#essay .pdf-character-motion{display:none}}
+
+/* Transparent, four-pose teaching mascot, composited into the original finale. */
+#essay .pdf-page[data-pdf-page="82"].current .pdf-original{animation:none;visibility:visible}
+#essay .pdf-page[data-pdf-page="82"] .pdf-pieces{display:none}
+#essay .pdf-mascot-scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.sona-presenter{position:relative;width:100%;height:100%;clip-path:inset(0 0 4% 0)}
+.mascot-pose{position:absolute;inset:0;background-image:url('assets/mascot/sona-teaching-sprites-v2.png');background-size:200% 200%;background-repeat:no-repeat;opacity:0}
+.pose-point{background-position:0 0;opacity:1}.pose-read{background-position:100% 0}.pose-explain{background-position:0 100%}.pose-nod{background-position:100% 100%}
+@media(prefers-reduced-motion:no-preference){
+ .pdf-page.current .mascot-pose{animation:sona-teaching-poses 6s linear infinite}
+ .pdf-page.current .pose-read{animation-delay:-4.5s}
+ .pdf-page.current .pose-explain{animation-delay:-3s}
+ .pdf-page.current .pose-nod{animation-delay:-1.5s}
+ @keyframes sona-teaching-poses{0%,21%{opacity:1}25%,96%{opacity:0}100%{opacity:1}}
+}
