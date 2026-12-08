@@ -107,62 +107,93 @@ body>header{justify-content:flex-end}
 /* Keep deployment seconds at zero while the incoming slide settles. */
 @media(prefers-reduced-motion:no-preference){#essay .pdf-page:is([data-pdf-page="54"],[data-pdf-page="69"]) .pdf-data-motion{display:block}}
 
-/* Animate the Section 07 crops over the original slide. Each matte masks only its own region. */
+/* Mask each original region while its complete crop animates over the slide. */
 @media(prefers-reduced-motion:reduce) {
   #essay .pdf-collab-outgoing { display:none; }
 }
 @media(prefers-reduced-motion:no-preference) {
-  #essay .pdf-collab-motion.current .pdf-original {
-    animation:none;
-  }
+  #essay .pdf-collab-motion.current .pdf-original,
   #essay .pdf-collab-motion.current .pdf-pieces {
     animation:none;
   }
   #essay .pdf-collab-motion .pdf-piece {
     background:rgb(250,249,246);
-    --collab-enter:pdf-collab-rise;
-    --collab-duration:.98s;
+    overflow:visible;
+    --collab-enter:pdf-collab-pop;
+    /* Match the standard PDF entrance used by Section 05. */
+    --collab-duration:.55s;
+    --collab-start:.96;
+    --collab-peak:1.01;
+    --collab-lift:clamp(3px,.45cqw,6px);
+  }
+  #essay .pdf-collab-motion[data-pdf-page="71"] .pdf-piece {
+    --collab-duration:.52s;
+    --collab-peak:1.015;
   }
   #essay .pdf-collab-motion.current .pdf-piece {
-    /* Return each region to the original slide when its entrance finishes. */
+    /* Replace the overlay with the original as soon as its group settles. */
     animation:pdf-layers-hide var(--collab-duration) step-end var(--pdf-delay) both;
   }
-  #essay .pdf-collab-motion.current .pdf-piece img {
-    animation:var(--collab-enter) var(--collab-duration) cubic-bezier(.22,1,.36,1) var(--pdf-delay) both;
+  #essay .pdf-collab-crop {
+    /* Clip to the source region before moving the crop, so its edges can travel intact. */
+    position:absolute; inset:0; z-index:1; overflow:hidden;
+  }
+  #essay .pdf-collab-motion.current .pdf-collab-crop {
+    animation:var(--collab-enter) var(--collab-duration) cubic-bezier(.2,.65,.25,1) var(--pdf-delay) both;
   }
   #essay .pdf-collab-motion .pdf-collab-fade {
     --collab-enter:pdf-collab-fade-in;
   }
-  #essay .pdf-collab-motion .pdf-collab-wbs {
-    --collab-duration:1s;
+  #essay .pdf-collab-motion .pdf-collab-connector {
+    --collab-start:.975;
+    --collab-peak:1.008;
+    --collab-lift:0px;
   }
-  #essay .pdf-collab-motion .pdf-piece:first-child {
-    /* Keep the incoming heading faintly visible during the page dissolve. */
-    --collab-initial-opacity:.28;
+  #essay .pdf-collab-motion .pdf-collab-wbs {
+    --collab-duration:.62s;
+    --collab-peak:1.006;
+  }
+  #essay .pdf-collab-motion .pdf-collab-alerts {
+    --collab-duration:.48s;
+  }
+  #essay .pdf-collab-motion .pdf-collab-lens {
+    --collab-duration:.8s;
+    /* The original inset is centered at (1202, 472) within the 466 ? 442 crop. */
+    --collab-lens-mask:ellipse 44.42% 46.83% at 51.93% 49.10%;
+  }
+  #essay .pdf-collab-lens-display {
+    --collab-enter:pdf-collab-lens-travel;
+    mask-image:radial-gradient(var(--collab-lens-mask), #000 99.7%, transparent 100%);
+    transform-origin:51.93% 49.10%;
+  }
+  #essay .pdf-collab-lens-connector {
+    --collab-enter:pdf-collab-lens-connect;
+    mask-image:radial-gradient(var(--collab-lens-mask), transparent 99.7%, #000 100%);
   }
   #essay .pdf-collab-entering > .pdf-frame > .pdf-pieces > .pdf-piece,
-  #essay .pdf-collab-entering > .pdf-frame > .pdf-pieces > .pdf-piece > img {
+  #essay .pdf-collab-entering > .pdf-frame > .pdf-pieces > .pdf-piece > .pdf-collab-crop {
     animation-play-state:paused;
   }
   #essay .pdf-collab-outgoing {
     position:absolute; inset:0; z-index:5; pointer-events:none;
     background:rgb(250,249,246);
   }
-  #essay .pdf-collab-motion .pdf-collab-lens {
-    --collab-enter:pdf-collab-lens-in;
+  @keyframes pdf-collab-pop {
+    from { opacity:0; transform:translateY(var(--collab-lift)) scale(var(--collab-start)) }
+    62% { opacity:1; transform:translateY(0) scale(var(--collab-peak)) }
+    to { opacity:1; transform:translateY(0) scale(1) }
   }
-  #essay .pdf-collab-lens > img {
-    /* Origin and crop bounds in the source slide, centered on the circular inset. */
-    transform-origin:62.604167% 43.703704%;
-    clip-path:inset(23.611111% 25.729167% 35.462963% 50%);
+  @keyframes pdf-collab-lens-travel {
+    /* Start at (614, 658), on the merged PR in the second Discord capture. */
+    from { opacity:0; transform:translate(-126.18%,42.08%) scale(.18) }
+    12% { opacity:1; transform:translate(-123%,41%) scale(.21) }
+    82% { opacity:1; transform:translate(0,0) scale(1.012) }
+    to { opacity:1; transform:translate(0,0) scale(1) }
   }
-  @keyframes pdf-collab-lens-in {
-    from { opacity:0; transform:scale(.96) }
-    to { opacity:1; transform:none }
-  }
-  @keyframes pdf-collab-rise {
-    from { opacity:var(--collab-initial-opacity,0); transform:translateY(min(6px,.36cqw)) }
-    to { opacity:1; transform:none }
+  @keyframes pdf-collab-lens-connect {
+    from { opacity:0 }
+    45% { opacity:.25 }
+    to { opacity:1 }
   }
   @keyframes pdf-collab-fade-in {
     from { opacity:0 }
