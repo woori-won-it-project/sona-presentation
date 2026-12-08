@@ -107,20 +107,37 @@ body>header{justify-content:flex-end}
 /* Keep deployment seconds at zero while the incoming slide settles. */
 @media(prefers-reduced-motion:no-preference){#essay .pdf-page:is([data-pdf-page="54"],[data-pdf-page="69"]) .pdf-data-motion{display:block}}
 
-/* Keep the original Section 07 slide crops and animate the grouped evidence. */
+/* Animate the Section 07 crops over the original slide. Each matte masks only its own region. */
 @media(prefers-reduced-motion:no-preference) {
-  #essay .pdf-page.current .pdf-collab-wbs {
-    animation:pdf-collab-wbs-enter .56s cubic-bezier(.2,.65,.25,1) var(--pdf-delay) both;
+  #essay .pdf-collab-motion.current .pdf-original {
+    animation:none;
   }
-  #essay .pdf-page.current .pdf-collab-flow {
-    animation:pdf-collab-flow-enter .4s cubic-bezier(.2,.65,.25,1) var(--pdf-delay) both;
+  #essay .pdf-collab-motion.current .pdf-pieces {
+    animation-duration:1.35s;
   }
-  @keyframes pdf-collab-wbs-enter {
-    from { clip-path:inset(0 100% 0 0) }
-    to { clip-path:inset(0) }
+  #essay .pdf-collab-motion .pdf-piece {
+    background:rgb(250,249,246);
+    --collab-enter:pdf-collab-rise;
+    --collab-duration:.5s;
   }
-  @keyframes pdf-collab-flow-enter {
-    from { opacity:0; transform:translateX(-5px) }
+  #essay .pdf-collab-motion.current .pdf-piece {
+    animation:none;
+  }
+  #essay .pdf-collab-motion.current .pdf-piece img {
+    animation:var(--collab-enter) var(--collab-duration) cubic-bezier(.2,.65,.25,1) var(--pdf-delay) both;
+  }
+  #essay .pdf-collab-motion .pdf-collab-fade {
+    --collab-enter:pdf-collab-fade-in;
+  }
+  #essay .pdf-collab-motion .pdf-collab-wbs {
+    --collab-duration:.62s;
+  }
+  @keyframes pdf-collab-rise {
+    from { opacity:0; transform:translateY(.34cqw) }
     to { opacity:1; transform:none }
+  }
+  @keyframes pdf-collab-fade-in {
+    from { opacity:0 }
+    to { opacity:1 }
   }
 }
