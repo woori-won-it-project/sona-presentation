@@ -1,4 +1,5 @@
 /* Keep the original gallery and detail pager. Only replace the slide surface. */
+body>header{justify-content:flex-end}
 #essay .pdf-page{--pdf-top:clamp(48px,4svh,60px);--pdf-bottom:clamp(42px,4svh,60px);padding:var(--pdf-top) .75vw var(--pdf-bottom)}
 #essay .pdf-page .pdf-frame{width:min(100%,calc((100svh - var(--pdf-top) - var(--pdf-bottom))*1.7777778));aspect-ratio:16/9;min-height:0}
 #essay .pdf-frame{padding:0;border:0}
@@ -21,7 +22,7 @@
 #essay .pdf-page[data-pdf-page="7"] .pdf-pieces{display:none}
 #essay .pdf-page[data-pdf-page="7"] .pdf-data-ring{animation-delay:0s}
 
-/* Data overlays exist only while their page is active, then reveal the exact PDF. */
+/* Keep animated data at its final values until the page is left. */
 .pdf-data-motion{display:none;position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .pdf-page.data-running .pdf-data-motion{display:block}
 .pdf-data-item{position:absolute;overflow:hidden}
@@ -46,3 +47,33 @@
 .team-zoom-active .team-zoom-card.selected{opacity:1;transform:translate(var(--team-shift),-.9cqw) scale(1.5);box-shadow:0 1.2cqw 4cqw #23415b26}
 .team-zoom-status{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.team-zoom-shade,.team-zoom-card{transition:none}}
+
+/* Animate the original illustration through fixed windows: no duplicate icons. */
+#essay .pdf-icon-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:3}
+.pdf-question-icon{transform-origin:666px 406px}
+.pdf-phone-icon{transform-origin:1475px 470px}
+@media(prefers-reduced-motion:no-preference){
+ .pdf-page.current .pdf-question-icon{animation:pdf-question-wonder 3.8s ease-in-out 1.3s infinite}
+ .pdf-page.current .pdf-phone-icon{animation:pdf-phone-ring 3s ease-in-out 1.6s infinite}
+ @keyframes pdf-question-wonder{0%,45%,100%{transform:none}10%{transform:translateY(-5px) rotate(-5deg) scale(1.04)}20%{transform:translateY(-7px) rotate(5deg) scale(1.07)}32%{transform:translateY(-3px) rotate(-3deg) scale(1.03)}}
+ @keyframes pdf-phone-ring{0%,40%,100%{transform:none}5%,15%,25%{transform:rotate(-6deg)}10%,20%,30%{transform:rotate(6deg)}35%{transform:rotate(-2deg)}}
+}
+@media(prefers-reduced-motion:reduce){#essay .pdf-icon-motion{display:none}}
+
+/* Small joint movements keep the portrait arches and slide text stationary. */
+#essay .pdf-character-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:3}
+.pdf-greeting-head{transform-origin:150px 474px}
+.pdf-waving-hand{transform-origin:420px 374px}
+.pdf-reader-head{transform-origin:626px 700px}
+.pdf-reader-book{transform-origin:693px 810px}
+@media(prefers-reduced-motion:no-preference){
+ .pdf-page.current .pdf-greeting-head{animation:character-greeting 5.4s ease-in-out 1.4s infinite}
+ .pdf-page.current .pdf-waving-hand{animation:character-wave 4.8s ease-in-out 1.5s infinite}
+ .pdf-page.current .pdf-reader-head{animation:character-reading 5.6s ease-in-out 1.9s infinite}
+ .pdf-page.current .pdf-reader-book{animation:character-book-adjust 5.6s ease-in-out 1.9s infinite}
+ @keyframes character-greeting{0%,55%,100%{transform:none}15%{transform:rotate(2deg) translateY(2px)}28%{transform:rotate(-1deg)}40%{transform:none}}
+ @keyframes character-wave{0%,42%,100%{transform:none}6%,20%{transform:rotate(-4deg)}13%,27%{transform:rotate(4deg)}34%{transform:rotate(-2deg)}}
+ @keyframes character-reading{0%,60%,100%{transform:none}18%{transform:rotate(2.5deg) translateY(3px)}30%{transform:rotate(1deg) translateY(1px)}42%{transform:rotate(2.5deg) translateY(3px)}54%{transform:none}}
+ @keyframes character-book-adjust{0%,60%,100%{transform:none}18%,42%{transform:translateY(-2px) rotate(-1deg)}30%{transform:translateY(-1px)}54%{transform:none}}
+}
+@media(prefers-reduced-motion:reduce){#essay .pdf-character-motion{display:none}}
