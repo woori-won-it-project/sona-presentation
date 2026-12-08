@@ -1,14 +1,14 @@
 /* A quiet exhibition title gives way to the room on the camera timeline. */
 #exhibition-intro{display:none;position:fixed;inset:0;z-index:4;pointer-events:none;color:#29465d;opacity:var(--intro-visibility,1);background:#f7fcfe}
 .opening #exhibition-intro{display:block}
-.exhibition-heading{position:absolute;left:6vw;right:6vw;top:48%;transform:translateY(-50%);text-align:center}
-.exhibition-kicker{font-size:clamp(10px,.8vw,13px);letter-spacing:.3em;font-weight:500}
-.exhibition-heading::before{content:"";display:block;width:clamp(120px,12vw,172px);aspect-ratio:1;margin:0 auto 24px;background:url('assets/sona-intro-logo.png') center 52%/150% auto no-repeat}
-#exhibition-intro h1{font-size:clamp(31px,3.7vw,60px);font-weight:400;letter-spacing:-.05em;line-height:1.25;margin:.5em auto .4em;max-width:1000px;text-wrap:balance}
-#exhibition-intro p{color:#67716f;font-size:clamp(12px,1vw,16px);font-weight:400;letter-spacing:.02em;margin:0;line-height:1.8}
-.exhibition-index{position:absolute;left:4vw;right:4vw;bottom:5vh;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #29465d30;padding-top:18px;font-size:clamp(10px,.75vw,12px);letter-spacing:.12em;color:#67716f}
-.exhibition-index strong{font-size:14px;font-weight:500;letter-spacing:.16em;color:#29465d}
-.opening #skip{z-index:5;background:#f5f3ede6;border:1px solid #29465d50;border-radius:0;color:#29465d;font-size:12px;padding:10px 16px}
+.exhibition-heading{position:absolute;left:6vw;right:6vw;top:49%;transform:translateY(-50%) scale(var(--intro-scale,1));opacity:var(--intro-heading-visibility,1);text-align:center}
+.exhibition-kicker{font-size:clamp(14px,1.1vw,18px);font-weight:550;line-height:1.3;letter-spacing:.24em;text-indent:.24em}
+.exhibition-heading::before{content:"";display:block;width:clamp(132px,13.2vw,189.2px);aspect-ratio:1;margin:0 auto clamp(18px,2.1vh,28px);background:url('assets/sona-intro-logo.png') center 52%/150% auto no-repeat}
+#exhibition-intro h1{font-size:clamp(30px,3.7vw,61px);font-weight:550;letter-spacing:-.035em;line-height:1.2;margin:clamp(14px,2vh,26px) auto clamp(8px,1.35vh,16px);max-width:1080px;text-wrap:balance}
+#exhibition-intro p{color:#67716f;font-size:clamp(16px,1.3vw,21px);font-weight:450;letter-spacing:.015em;margin:0 auto;line-height:1.55}
+.opening #skip{z-index:5;opacity:var(--intro-visibility,1);background:#f5f3ede6;border:1px solid #29465d50;border-radius:999px;color:#29465d;font-size:clamp(12px,.9vw,14px);font-weight:550;line-height:1.25;min-height:44px;padding:8px 18px}
+.opening #skip:hover{border-color:#29465d}
+.opening #skip:focus-visible{outline:2px solid #29465d;outline-offset:3px}
 .gallery-wordmark{font-size:15px;font-weight:600;letter-spacing:.16em;color:#29465d;white-space:nowrap}
 body:not(.reading)>header{display:none;inset:0 0 auto;padding:18px 4vw;min-height:68px;justify-content:space-between;background:#f5f3edf2;border-bottom:1px solid #29465d20;color:#29465d}
 body:not(.reading)>header nav{background:transparent;color:inherit;padding:0;border-radius:0;gap:clamp(4px,1.3vw,22px)}
@@ -21,5 +21,5 @@ body:not(.reading) #caption:hover{background:transparent}
 body:not(.reading) #caption-progress{font-size:11px;letter-spacing:.16em;font-weight:400;color:#f5f3edb0}
 body:not(.reading) #caption-title{font-size:clamp(18px,1.7vw,28px);font-weight:400}
 body:not(.reading) .caption-arrow{font-size:16px;font-weight:400}
-@media(max-width:600px){body:not(.reading)>header{padding:14px 4vw;min-height:60px}.gallery-wordmark{font-size:12px}body:not(.reading)>header nav{gap:10px}body:not(.reading)>header nav button{font-size:10px}.exhibition-heading{top:45%}.exhibition-heading::before{margin-bottom:24px}.exhibition-index{font-size:9px;letter-spacing:0}.exhibition-index strong{font-size:12px}#exhibition-intro p{max-width:28em;margin:auto}}
-@media(prefers-reduced-motion:reduce){#exhibition-intro{display:none!important}}
+@media(max-width:600px){body:not(.reading)>header{padding:14px 4vw;min-height:60px}.gallery-wordmark{font-size:12px}body:not(.reading)>header nav{gap:10px}body:not(.reading)>header nav button{font-size:10px}.exhibition-heading{top:46%}}
+@media(max-height:480px){.exhibition-heading::before{width:min(132px,24vh);margin-bottom:12px}#exhibition-intro h1{font-size:clamp(24px,5vh,32px);margin-top:12px}}
