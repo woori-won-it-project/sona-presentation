@@ -56,8 +56,10 @@
    const elapsed=now-start;
    if(waitForArrival&&counterStart===null&&elapsed>=1250&&now-lastScroll>=150)counterStart=now;
    const counterElapsed=waitForArrival?(counterStart===null?0:now-counterStart):elapsed-entranceDelay;
-   for(const node of layer.children){if(!node._counter)continue;const {text,e}=node._counter,p=Math.max(0,Math.min(1,(counterElapsed-(e.delay||0))/1450)),ease=1-Math.pow(1-p,3),from=e.from||0;
-    text.textContent=format(e,p===1?e.value:from+(e.value-from)*ease);
+   for(const node of layer.children){if(!node._counter)continue;const {text,e}=node._counter,p=Math.max(0,Math.min(1,(counterElapsed-(e.delay||0))/(e.duration||1450))),ease=1-Math.pow(1-p,3),from=e.from||0;
+    if(e.scramble&&p>0&&p<1){
+     if(!node._lastShuffle||now-node._lastShuffle>=60){const progress=Math.max(0,Math.min(1,ease+(Math.random()-.5)*.08*(1-p)));text.textContent=format(e,from+(e.value-from)*progress);node._lastShuffle=now}
+    }else{text.textContent=format(e,p===1?e.value:from+(e.value-from)*ease);node._lastShuffle=0}
    }
    if(waitForArrival?(counterStart===null||now-counterStart<counterDuration):elapsed<5000)raf=requestAnimationFrame(tick);else raf=0;
   }
