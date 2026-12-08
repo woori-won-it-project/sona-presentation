@@ -1447,164 +1447,22 @@ body>header{justify-content:flex-end}
 /* Keep deployment seconds at zero while the incoming slide settles. */
 @media(prefers-reduced-motion:no-preference){#essay .pdf-page:is([data-pdf-page="54"],[data-pdf-page="69"]) .pdf-data-motion{display:block}}
 
-/* Section 07 scenes. The original slide images supply the evidence and illustrations. */
-#essay .collab-scene-page .collab-scene {
-  --scene-ink:#243e55; --scene-accent:#436683; --scene-paper:#f9f7f0;
-  --scene-rule:#b9cbd8; --scene-soft:#e2ecf5;
-  display:flex; flex-direction:column; gap:1.35cqw; height:100%;
-  padding:2cqw 4cqw 2.7cqw; background:var(--scene-paper); color:var(--scene-ink);
-}
-#essay .collab-scene-page .collab-scene-dark {
-  --scene-ink:#f9f7f0; --scene-accent:#c4daec; --scene-rule:#58768e; --scene-soft:#29465d;
-  --scene-paper:#172d42;
-}
-#essay .collab-scene-page .collab-scene-blue { --scene-paper:#e5edf4; }
-#essay .collab-scene-mast {
-  position:static; display:flex; flex:none; align-items:center; justify-content:space-between;
-  padding:0 0 .65cqw; background:none; border-bottom:1px solid var(--scene-rule); color:var(--scene-accent);
-  font-size:1.18cqw; font-weight:690; line-height:1.15;
-}
-.collab-scene-mast b { font-size:1.55cqw; font-weight:850; letter-spacing:-.035em; }
-#essay .collab-scene h1 {
-  margin:0; text-align:left; color:inherit; font-size:4.1cqw; font-weight:790; line-height:1.12;
-}
-#essay .collab-scene :is(h2, p, ul, ol, dl, dd, figure, article) { margin:0; color:inherit; }
-#essay .collab-scene :is(ul,ol) { padding:0; list-style:none; }
-#essay .collab-scene h2 { font-size:2.12cqw; line-height:1.13; font-weight:760; }
-#essay .collab-scene p { line-height:1.35; }
-.collab-scene-body { flex:1; min-height:0; align-content:center; }
-.collab-scene-number { position:absolute; right:1.6cqw; bottom:1.16cqw; color:var(--scene-accent); font-size:1.18cqw; font-weight:740; }
-#essay .collab-scene .collab-scene-summary {
-  padding:.7cqw 2.7cqw; border-top:1px solid var(--scene-rule); color:var(--scene-accent);
-  font-size:1.59cqw; font-weight:720; text-align:center;
-}
-.collab-crop {
-  display:block; position:relative; overflow:hidden; aspect-ratio:var(--crop-w) / var(--crop-h);
-}
-#essay .collab-crop img {
-  display:block; position:absolute; margin:0; max-width:none; max-height:none;
-  width:calc(100% * 1920 / var(--crop-w)); height:calc(100% * 1080 / var(--crop-h));
-  left:calc(-100% * var(--crop-x) / var(--crop-w)); top:calc(-100% * var(--crop-y) / var(--crop-h)); object-fit:fill;
-}
-
-.collab-scene-tools { display:grid; grid-template-columns:19cqw minmax(0,1fr); gap:2.6cqw; align-items:stretch; }
-#essay strong.collab-scene-six {
-  background:#25435c; color:#dfebf4; display:grid; place-items:center; border-radius:1.25cqw;
-  font-size:19cqw; line-height:1; font-weight:790; letter-spacing:-.04em;
-}
-.collab-scene-tools-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2cqw; }
-.collab-scene-tools-grid > li {
-  padding:1.4cqw 1.25cqw; border-radius:.9cqw; background:#fffdf8;
-  box-shadow:0 .55cqw 1.15cqw #29465d1a;
-}
-.collab-scene-tools-grid > li:is(:nth-child(2), :nth-child(6)) { background:var(--scene-soft); }
-#essay .collab-scene-tools-grid h2 { display:flex; align-items:center; gap:.7cqw; margin-bottom:.75cqw; font-size:1.9cqw; }
-.collab-scene-tools-grid .collab-crop { flex:none; width:3.25cqw; border-radius:.62cqw; }
-.collab-scene-tools-grid > li > ul { display:grid; gap:.38cqw; font-size:1.34cqw; line-height:1.3; }
-.collab-scene-tools-grid > li > ul > li::before { content:"– "; color:#50718c; }
-
-.collab-scene-meetings { display:grid; grid-template-columns:1.6fr .9fr; gap:2.8cqw; align-items:center; }
-.collab-scene-records { display:grid; grid-template-columns:.76fr 1fr; gap:1.25cqw; }
-.collab-scene-records figcaption { margin-bottom:.7cqw; color:var(--scene-accent); font-size:1.43cqw; font-weight:690; }
-.collab-scene-meeting-notes { clip-path:polygon(0 0,72.6% 0,72.6% 26.9%,100% 26.9%,100% 100%,23% 100%,23% 69%,0 69%); }
-.collab-scene-counts { display:grid; padding-left:1.7cqw; border-left:1px solid var(--scene-rule); }
-.collab-scene-counts > div { padding:1cqw 0; border-bottom:1px solid var(--scene-rule); }
-.collab-scene-counts > div:last-child { border:0; }
-.collab-scene-counts dt { display:flex; align-items:baseline; justify-content:space-between; gap:.5cqw; font-size:1.65cqw; font-weight:720; color:var(--scene-accent); line-height:1.1; }
-#essay .collab-scene-counts dt strong { color:var(--scene-ink); font-size:2.95cqw; line-height:1; letter-spacing:normal; font-variant-numeric:tabular-nums; }
-.collab-scene-counts dd { margin-top:.5cqw!important; font-size:1.5cqw; line-height:1.35; }
-
-.collab-scene-workflow-grid { display:grid; grid-template-columns:2.25fr 1fr; gap:3cqw; align-items:center; }
-.collab-scene-evidence { display:grid; grid-template-columns:2.3fr 1fr; gap:1.7cqw; align-items:center; }
-.collab-scene-alerts { display:grid; grid-template-columns:411fr 434fr; gap:.55cqw; }
-.collab-scene-alerts .collab-crop { border-radius:.35cqw; }
-#essay .collab-scene-lens { position:relative; z-index:1; }
-.collab-scene-lens::before { content:""; position:absolute; top:64%; right:99%; width:5.5cqw; height:1px; background:var(--scene-accent); transform:rotate(-32deg); transform-origin:right; }
-.collab-scene-lens .collab-crop { border-radius:50%; outline:2px solid var(--scene-accent); }
-.collab-scene-steps { display:grid; gap:1.3cqw; }
-.collab-scene-steps li { display:grid; gap:.35cqw; }
-.collab-scene-steps li:not(:last-child)::after { content:""; width:1.7cqw; height:1px; margin-top:.35cqw; background:var(--scene-rule); }
-.collab-scene-steps b { font-size:2.14cqw; font-weight:760; color:var(--scene-accent); }
-.collab-scene-steps span { font-size:1.52cqw; line-height:1.3; }
-
-.collab-scene-wbs { display:grid; }
-#essay .collab-scene-wbs figure { width:100%; margin:auto; }
-.collab-scene-wbs .collab-crop { clip-path:polygon(0 0,54.3% 0,54.3% 21.5%,100% 21.5%,100% 100%,42.6% 100%,42.6% 85.1%,0 85.1%); }
-.collab-scene-flow { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:1.65cqw; }
-#essay .collab-scene-flow figure { display:grid; gap:.65cqw; }
-#essay .collab-scene-flow figure p,#essay .collab-scene-flow figcaption { font-size:1.5cqw; font-weight:650; line-height:1.3; }
-#essay .collab-scene-flow figure p { color:var(--scene-accent); }
-.collab-scene-arrow { color:var(--scene-accent); font-size:3.2cqw; font-weight:730; line-height:1; }
-
-#essay .collab-scene-subtitle { color:var(--scene-accent); font-size:1.48cqw; font-weight:690; }
-.collab-scene-docs { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); gap:1.15cqw; align-items:stretch; }
-#essay .collab-scene-docs article {
-  display:grid; grid-template-rows:11.5cqw auto auto 1fr; justify-items:center;
-  text-align:center; gap:.9cqw; width:auto; padding:1.45cqw .6cqw;
-  background:var(--scene-soft); border-radius:1cqw; font-size:1.51cqw; line-height:1.35; letter-spacing:normal;
-}
-.collab-scene-docs article:nth-of-type(2) { background:#eef1f3; }
-.collab-scene-docs article:nth-of-type(3) { background:#eee8dd; }
-.collab-scene-docs .collab-crop { width:calc(var(--crop-w) * .052cqw); margin:auto; mix-blend-mode:multiply; }
-.collab-scene-docs .collab-scene-arrow { align-self:center; font-size:2.5cqw; }
-#essay .collab-scene-docs .collab-scene-doc-role { color:var(--scene-accent); font-weight:750; }
-#essay .collab-scene-docs .collab-scene-decision { color:inherit; font-weight:820; }
-
-@media (prefers-reduced-motion:no-preference) {
-  .collab-scene [data-beat="1"] { --scene-delay:65ms; }
-  .collab-scene [data-beat="2"] { --scene-delay:130ms; }
-  .collab-scene [data-beat="3"] { --scene-delay:195ms; }
-  .collab-scene [data-beat="4"] { --scene-delay:260ms; }
-  .collab-scene [data-beat="5"] { --scene-delay:325ms; }
-  .collab-playing [data-beat] { animation:problem-rise .36s var(--slide-ease) var(--scene-delay,0ms) both; }
-  .collab-playing [data-motion="forward"] { animation-name:collab-scene-forward; }
-  .collab-playing [data-motion="focus"] { animation-name:collab-scene-focus; }
-  .collab-playing [data-motion="wipe"] { animation-name:collab-scene-wipe; animation-duration:.58s; }
-  @keyframes collab-scene-forward { from{opacity:0;transform:translateX(-6px)} to{opacity:1;transform:none} }
-  @keyframes collab-scene-focus { from{opacity:0;transform:translateX(-6px) scale(.985)} to{opacity:1;transform:none} }
-  @keyframes collab-scene-wipe { from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0)} }
-}
-
-@media (max-width:650px) and (orientation:portrait) {
-  #essay .collab-scene-page { height:auto; }
-  #essay .collab-scene-page .pdf-frame { width:100%; aspect-ratio:auto; }
-  #essay .collab-scene-page .collab-scene { height:auto; padding:4cqw 4.3cqw 6cqw; gap:3.15cqw; }
-  #essay .collab-scene h1 { font-size:5.85cqw; }
-  #essay .collab-scene-mast,.collab-scene-number { font-size:max(11px,2.55cqw); }
-  .collab-scene-mast b { font-size:3.3cqw; }
-  .collab-scene-number { bottom:1.5cqw; }
-  .collab-scene-tools { grid-template-columns:1fr; gap:2cqw; }
-  #essay strong.collab-scene-six { min-height:15cqw; font-size:13cqw; }
-  .collab-scene-tools-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5cqw; }
-  .collab-scene-tools-grid > li { padding:1.2cqw 1.55cqw; }
-  #essay .collab-scene-tools-grid h2 { font-size:3.2cqw; gap:1cqw; }
-  .collab-scene-tools-grid .collab-crop { width:5.6cqw; }
-  .collab-scene-tools-grid > li > ul { font-size:max(12px,2.7cqw); }
-  .collab-scene-meetings { grid-template-columns:1fr; gap:2.6cqw; }
-  .collab-scene-records { gap:2.1cqw; }
-  .collab-scene-records figcaption { font-size:max(12px,2.85cqw); }
-  .collab-scene-counts { grid-template-columns:1fr 1fr; gap:1cqw 2.8cqw; padding-left:0; border-left:0; }
-  .collab-scene-counts > div:nth-last-child(2) { border:0; }
-  .collab-scene-counts dt { font-size:3.05cqw; }
-  #essay .collab-scene-counts dt strong { font-size:4.8cqw; }
-  .collab-scene-counts dd { font-size:max(12px,2.65cqw); }
-  .collab-scene-workflow-grid { grid-template-columns:1fr; gap:3cqw; }
-  .collab-scene-evidence { width:min(100%,81cqw); margin-inline:auto; }
-  .collab-scene-steps { grid-column:1 / -1; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.4cqw; }
-  .collab-scene-steps li:not(:last-child)::after { display:none; }
-  .collab-scene-steps b { font-size:3.35cqw; }
-  .collab-scene-steps span { font-size:max(12px,2.65cqw); }
-  #essay .collab-scene .collab-scene-summary { font-size:max(12px,2.65cqw); padding:1.65cqw 1cqw; }
-  .collab-scene-flow { gap:1.2cqw; }
-  #essay .collab-scene-flow figure { gap:1cqw; }
-  #essay .collab-scene h2 { font-size:3.35cqw; }
-  #essay .collab-scene-flow figure p,#essay .collab-scene-flow figcaption { font-size:max(12px,2.48cqw); }
-  .collab-scene-arrow { font-size:4.2cqw; }
-  #essay .collab-scene-subtitle { font-size:3cqw; }
-  .collab-scene-docs { gap:.8cqw; }
-  #essay .collab-scene-docs article { grid-template-rows:17cqw auto auto 1fr; font-size:max(12px,2.5cqw); gap:1.5cqw; padding:1.5cqw .6cqw; }
-  .collab-scene-docs .collab-crop { width:calc(var(--crop-w) * .077cqw); }
-  .collab-scene-docs .collab-scene-arrow { font-size:2.7cqw; }
+/* Keep the original Section 07 slide crops and animate the grouped evidence. */
+@media(prefers-reduced-motion:no-preference) {
+  #essay .pdf-page.current .pdf-collab-wbs {
+    animation:pdf-collab-wbs-enter .56s cubic-bezier(.2,.65,.25,1) var(--pdf-delay) both;
+  }
+  #essay .pdf-page.current .pdf-collab-flow {
+    animation:pdf-collab-flow-enter .4s cubic-bezier(.2,.65,.25,1) var(--pdf-delay) both;
+  }
+  @keyframes pdf-collab-wbs-enter {
+    from { clip-path:inset(0 100% 0 0) }
+    to { clip-path:inset(0) }
+  }
+  @keyframes pdf-collab-flow-enter {
+    from { opacity:0; transform:translateX(-5px) }
+    to { opacity:1; transform:none }
+  }
 }
 </style><body class="opening">
 <canvas id="room" aria-label="SONA 전시 공간"></canvas>
@@ -1684,114 +1542,12 @@ body>header{justify-content:flex-end}
 <section class="leaf problem-page pdf-page" data-pdf-page="69" aria-label="PDF 69페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-069.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:11.481481481481481%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-069.png" alt="" style="width:100%;height:870.9677419354839%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:11.481481481481481%;width:100%;height:9.25925925925926%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-069.png" alt="" style="width:100%;height:1080%;left:0%;top:-124%"></div><div class="pdf-piece" style="left:0%;top:20.74074074074074%;width:49.6875%;height:79.25925925925927%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-069.png" alt="" style="width:201.25786163522014%;height:126.16822429906541%;left:0%;top:-26.168224299065418%"></div><div class="pdf-piece" style="left:49.6875%;top:20.74074074074074%;width:50.31250000000001%;height:32.96296296296296%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-069.png" alt="" style="width:198.75776397515526%;height:303.37078651685397%;left:-98.75776397515527%;top:-62.92134831460674%"></div><div class="pdf-piece" style="left:49.6875%;top:53.70370370370371%;width:50.31250000000001%;height:35.18518518518518%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-069.png" alt="" style="width:198.75776397515526%;height:284.2105263157895%;left:-98.75776397515527%;top:-152.63157894736844%"></div><div class="pdf-piece" style="left:49.6875%;top:88.88888888888889%;width:50.31250000000001%;height:11.11111111111111%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-069.png" alt="" style="width:198.75776397515526%;height:900%;left:-98.75776397515527%;top:-800%"></div></div></div></section><nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template>
 
 <template id="collab-section-content"><section class="leaf problem-page pdf-page" data-pdf-page="70" aria-label="PDF 70페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-070.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:100%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-070.png" alt="" style="width:100%;height:100%;left:0%;top:0%"></div></div></div></section>
-<section class="leaf problem-page pdf-page collab-scene-page" data-pdf-page="71" aria-label="58페이지 협업 도구와 활용 목적">
-  <div class="problem-frame pdf-frame">
-    <div class="collab-scene">
-      <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
-      <h1>협업 도구와 활용 목적</h1>
-      <div class="collab-scene-body collab-scene-tools">
-        <strong class="collab-scene-six">6</strong>
-        <ul class="collab-scene-tools-grid">
-          <li data-beat="0"><h2><span class="collab-crop" style="--crop-x:134;--crop-y:379;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>Notion</h2><ul><li>회의록과 기획안 작성</li><li>팀 진행 상황 공유</li></ul></li>
-          <li data-beat="1"><h2><span class="collab-crop" style="--crop-x:718;--crop-y:379;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>Google Sheets</h2><ul><li>WBS·요구사항·기능명세 관리</li><li>산출물과 테스트 결과 기록</li></ul></li>
-          <li data-beat="2"><h2><span class="collab-crop" style="--crop-x:1303;--crop-y:379;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>Figma</h2><ul><li>와이어프레임·UI 설계</li><li>화면 흐름과 프로토타입 공유</li></ul></li>
-          <li data-beat="3"><h2><span class="collab-crop" style="--crop-x:134;--crop-y:667;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>Swagger</h2><ul><li>API 요청·응답 구조 확인</li><li>호출 테스트와 FE·BE 연동</li></ul></li>
-          <li data-beat="4"><h2><span class="collab-crop" style="--crop-x:718;--crop-y:667;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>GitHub</h2><ul><li>Issue 관리와 PR 병합</li><li>버전 관리 및 CI/CD</li></ul></li>
-          <li data-beat="5"><h2><span class="collab-crop" style="--crop-x:1303;--crop-y:667;--crop-w:104;--crop-h:104"><img src="assets/slides/page-071.png" alt="" loading="lazy"></span>Discord</h2><ul><li>온라인 회의와 이슈 공유</li><li>GitHub 활동 알림</li></ul></li>
-        </ul>
-      </div>
-      <span class="collab-scene-number">58</span>
-    </div>
-  </div>
-</section>
-<section class="leaf problem-page pdf-page collab-scene-page" data-pdf-page="72" aria-label="59페이지 회의와 의사결정 공유">
-  <div class="problem-frame pdf-frame">
-    <div class="collab-scene collab-scene-dark">
-      <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
-      <h1>회의와 의사결정 공유</h1>
-      <div class="collab-scene-body collab-scene-meetings">
-        <div class="collab-scene-records" data-beat="0">
-          <figure><figcaption>회의 일정 관리</figcaption><span class="collab-crop" style="--crop-x:134;--crop-y:361;--crop-w:428;--crop-h:581"><img src="assets/slides/page-072.png" alt="회의 일정 관리 표" loading="lazy"></span></figure>
-          <figure><figcaption>회의록 및 의사결정 기록</figcaption><span class="collab-crop collab-scene-meeting-notes" style="--crop-x:603;--crop-y:361;--crop-w:562;--crop-h:621"><img src="assets/slides/page-072.png" alt="회의록과 의사결정 기록 두 장" loading="lazy"></span></figure>
-        </div>
-        <dl class="collab-scene-counts" data-beat="1">
-          <div><dt>기획 회의 <span>·</span> <strong>8회</strong></dt><dd>주제 선정과 서비스 기능 설계</dd></div>
-          <div><dt>주간 회의 <span>·</span> <strong>4회</strong></dt><dd>매주 목요일 진척도 점검과 다음 주 일정 수립</dd></div>
-          <div><dt>스크럼 <span>·</span> <strong>3회</strong></dt><dd>개발 현황·기술 이슈 공유와 당일 업무 조율</dd></div>
-          <div><dt>임시 회의 <span>·</span> <strong>3회</strong></dt><dd>주말 통합 테스트 결과 검토와 개선 업무 분담</dd></div>
-        </dl>
-      </div>
-      <span class="collab-scene-number">59</span>
-    </div>
-  </div>
-</section>
-<section class="leaf problem-page pdf-page collab-scene-page" data-pdf-page="73" aria-label="60페이지 GitHub와 Discord 개발 협업">
-  <div class="problem-frame pdf-frame">
-    <div class="collab-scene collab-scene-dark">
-      <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
-      <h1>GitHub와 Discord 개발 협업</h1>
-      <div class="collab-scene-body collab-scene-workflow-grid">
-        <div class="collab-scene-evidence">
-          <div class="collab-scene-alerts" data-beat="0"><span class="collab-crop" style="--crop-x:96;--crop-y:341;--crop-w:411;--crop-h:578"><img src="assets/slides/page-073.png" alt="Discord의 PR 생성 및 Push 알림" loading="lazy"></span><span class="collab-crop" style="--crop-x:526;--crop-y:341;--crop-w:434;--crop-h:578"><img src="assets/slides/page-073.png" alt="Discord의 Push 및 PR 병합 알림" loading="lazy"></span></div>
-          <figure class="collab-scene-lens" data-beat="2" data-motion="focus"><span class="collab-crop" style="--crop-x:995;--crop-y:265;--crop-w:414;--crop-h:414"><img src="assets/slides/page-073.png" alt="PR 병합 알림 확대" loading="lazy"></span></figure>
-        </div>
-        <ol class="collab-scene-steps" data-beat="1">
-          <li><b>Issue 생성</b><span>작업 목적과 범위 공유</span></li>
-          <li><b>PR 생성</b><span>변경사항과 테스트 결과 공유</span></li>
-          <li><b>Merge</b><span>dev 브랜치 반영 확인</span></li>
-        </ol>
-      </div>
-      <p class="collab-scene-summary">GitHub와 Discord를 연동해 작업 시작부터 병합까지 팀 채널에 실시간 알림</p>
-      <span class="collab-scene-number">60</span>
-    </div>
-  </div>
-</section>
-<section class="leaf problem-page pdf-page collab-scene-page" data-pdf-page="74" aria-label="61페이지 WBS 일정 관리">
-  <div class="problem-frame pdf-frame">
-    <div class="collab-scene">
-      <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
-      <h1>WBS 일정 관리</h1>
-      <div class="collab-scene-body collab-scene-wbs">
-        <figure data-beat="0" data-motion="wipe"><span class="collab-crop" style="--crop-x:90;--crop-y:298;--crop-w:1740;--crop-h:580"><img src="assets/slides/page-074.png" alt="겹쳐 놓은 원본 WBS 일정표 두 장" loading="lazy"></span></figure>
-      </div>
-      <p class="collab-scene-summary">단계별 일정 수립 · 개발 이슈에 따른 일정과 우선순위 조율</p>
-      <span class="collab-scene-number">61</span>
-    </div>
-  </div>
-</section>
-<section class="leaf problem-page pdf-page collab-scene-page" data-pdf-page="75" aria-label="62페이지 화면 설계와 API 연동">
-  <div class="problem-frame pdf-frame">
-    <div class="collab-scene collab-scene-blue">
-      <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
-      <h1>화면 설계와 API 연동</h1>
-      <div class="collab-scene-body collab-scene-flow">
-        <figure data-beat="0" data-motion="forward"><h2>Figma</h2><p>와이어프레임 및 UI 설계</p><span class="collab-crop" style="--crop-x:124;--crop-y:426;--crop-w:707;--crop-h:412"><img src="assets/slides/page-075.png" alt="Figma 와이어프레임 보드" loading="lazy"></span><figcaption>화면별 기능과 사용자 흐름 구체화</figcaption></figure>
-        <span class="collab-scene-arrow" data-beat="2" data-motion="forward" aria-hidden="true">→</span>
-        <figure data-beat="3" data-motion="forward"><h2>Swagger</h2><p>API 명세 확인 및 연동</p><span class="collab-crop" style="--crop-x:1100;--crop-y:426;--crop-w:699;--crop-h:412"><img src="assets/slides/page-075.png" alt="Swagger API 명세 화면" loading="lazy"></span><figcaption>API 요청·응답 확인 및 FE·BE 연동</figcaption></figure>
-      </div>
-      <p class="collab-scene-summary">화면 설계와 API 명세를 기반으로 프론트엔드·백엔드 협업</p>
-      <span class="collab-scene-number">62</span>
-    </div>
-  </div>
-</section>
-<section class="leaf problem-page pdf-page collab-scene-page" data-pdf-page="76" aria-label="63페이지 AI Convention">
-  <div class="problem-frame pdf-frame">
-    <div class="collab-scene">
-      <header class="collab-scene-mast"><b>SONA</b><span>07 협업 및 개발 프로세스</span></header>
-      <h1>AI Convention</h1>
-      <p class="collab-scene-subtitle">AI 개발 도구의 일관된 작업 수행을 위한 공통 문서 체계 구축</p>
-      <div class="collab-scene-body collab-scene-docs">
-        <article data-beat="0"><span class="collab-crop" style="--crop-x:287;--crop-y:338;--crop-w:166;--crop-h:196"><img src="assets/slides/page-076.png" alt="" loading="lazy"></span><h2>AGENTS.md</h2><p class="collab-scene-doc-role">AI가 지킬 작업 규칙</p><p>브랜치 · 커밋 · PR 규칙<br>기준과 다르면 멈추고 질문</p></article>
-        <span class="collab-scene-arrow" data-beat="1" data-motion="forward" aria-hidden="true">›››</span>
-        <article data-beat="2"><span class="collab-crop" style="--crop-x:862;--crop-y:351;--crop-w:211;--crop-h:179"><img src="assets/slides/page-076.png" alt="" loading="lazy"></span><h2>SPEC.md</h2><p class="collab-scene-doc-role">주요 결정 사항과 근거</p><p>확정된 결정 44건 기록<br>결정마다 이유까지 남김</p></article>
-        <span class="collab-scene-arrow" data-beat="3" data-motion="forward" aria-hidden="true">›››</span>
-        <article data-beat="4"><span class="collab-crop" style="--crop-x:1438;--crop-y:362;--crop-w:216;--crop-h:169"><img src="assets/slides/page-076.png" alt="" loading="lazy"></span><h2>README.md</h2><p class="collab-scene-doc-role">누구나 같은 방법으로 실행</p><p>역할별 실행 방법<br>데이터 복원 · 스키마 변경 절차</p></article>
-      </div>
-      <p class="collab-scene-summary">Claude Code · Codex는 작업 전에 이 문서를 먼저 읽고, server · front 두 저장소 모두 같은 구조로 운영</p>
-      <span class="collab-scene-number">63</span>
-    </div>
-  </div>
-</section>
+<section class="leaf problem-page pdf-page" data-pdf-page="71" aria-label="PDF 71페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-071.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:7.685185185185185%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:7.685185185185185%;width:100%;height:4.351851851851852%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:100%;height:2297.872340425532%;left:0%;top:-176.59574468085106%"></div><div class="pdf-piece" style="left:0%;top:12.037037037037036%;width:100%;height:16.38888888888889%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:100%;height:610.1694915254237%;left:0%;top:-73.4463276836158%"></div><div class="pdf-piece" style="left:0%;top:28.425925925925927%;width:32.708333333333336%;height:18.98148148148148%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:305.7324840764331%;height:526.829268292683%;left:0%;top:-149.75609756097563%"></div><div class="pdf-piece" style="left:32.708333333333336%;top:28.425925925925927%;width:32.96875%;height:28.703703703703702%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:303.3175355450237%;height:348.38709677419354%;left:-99.21011058451818%;top:-99.03225806451614%"></div><div class="pdf-piece" style="left:65.67708333333333%;top:28.425925925925927%;width:34.322916666666664%;height:28.703703703703702%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:291.350531107739%;height:348.38709677419354%;left:-191.35053110773902%;top:-99.03225806451614%"></div><div class="pdf-piece" style="left:0%;top:47.40740740740741%;width:32.708333333333336%;height:9.722222222222223%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:305.7324840764331%;height:1028.5714285714284%;left:0%;top:-487.6190476190476%"></div><div class="pdf-piece" style="left:0%;top:57.12962962962963%;width:63.28125%;height:27.870370370370374%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:158.02469135802468%;height:358.8039867109634%;left:0%;top:-204.9833887043189%"></div><div class="pdf-piece" style="left:63.28125%;top:57.12962962962963%;width:36.71875%;height:27.870370370370374%;--pdf-delay:520ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:272.3404255319149%;height:358.8039867109634%;left:-172.3404255319149%;top:-204.9833887043189%"></div><div class="pdf-piece" style="left:0%;top:85%;width:100%;height:15%;--pdf-delay:585ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:100%;height:666.6666666666666%;left:0%;top:-566.6666666666667%"></div></div></div></section>
+<section class="leaf problem-page pdf-page" data-pdf-page="72" aria-label="PDF 72페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-072.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:7.685185185185185%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:7.685185185185185%;width:100%;height:4.722222222222222%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:100%;height:2117.6470588235293%;left:0%;top:-162.7450980392157%"></div><div class="pdf-piece" style="left:0%;top:12.407407407407407%;width:100%;height:12.314814814814815%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:100%;height:812.0300751879699%;left:0%;top:-100.75187969924811%"></div><div class="pdf-piece" style="left:0%;top:24.72222222222222%;width:18.125%;height:75.27777777777777%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:551.7241379310345%;height:132.84132841328415%;left:0%;top:-32.84132841328413%"></div><div class="pdf-piece" style="left:18.125%;top:24.72222222222222%;width:9.53125%;height:48.333333333333336%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:1049.1803278688524%;height:206.8965517241379%;left:-190.1639344262295%;top:-51.14942528735632%"></div><div class="pdf-piece" style="left:27.65625%;top:24.72222222222222%;width:34.11458333333333%;height:75.27777777777777%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:293.12977099236645%;height:132.84132841328415%;left:-81.06870229007635%;top:-32.84132841328413%"></div><div class="pdf-piece" style="left:61.77083333333333%;top:24.72222222222222%;width:28.020833333333332%;height:75.27777777777777%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:356.8773234200744%;height:132.84132841328415%;left:-220.4460966542751%;top:-32.84132841328413%"></div><div class="pdf-piece" style="left:89.79166666666667%;top:24.72222222222222%;width:10.208333333333334%;height:75.27777777777777%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:979.5918367346939%;height:132.84132841328415%;left:-879.5918367346939%;top:-32.84132841328413%"></div><div class="pdf-piece" style="left:18.125%;top:73.05555555555556%;width:9.53125%;height:26.944444444444443%;--pdf-delay:520ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:1049.1803278688524%;height:371.13402061855675%;left:-190.1639344262295%;top:-271.1340206185567%"></div></div></div></section>
+<section class="leaf problem-page pdf-page" data-pdf-page="73" aria-label="PDF 73페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-073.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:7.685185185185185%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:7.685185185185185%;width:100%;height:4.907407407407407%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:100%;height:2037.7358490566037%;left:0%;top:-156.60377358490564%"></div><div class="pdf-piece" style="left:0%;top:12.592592592592592%;width:100%;height:10.277777777777777%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:100%;height:972.972972972973%;left:0%;top:-122.52252252252251%"></div><div class="pdf-piece" style="left:0%;top:22.87037037037037%;width:100%;height:77.12962962962962%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:100%;height:129.65186074429775%;left:0%;top:-29.651860744297725%"></div></div></div></section>
+<section class="leaf problem-page pdf-page" data-pdf-page="74" aria-label="PDF 74페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-074.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:7.685185185185185%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-074.png" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:7.685185185185185%;width:100%;height:4.351851851851852%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-074.png" alt="" style="width:100%;height:2297.872340425532%;left:0%;top:-176.59574468085106%"></div><div class="pdf-piece" style="left:0%;top:12.037037037037036%;width:100%;height:11.851851851851853%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-074.png" alt="" style="width:100%;height:843.7499999999999%;left:0%;top:-101.56249999999997%"></div><div class="pdf-piece pdf-collab-wbs" style="left:0%;top:23.88888888888889%;width:100%;height:60.74074074074074%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-074.png" alt="" style="width:100%;height:164.6341463414634%;left:0%;top:-39.329268292682926%"></div><div class="pdf-piece" style="left:0%;top:84.62962962962963%;width:100%;height:15.37037037037037%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-074.png" alt="" style="width:100%;height:650.6024096385543%;left:0%;top:-550.6024096385543%"></div></div></div></section>
+<section class="leaf problem-page pdf-page" data-pdf-page="75" aria-label="PDF 75페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-075.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:11.574074074074074%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:100%;height:864%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:11.574074074074074%;width:100%;height:11.481481481481481%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:100%;height:870.9677419354839%;left:0%;top:-100.80645161290323%"></div><div class="pdf-piece pdf-collab-flow" style="left:0%;top:23.055555555555557%;width:45.364583333333336%;height:63.05555555555556%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:220.43628013777266%;height:158.59030837004406%;left:0%;top:-36.56387665198238%"></div><div class="pdf-piece pdf-collab-flow" style="left:45.364583333333336%;top:23.055555555555557%;width:9.479166666666666%;height:63.05555555555556%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:1054.945054945055%;height:158.59030837004406%;left:-478.57142857142867%;top:-36.56387665198238%"></div><div class="pdf-piece pdf-collab-flow" style="left:54.84375%;top:23.055555555555557%;width:45.15625%;height:63.05555555555556%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:221.45328719723184%;height:158.59030837004406%;left:-121.45328719723183%;top:-36.56387665198238%"></div><div class="pdf-piece" style="left:0%;top:86.11111111111111%;width:100%;height:13.88888888888889%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:100%;height:720%;left:0%;top:-620%"></div></div></div></section>
+<section class="leaf problem-page pdf-page" data-pdf-page="76" aria-label="PDF 76페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-076.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:11.574074074074074%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:100%;height:864%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:11.574074074074074%;width:100%;height:8.88888888888889%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:100%;height:1125%;left:0%;top:-130.20833333333331%"></div><div class="pdf-piece" style="left:0%;top:20.462962962962962%;width:100%;height:7.962962962962964%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:100%;height:1255.813953488372%;left:0%;top:-256.97674418604646%"></div><div class="pdf-piece" style="left:0%;top:28.425925925925927%;width:39.947916666666664%;height:22.87037037037037%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:250.3259452411995%;height:437.246963562753%;left:0%;top:-124.29149797570851%"></div><div class="pdf-piece" style="left:39.947916666666664%;top:28.425925925925927%;width:60.05208333333333%;height:22.87037037037037%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:166.52211621856029%;height:437.246963562753%;left:-66.52211621856029%;top:-124.29149797570851%"></div><div class="pdf-piece" style="left:0%;top:51.2962962962963%;width:34.583333333333336%;height:28.61111111111111%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:289.15662650602405%;height:349.5145631067961%;left:0%;top:-179.28802588996763%"></div><div class="pdf-piece" style="left:34.583333333333336%;top:51.2962962962963%;width:65.41666666666667%;height:28.61111111111111%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:152.86624203821654%;height:349.5145631067961%;left:-52.86624203821656%;top:-179.28802588996763%"></div><div class="pdf-piece" style="left:0%;top:79.9074074074074%;width:100%;height:10.833333333333334%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:100%;height:923.076923076923%;left:0%;top:-737.6068376068375%"></div><div class="pdf-piece" style="left:0%;top:90.74074074074075%;width:100%;height:9.25925925925926%;--pdf-delay:520ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:100%;height:1080%;left:0%;top:-980.0000000000001%"></div></div></div></section>
 <nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template>
 
 <template id="finale-section-content"><section class="leaf problem-page pdf-page" data-pdf-page="77" aria-label="PDF 77페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-077.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:100%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-077.png" alt="" style="width:100%;height:100%;left:0%;top:0%"></div></div></div></section>
@@ -8138,25 +7894,4 @@ THE SOFTWARE.
 })();
 
 </script>
-<script>
-/* Start only the current Section 07 scene. Removing the class cancels its CSS animations. */
-(() => {
-  const detail = document.querySelector('#detail');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let active = null;
-
-  function sync() {
-    const scene = detail.hidden || document.hidden || reduced.matches
-      ? null : detail.querySelector('.collab-scene-page.current .collab-scene');
-    if (scene === active) return;
-    active?.classList.remove('collab-playing');
-    active = scene;
-    active?.classList.add('collab-playing');
-  }
-
-  new MutationObserver(sync).observe(detail, {subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden']});
-  document.addEventListener('visibilitychange', sync);
-  reduced.addEventListener('change', sync);
-  sync();
-})();
-</script></html>
+</html>
