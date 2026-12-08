@@ -1,6 +1,6 @@
 /* Keep the original portraits intact until the page entrance and scroll finish. */
 (()=>{
- const detail=document.querySelector('#detail'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const detail=document.querySelector('#detail'),reduced=(window.sonaMotionPreference ?? matchMedia('(prefers-reduced-motion:reduce)'));
  let active=null,raf=0,lastScroll=performance.now();
  detail.addEventListener('scroll',()=>{lastScroll=performance.now()},{passive:true});
  function start(){

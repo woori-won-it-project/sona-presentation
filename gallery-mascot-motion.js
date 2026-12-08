@@ -1,6 +1,6 @@
 /* A continuous, softly weighted mesh keeps the mascot's head and arms connected. */
 (()=>{
- const detail=document.querySelector('#detail'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const detail=document.querySelector('#detail'),reduced=(window.sonaMotionPreference ?? matchMedia('(prefers-reduced-motion:reduce)'));
  let active=null,raf=0;
  const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
  const pulse=(t,a,b)=>t<=a||t>=b?0:Math.sin(Math.PI*(t-a)/(b-a))**2;
