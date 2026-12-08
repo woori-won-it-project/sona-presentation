@@ -11,50 +11,69 @@
  const percent=(n,base)=>n/base*100+'%';
  function svgElement(tag,attrs){const node=document.createElementNS(svgNS,tag);for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);return node}
  function format(e,n){return (e.prefix||'')+(e.comma?n.toLocaleString('en-US',{maximumFractionDigits:0}):n.toFixed(e.decimals||0))+(e.suffix||'')}
- // Replace individual changing glyphs in place. Unchanged digits, signs and
- // units stay visible in the source artwork, including at the final value.
- function mountDigitSlots(node,e,src){
+ // Slide 05 uses one raster typeface from the first frame through the hold.
+ // The sheet uses 96?118 tiles: digits 0?9, original glyphs from column 10,
+ // the prefix in column 20, and the two original chart labels in the last row.
+ const complaintTileWidth=96,complaintTileHeight=118;
+ const complaintGlyphs=new Image(),complaintNeutral=new Image();
+ complaintGlyphs.src='assets/slides/page-007-metric-glyphs.png';
+ complaintNeutral.src='assets/slides/page-007-donut-neutral.png';
+ const complaintArtworkReady=Promise.all([complaintGlyphs.decode(),complaintNeutral.decode()]).then(()=>true,()=>false);
+
+ function mountComplaintCounter(node,e,row,ctx){
   const [pageX,pageY,w,h]=e.box;
-  const svg=svgElement('svg',{viewBox:`0 0 ${w} ${h}`,preserveAspectRatio:'none'});
   const digits=value=>format(e,value).slice(e.prefix?.length||0);
   const original=digits(e.value),bounds=[...e.digitSlots,w];
-  const backgrounds=svgElement('g',{}),glyphs=svgElement('g',{});
-  const slots=bounds.slice(0,-1).map((left,i)=>{
-   const width=bounds[i+1]-left,center=left+width/2;
-   const rect=svgElement('rect',{x:left,width,height:h,fill:e.background});
-   const crop=svgElement('svg',{y:0,height:h});
-   crop.append(svgElement('image',{href:src,width:1920,height:1080}));
-   const text=svgElement('text',{'text-anchor':'middle',fill:e.color,'font-size':e.size,
-    'font-weight':e.weight,'font-family':'P, sans-serif'});
-   backgrounds.append(rect);glyphs.append(crop,text);
-   return {center,rect,crop,text};
-  });
-  svg.append(backgrounds,glyphs);node.append(svg);
-  let previous='';
+  const drawGlyph=(column,width,x)=>ctx.drawImage(complaintGlyphs,
+   column*complaintTileWidth,row*complaintTileHeight,width,h,pageX+Math.round(x),pageY,width,h);
+  let previous;
   node._counter={e,delay:e.delay??0,update(value){
    const number=digits(value);
    if(number===previous)return;
    const missing=original.length-number.length;
-   const label=number.padStart(original.length);
    const shift=bounds[missing]-bounds[0];
+   ctx.save();
+   ctx.beginPath();
+   ctx.rect(pageX,pageY,w,h);
+   ctx.clip();
+   ctx.fillStyle=e.background;
+   ctx.fillRect(pageX,pageY,w,h);
+   if(e.prefix)drawGlyph(20,bounds[0],0);
+   for(let i=0;i<number.length;i++){
+    const slot=i+missing,glyph=number[i];
+    const donor=original.indexOf(glyph);
+    const width=donor>=0?bounds[donor+1]-bounds[donor]:complaintTileWidth;
+    const center=(bounds[slot]+bounds[slot+1])/2-shift;
+    drawGlyph(donor>=0?10+donor:Number(glyph),width,center-width/2);
+   }
+   ctx.restore();
    node.dataset.counterValue=format(e,value);
-   slots.forEach(({center,rect,crop,text},i)=>{
-    const digit=label[i],x=center-shift;
-    const replace=missing>0||digit!==original[i];
-    const donor=original.indexOf(digit);
-    rect.style.visibility=replace?'visible':'hidden';
-    crop.style.visibility=replace&&donor>=0?'visible':'hidden';
-    text.textContent=replace&&donor<0?digit:'';
-    text.setAttribute('transform',`translate(${x} ${e.textY}) scale(${e.textScale.join(' ')})`);
-    if(replace&&donor>=0){
-     const left=bounds[donor],width=bounds[donor+1]-left;
-     crop.setAttribute('x',x-width/2);
-     crop.setAttribute('width',width);
-     crop.setAttribute('viewBox',`${pageX+left} ${pageY} ${width} ${h}`);
-    }
-   });
    previous=number;
   }};
+ }
+
+ function mountComplaintDonut(node,ctx,pageX,pageY){
+  const svg=svgElement('svg',{viewBox:'0 0 314 314'});
+  const maskId='complaints-donut-reveal';
+  const mask=svgElement('mask',{id:maskId,maskUnits:'userSpaceOnUse',x:0,y:0,width:314,height:314});
+  mask.append(svgElement('rect',{width:157,height:314,fill:'white'}));
+  mask.append(svgElement('circle',{class:'pdf-data-ring',cx:157,cy:157,r:115,fill:'none',
+   stroke:'black','stroke-width':112,pathLength:100,'stroke-dasharray':'49 100',
+   transform:'translate(314 0) scale(-1 1) rotate(-90 157 157)'}));
+  // The original numbers underneath this layer are covered throughout the run.
+  const leftLabel={x:14,y:127,width:62,height:54};
+  const rightLabel={x:226,y:126,width:74,height:58};
+  svg.append(mask,svgElement('rect',{...leftLabel,fill:'#2866a3'}));
+  const sweep=svgElement('g',{mask:`url(#${maskId})`});
+  sweep.append(svgElement('image',{href:complaintNeutral.src,width:314,height:314}),
+   svgElement('rect',{...leftLabel,fill:'#bfc7cf'}));
+  svg.append(sweep);
+  for(const [i,{x,y,width,height}] of [leftLabel,rightLabel].entries()){
+   ctx.drawImage(complaintGlyphs,i*complaintTileWidth,4*complaintTileHeight,width,height,
+    pageX+x,pageY+y,width,height);
+  }
+  node.append(svg);
+  node._sweep=sweep;
  }
  function mount(page){
   const effects=config[page.dataset.pdfPage];if(!effects)return null;
@@ -62,11 +81,20 @@
   let layer=page.querySelector('.pdf-data-motion');if(layer)return layer;
   layer=document.createElement('div');layer.className='pdf-data-motion';layer.setAttribute('aria-hidden','true');
   const src=page.querySelector('.pdf-original').getAttribute('src');
-  for(const e of effects){
+  let complaintCanvas,complaintContext;
+  if(page.dataset.pdfPage==='7'){
+   // Match the slide's pixel grid so a fixed glyph samples at the same position.
+   complaintCanvas=document.createElement('canvas');
+   complaintCanvas.width=1920;complaintCanvas.height=1080;
+   complaintCanvas.className='pdf-complaint-glyphs';
+   complaintCanvas.style.cssText='position:absolute;inset:0;display:block;width:100%;height:100%';
+   complaintContext=complaintCanvas.getContext('2d');
+  }
+  for(const [row,e] of effects.entries()){
    const [x,y,w,h]=e.box,node=document.createElement('div');node.className='pdf-data-item pdf-data-'+e.type;
    node.style.cssText=`left:${percent(x,1920)};top:${percent(y,1080)};width:${percent(w,1920)};height:${percent(h,1080)};--data-delay:${entranceDelay+(e.delay||0)}ms;--data-bg:${e.background}`;
    if(e.digitSlots){
-    mountDigitSlots(node,e,src);
+    mountComplaintCounter(node,e,row,complaintContext);
    }else if(e.type==='count'){
     const svg=svgElement('svg',{viewBox:`0 0 ${w} ${h}`,preserveAspectRatio:'none'});
     const [bgX,bgY,bgW,bgH]=e.backgroundBox??[0,0,e.backgroundWidth??w,h];
@@ -90,21 +118,11 @@
     img.style.cssText=`width:${1920/w*100}%;height:${1080/h*100}%;left:${-x/w*100}%;top:${-y/h*100}%`;
     crop.append(img);node.append(crop);
    }else if(e.type==='donut'){
-    // Reveal the source chart through the existing sweep. The neutral artwork
-    // contains the same label pixels, recolored only behind the left label.
-    const svg=svgElement('svg',{viewBox:'0 0 314 314'});
-    const maskId='complaints-donut-reveal';
-    const mask=svgElement('mask',{id:maskId,maskUnits:'userSpaceOnUse',x:0,y:0,width:314,height:314});
-    mask.append(svgElement('rect',{width:157,height:314,fill:'white'}));
-    mask.append(svgElement('circle',{class:'pdf-data-ring',cx:157,cy:157,r:115,fill:'none',
-     stroke:'black','stroke-width':112,pathLength:100,'stroke-dasharray':'49 100',
-     transform:'translate(314 0) scale(-1 1) rotate(-90 157 157)'}));
-    svg.append(mask,svgElement('image',{href:src.replace('.png','-donut-neutral.png'),
-     width:314,height:314,mask:`url(#${maskId})`}));
-    node.append(svg);
+    mountComplaintDonut(node,complaintContext,x,y);
    }
    layer.append(node);
   }
+  if(complaintCanvas)layer.append(complaintCanvas);
   page.querySelector('.pdf-frame').append(layer);return layer;
  }
  function setCounterValue(node,value){
@@ -119,6 +137,7 @@
  function resetMetrics(layer){
   for(const node of layer.children){
    node.style.visibility='';
+   if(node._sweep)node._sweep.style.visibility='';
    if(node._counter)setCounterValue(node,node._counter.e.from||0);
   }
  }
@@ -127,12 +146,13 @@
   resetMetrics(layer);
   page.classList.add('data-running');const start=performance.now(),entranceDelay=['7','61','63','66','67','68','69'].includes(page.dataset.pdfPage)?0:1000;
   const waitForArrival=waitsForArrival(page),counterDuration=1450+Math.max(0,...config[page.dataset.pdfPage].map(e=>e.delay||0));let counterStart=null;
+  const endsAt=page.dataset.pdfPage==='7'?counterDuration:5000;
   function tick(now){
    if(run!==generation||!page.isConnected)return;
    const elapsed=now-start;
    if(waitForArrival&&counterStart===null&&elapsed>=1250&&now-lastScroll>=150)counterStart=now;
    const counterElapsed=waitForArrival?(counterStart===null?0:now-counterStart):elapsed-entranceDelay;
-   for(const node of layer.children){if(node.classList.contains('pdf-data-donut')&&counterElapsed>=1450)node.style.visibility='hidden';
+   for(const node of layer.children){if(node._sweep&&counterElapsed>=1450)node._sweep.style.visibility='hidden';
     if(!node._counter)continue;const {e,delay}=node._counter,p=Math.max(0,Math.min(1,(counterElapsed-delay)/(e.duration||1450))),ease=1-Math.pow(1-p,3),from=e.from||0;
     if(e.scramble&&p>0&&p<1){
      if(!node._lastShuffle||now-node._lastShuffle>=60){
@@ -146,7 +166,7 @@
     }else{setCounterValue(node,p===1?e.value:from+(e.value-from)*ease);node._lastShuffle=0}
     if(p===1&&!e.textScale)node.style.visibility='hidden';
    }
-   if(waitForArrival?(counterStart===null||now-counterStart<counterDuration):elapsed<5000)raf=requestAnimationFrame(tick);else raf=0;
+   if(waitForArrival?(counterStart===null||now-counterStart<counterDuration):elapsed<endsAt)raf=requestAnimationFrame(tick);else raf=0;
   }
   raf=requestAnimationFrame(tick);
  }
@@ -162,6 +182,13 @@
   }
   active=page;
   if(!page||(reduced.matches&&!waitsForMetricsStep(page)))return;
+  if(page.dataset.pdfPage==='7'){
+   const run=generation;
+   complaintArtworkReady.then(ready=>{
+    if(ready&&run===generation&&page.isConnected)playMetrics(page,mount(page));
+   });
+   return;
+  }
   const layer=mount(page);if(!layer)return;
   if(waitsForMetricsStep(page)){
    if(!page.classList.contains('metrics-revealed'))resetMetrics(layer);

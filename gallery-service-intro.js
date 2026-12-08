@@ -9,6 +9,5 @@ function buildGalleryServiceIntro(){
  ctx.fillText('이해하기 어렵거나 오해할 수 있는 문구를 찾습니다.',50,455,1100);
  ctx.fillText('검증 결과와 수정 제안으로',50,550,1100);
  ctx.fillText('더 명확한 보험 설명서를 만듭니다.',50,615,1100);
- ctx.fillStyle='#69716e';ctx.font='500 30px P';ctx.fillText('한 문서, 81개의 시선',50,770);
  return canvas;
 }
