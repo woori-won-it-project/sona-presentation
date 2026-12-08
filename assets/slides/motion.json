@@ -1,0 +1,1336 @@
+{
+  "7": [
+    {
+      "type": "count",
+      "box": [
+        140,
+        476,
+        405,
+        100
+      ],
+      "value": 62937,
+      "size": 94,
+      "decimals": 0,
+      "color": "#415f7a",
+      "suffix": "건",
+      "comma": true,
+      "background": "rgb(212,221,227)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1481,
+        585,
+        170,
+        80
+      ],
+      "value": 49,
+      "size": 78,
+      "decimals": 0,
+      "color": "#2b68a8",
+      "suffix": "%",
+      "background": "rgb(231,237,242)"
+    },
+    {
+      "type": "count",
+      "box": [
+        170,
+        779,
+        160,
+        47
+      ],
+      "value": 19.6,
+      "size": 44,
+      "decimals": 1,
+      "color": "#415f7a",
+      "prefix": "+",
+      "suffix": "%",
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "count",
+      "box": [
+        537,
+        779,
+        160,
+        47
+      ],
+      "value": 12,
+      "size": 44,
+      "decimals": 1,
+      "color": "#415f7a",
+      "prefix": "+",
+      "suffix": "%",
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "donut",
+      "box": [
+        1090,
+        477,
+        314,
+        314
+      ],
+      "value": 49,
+      "background": "rgb(231,237,242)"
+    }
+  ],
+  "16": [
+    {
+      "type": "bar",
+      "box": [
+        526,
+        579,
+        209,
+        12
+      ],
+      "delay": 0,
+      "background": "rgb(250,249,246)"
+    },
+    {
+      "type": "bar",
+      "box": [
+        526,
+        611,
+        143,
+        12
+      ],
+      "delay": 32,
+      "background": "rgb(250,249,246)"
+    },
+    {
+      "type": "bar",
+      "box": [
+        526,
+        643,
+        89,
+        12
+      ],
+      "delay": 64,
+      "background": "rgb(250,249,246)"
+    }
+  ],
+  "25": [
+    {
+      "type": "bar",
+      "box": [
+        1246,
+        562,
+        81,
+        7
+      ],
+      "delay": 0,
+      "background": "rgb(250,247,242)"
+    },
+    {
+      "type": "bar",
+      "box": [
+        1246,
+        585,
+        109,
+        7
+      ],
+      "delay": 23,
+      "background": "rgb(252,245,250)"
+    },
+    {
+      "type": "bar",
+      "box": [
+        1246,
+        608,
+        113,
+        7
+      ],
+      "delay": 46,
+      "background": "rgb(247,247,240)"
+    },
+    {
+      "type": "bar",
+      "box": [
+        1246,
+        632,
+        152,
+        7
+      ],
+      "delay": 70,
+      "background": "rgb(240,250,251)"
+    },
+    {
+      "type": "count",
+      "box": [
+        585,
+        572,
+        45,
+        38
+      ],
+      "value": 60,
+      "size": 34,
+      "decimals": 0,
+      "color": "#415f7a",
+      "background": "rgb(232,239,247)"
+    },
+    {
+      "type": "count",
+      "box": [
+        855,
+        572,
+        78,
+        38
+      ],
+      "value": 68.8,
+      "size": 34,
+      "decimals": 1,
+      "color": "#415f7a",
+      "background": "rgb(232,239,247)"
+    },
+    {
+      "type": "bar",
+      "box": [
+        1150,
+        764,
+        349,
+        8
+      ],
+      "delay": 0,
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "bar",
+      "box": [
+        1150,
+        863,
+        349,
+        8
+      ],
+      "delay": 99,
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "bar",
+      "box": [
+        1150,
+        962,
+        349,
+        8
+      ],
+      "delay": 198,
+      "background": "rgb(248,248,243)"
+    }
+  ],
+  "26": [
+    {
+      "type": "bar",
+      "box": [
+        845,
+        566,
+        609,
+        7
+      ],
+      "delay": 0,
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "bar",
+      "box": [
+        845,
+        597,
+        322,
+        7
+      ],
+      "delay": 31,
+      "background": "rgb(250,248,239)"
+    },
+    {
+      "type": "bar",
+      "box": [
+        720,
+        851,
+        455,
+        7
+      ],
+      "delay": 0,
+      "background": "rgb(242,235,226)"
+    },
+    {
+      "type": "bar",
+      "box": [
+        720,
+        874,
+        214,
+        7
+      ],
+      "delay": 23,
+      "background": "rgb(242,235,225)"
+    },
+    {
+      "type": "bar",
+      "box": [
+        720,
+        897,
+        80,
+        7
+      ],
+      "delay": 46,
+      "background": "rgb(242,235,225)"
+    },
+    {
+      "type": "count",
+      "box": [
+        652,
+        731,
+        27,
+        24
+      ],
+      "value": 18,
+      "size": 21,
+      "decimals": 0,
+      "color": "#415f7a",
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "count",
+      "box": [
+        938,
+        731,
+        27,
+        24
+      ],
+      "value": 15,
+      "size": 21,
+      "decimals": 0,
+      "color": "#415f7a",
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1220,
+        731,
+        27,
+        24
+      ],
+      "value": 20,
+      "size": 21,
+      "decimals": 0,
+      "color": "#415f7a",
+      "background": "rgb(232,239,247)"
+    }
+  ],
+  "33": [
+    {
+      "type": "count",
+      "box": [
+        588,
+        466,
+        107,
+        40
+      ],
+      "value": 177,
+      "size": 38,
+      "decimals": 0,
+      "color": "#415f7a",
+      "suffix": "개",
+      "background": "rgb(232,239,247)"
+    },
+    {
+      "type": "count",
+      "box": [
+        786,
+        466,
+        84,
+        40
+      ],
+      "value": 91,
+      "size": 38,
+      "decimals": 0,
+      "color": "#415f7a",
+      "from": 177,
+      "suffix": "개",
+      "background": "rgb(232,239,247)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1146,
+        457,
+        44,
+        18
+      ],
+      "value": 390,
+      "size": 15,
+      "decimals": 0,
+      "color": "#415f7a",
+      "suffix": "개",
+      "delay": 0,
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1282,
+        457,
+        44,
+        18
+      ],
+      "value": 476,
+      "size": 15,
+      "decimals": 0,
+      "color": "#415f7a",
+      "from": 390,
+      "suffix": "개",
+      "delay": 180,
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1406,
+        457,
+        62,
+        18
+      ],
+      "value": 15.2,
+      "size": 14,
+      "decimals": 1,
+      "color": "#415f7a",
+      "prefix": "+",
+      "suffix": "%p",
+      "delay": 360,
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1146,
+        482,
+        44,
+        18
+      ],
+      "value": 84,
+      "size": 15,
+      "decimals": 0,
+      "color": "#415f7a",
+      "suffix": "개",
+      "delay": 25,
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1282,
+        482,
+        44,
+        18
+      ],
+      "value": 49,
+      "size": 15,
+      "decimals": 0,
+      "color": "#415f7a",
+      "from": 84,
+      "suffix": "개",
+      "delay": 205,
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1406,
+        482,
+        62,
+        18
+      ],
+      "value": -6.2,
+      "size": 14,
+      "decimals": 1,
+      "color": "#415f7a",
+      "prefix": "",
+      "suffix": "%p",
+      "delay": 385,
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1146,
+        507,
+        44,
+        18
+      ],
+      "value": 93,
+      "size": 15,
+      "decimals": 0,
+      "color": "#415f7a",
+      "suffix": "개",
+      "delay": 50,
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1282,
+        507,
+        44,
+        18
+      ],
+      "value": 42,
+      "size": 15,
+      "decimals": 0,
+      "color": "#415f7a",
+      "from": 93,
+      "suffix": "개",
+      "delay": 230,
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1406,
+        507,
+        62,
+        18
+      ],
+      "value": -9,
+      "size": 14,
+      "decimals": 1,
+      "color": "#415f7a",
+      "prefix": "",
+      "suffix": "%p",
+      "delay": 410,
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "row",
+      "box": [
+        967,
+        453,
+        534,
+        25
+      ],
+      "delay": 0,
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "row",
+      "box": [
+        967,
+        478,
+        534,
+        25
+      ],
+      "delay": 180,
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "row",
+      "box": [
+        967,
+        503,
+        534,
+        25
+      ],
+      "delay": 360,
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "row",
+      "box": [
+        584,
+        635,
+        908,
+        99
+      ],
+      "delay": 0,
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "row",
+      "box": [
+        584,
+        734,
+        908,
+        99
+      ],
+      "delay": 180,
+      "background": "rgb(249,248,243)"
+    },
+    {
+      "type": "row",
+      "box": [
+        584,
+        833,
+        908,
+        99
+      ],
+      "delay": 360,
+      "background": "rgb(249,248,243)"
+    }
+  ],
+  "44": [
+    {
+      "type": "row",
+      "box": [
+        115,
+        437,
+        1690,
+        139
+      ],
+      "delay": 0,
+      "background": "rgb(248,247,243)"
+    },
+    {
+      "type": "row",
+      "box": [
+        115,
+        576,
+        1690,
+        139
+      ],
+      "delay": 180,
+      "background": "rgb(248,247,243)"
+    },
+    {
+      "type": "row",
+      "box": [
+        115,
+        715,
+        1690,
+        139
+      ],
+      "delay": 360,
+      "background": "rgb(248,247,243)"
+    }
+  ],
+  "54": [
+    {
+      "type": "count",
+      "box": [
+        1506,
+        805,
+        140,
+        72
+      ],
+      "value": 71,
+      "size": 68,
+      "decimals": 0,
+      "color": "#415f7a",
+      "suffix": "초",
+      "background": "rgb(250,249,246)"
+    }
+  ],
+  "61": [
+    {
+      "type": "count",
+      "box": [
+        286,
+        405,
+        166,
+        66
+      ],
+      "value": 13,
+      "size": 56,
+      "decimals": 0,
+      "color": "#415f7a",
+      "prefix": "약 ",
+      "suffix": "분",
+      "background": "rgb(233,239,243)"
+    },
+    {
+      "type": "count",
+      "box": [
+        680,
+        405,
+        162,
+        66
+      ],
+      "value": 3,
+      "size": 56,
+      "decimals": 0,
+      "color": "#415f7a",
+      "from": 13,
+      "prefix": "약 ",
+      "suffix": "분",
+      "background": "rgb(233,239,243)"
+    },
+    {
+      "type": "bar",
+      "box": [
+        220,
+        562,
+        710,
+        53
+      ],
+      "delay": 0,
+      "background": "rgb(250,249,246)"
+    },
+    {
+      "type": "bar",
+      "box": [
+        220,
+        650,
+        174,
+        54
+      ],
+      "delay": 180,
+      "background": "rgb(250,249,246)"
+    },
+    {
+      "type": "count",
+      "box": [
+        940,
+        571,
+        47,
+        32
+      ],
+      "value": 780,
+      "size": 26,
+      "decimals": 0,
+      "color": "#000",
+      "weight": 400,
+      "background": "rgb(250,249,246)"
+    },
+    {
+      "type": "count",
+      "box": [
+        402,
+        660,
+        47,
+        32
+      ],
+      "value": 190,
+      "size": 26,
+      "decimals": 0,
+      "color": "#000",
+      "weight": 400,
+      "background": "rgb(250,249,246)"
+    }
+  ],
+  "63": [
+    {
+      "type": "count",
+      "box": [
+        300,
+        405,
+        144,
+        66
+      ],
+      "value": 5,
+      "size": 56,
+      "decimals": 0,
+      "color": "#415f7a",
+      "prefix": "약 ",
+      "suffix": "분",
+      "background": "rgb(233,239,243)"
+    },
+    {
+      "type": "count",
+      "box": [
+        681,
+        405,
+        160,
+        66
+      ],
+      "value": 2,
+      "size": 56,
+      "decimals": 0,
+      "color": "#415f7a",
+      "from": 5,
+      "prefix": "약 ",
+      "suffix": "분",
+      "background": "rgb(233,239,243)"
+    },
+    {
+      "type": "bar",
+      "box": [
+        220,
+        562,
+        603,
+        53
+      ],
+      "delay": 0,
+      "background": "rgb(250,249,246)"
+    },
+    {
+      "type": "bar",
+      "box": [
+        220,
+        650,
+        217,
+        54
+      ],
+      "delay": 180,
+      "background": "rgb(250,249,246)"
+    },
+    {
+      "type": "count",
+      "box": [
+        834,
+        571,
+        48,
+        32
+      ],
+      "value": 333,
+      "size": 26,
+      "decimals": 0,
+      "color": "#000",
+      "weight": 400,
+      "background": "rgb(250,249,246)"
+    },
+    {
+      "type": "count",
+      "box": [
+        451,
+        660,
+        47,
+        32
+      ],
+      "value": 120,
+      "size": 26,
+      "decimals": 0,
+      "color": "#000",
+      "weight": 400,
+      "background": "rgb(250,249,246)"
+    }
+  ],
+  "66": [
+    {
+      "type": "count",
+      "box": [
+        117,
+        307,
+        89,
+        38
+      ],
+      "value": 77.1,
+      "size": 32,
+      "decimals": 1,
+      "color": "#111",
+      "suffix": "%",
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "count",
+      "box": [
+        574,
+        307,
+        110,
+        38
+      ],
+      "value": 71.93,
+      "size": 32,
+      "decimals": 2,
+      "color": "#111",
+      "suffix": "%",
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1016,
+        307,
+        111,
+        38
+      ],
+      "value": 71.65,
+      "size": 32,
+      "decimals": 2,
+      "color": "#111",
+      "suffix": "%",
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1465,
+        312,
+        118,
+        38
+      ],
+      "value": 80.23,
+      "size": 32,
+      "decimals": 2,
+      "color": "#111",
+      "suffix": "%",
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1447,
+        751,
+        70,
+        39
+      ],
+      "value": 917,
+      "size": 38,
+      "decimals": 0,
+      "color": "#415f7a",
+      "background": "rgb(247,225,162)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1483,
+        805,
+        131,
+        40
+      ],
+      "value": 80.23,
+      "size": 38,
+      "decimals": 2,
+      "color": "#415f7a",
+      "suffix": "%",
+      "background": "rgb(247,225,162)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1483,
+        857,
+        131,
+        40
+      ],
+      "value": 71.93,
+      "size": 38,
+      "decimals": 2,
+      "color": "#415f7a",
+      "suffix": "%",
+      "background": "rgb(247,225,162)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        451,
+        1126,
+        26
+      ],
+      "delay": 0,
+      "background": "rgb(253,228,232)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        477,
+        1126,
+        26
+      ],
+      "delay": 180,
+      "background": "rgb(221,245,237)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        503,
+        1126,
+        26
+      ],
+      "delay": 360,
+      "background": "rgb(252,244,220)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        529,
+        1126,
+        26
+      ],
+      "delay": 540,
+      "background": "rgb(221,245,237)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        555,
+        1126,
+        26
+      ],
+      "delay": 720,
+      "background": "rgb(221,245,237)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        581,
+        1126,
+        26
+      ],
+      "delay": 900,
+      "background": "rgb(252,244,220)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        607,
+        1126,
+        26
+      ],
+      "delay": 1080,
+      "background": "rgb(252,244,220)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        633,
+        1126,
+        26
+      ],
+      "delay": 1260,
+      "background": "rgb(252,244,220)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        659,
+        1126,
+        26
+      ],
+      "delay": 1440,
+      "background": "rgb(221,245,237)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        685,
+        1126,
+        26
+      ],
+      "delay": 1620,
+      "background": "rgb(253,228,232)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        711,
+        1126,
+        26
+      ],
+      "delay": 1800,
+      "background": "rgb(252,244,220)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        737,
+        1126,
+        26
+      ],
+      "delay": 1980,
+      "background": "rgb(221,245,237)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        763,
+        1126,
+        26
+      ],
+      "delay": 2160,
+      "background": "rgb(252,244,220)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        789,
+        1126,
+        26
+      ],
+      "delay": 2340,
+      "background": "rgb(221,245,237)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        815,
+        1126,
+        26
+      ],
+      "delay": 2520,
+      "background": "rgb(221,245,237)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        841,
+        1126,
+        26
+      ],
+      "delay": 2700,
+      "background": "rgb(252,244,220)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        867,
+        1126,
+        26
+      ],
+      "delay": 2880,
+      "background": "rgb(252,244,220)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        893,
+        1126,
+        26
+      ],
+      "delay": 3060,
+      "background": "rgb(221,245,237)"
+    }
+  ],
+  "67": [
+    {
+      "type": "count",
+      "box": [
+        1265,
+        679,
+        84,
+        44
+      ],
+      "value": 556,
+      "size": 43,
+      "decimals": 0,
+      "color": "#415f7a",
+      "background": "rgb(247,225,162)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1302,
+        734,
+        145,
+        44
+      ],
+      "value": 80.97,
+      "size": 43,
+      "decimals": 2,
+      "color": "#415f7a",
+      "suffix": "%",
+      "background": "rgb(247,225,162)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1302,
+        790,
+        145,
+        44
+      ],
+      "value": 67.8,
+      "size": 43,
+      "decimals": 2,
+      "color": "#415f7a",
+      "suffix": "%",
+      "background": "rgb(247,225,162)"
+    },
+    {
+      "type": "row",
+      "box": [
+        157,
+        325,
+        841,
+        71
+      ],
+      "delay": 0,
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "row",
+      "box": [
+        157,
+        396,
+        841,
+        71
+      ],
+      "delay": 180,
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "row",
+      "box": [
+        157,
+        467,
+        841,
+        71
+      ],
+      "delay": 360,
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "row",
+      "box": [
+        157,
+        538,
+        841,
+        71
+      ],
+      "delay": 540,
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "row",
+      "box": [
+        157,
+        609,
+        841,
+        71
+      ],
+      "delay": 720,
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "row",
+      "box": [
+        157,
+        680,
+        841,
+        71
+      ],
+      "delay": 900,
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "row",
+      "box": [
+        157,
+        751,
+        841,
+        71
+      ],
+      "delay": 1080,
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "row",
+      "box": [
+        157,
+        822,
+        841,
+        71
+      ],
+      "delay": 1260,
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "row",
+      "box": [
+        157,
+        893,
+        841,
+        71
+      ],
+      "delay": 1440,
+      "background": "rgb(255,255,255)"
+    }
+  ],
+  "68": [
+    {
+      "type": "count",
+      "box": [
+        1168,
+        643,
+        74,
+        40
+      ],
+      "value": 228,
+      "size": 39,
+      "decimals": 0,
+      "color": "#415f7a",
+      "background": "rgb(247,225,162)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        519,
+        824,
+        36
+      ],
+      "delay": 0,
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        555,
+        824,
+        36
+      ],
+      "delay": 180,
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        591,
+        824,
+        36
+      ],
+      "delay": 360,
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        627,
+        824,
+        36
+      ],
+      "delay": 540,
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        663,
+        824,
+        36
+      ],
+      "delay": 720,
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        699,
+        824,
+        36
+      ],
+      "delay": 900,
+      "background": "rgb(255,255,255)"
+    },
+    {
+      "type": "row",
+      "box": [
+        105,
+        735,
+        824,
+        36
+      ],
+      "delay": 1080,
+      "background": "rgb(255,255,255)"
+    }
+  ]
+}

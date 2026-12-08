@@ -1,0 +1,36 @@
+/* Keep the original gallery and detail pager. Only replace the slide surface. */
+#essay .pdf-frame{padding:0;border:0}
+#essay .pdf-frame .pdf-original{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pdf-pieces{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.pdf-piece{position:absolute;overflow:hidden}
+#essay .pdf-piece img{position:absolute;max-width:none;max-height:none;display:block;margin:0;object-fit:fill}
+@media(prefers-reduced-motion:no-preference){
+ #essay .pdf-page.current .pdf-original{animation:pdf-base-visible 1.25s step-end both}
+ #essay .pdf-page.current .pdf-pieces{animation:pdf-layers-hide 1.25s step-end forwards}
+ #essay .pdf-page.current .pdf-piece{animation:pdf-content-enter .55s cubic-bezier(.2,.65,.25,1) var(--pdf-delay) both}
+ @keyframes pdf-base-visible{from{visibility:hidden}to{visibility:visible}}
+ @keyframes pdf-layers-hide{from{visibility:visible}to{visibility:hidden}}
+ @keyframes pdf-content-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){.pdf-pieces{display:none}}
+
+/* The insurance statistics slide appears immediately; only its data animates. */
+#essay .pdf-page[data-pdf-page="7"].current .pdf-original{animation:none;visibility:visible}
+#essay .pdf-page[data-pdf-page="7"] .pdf-pieces{display:none}
+#essay .pdf-page[data-pdf-page="7"] .pdf-data-ring{animation-delay:0s}
+
+/* Data overlays exist only while their page is active, then reveal the exact PDF. */
+.pdf-data-motion{display:none;position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.pdf-page.data-running .pdf-data-motion{display:block}
+.pdf-data-item{position:absolute;overflow:hidden}
+#essay .pdf-data-item svg{display:block;width:100%;height:100%;overflow:hidden}
+.pdf-data-bar{background:var(--data-bg)}
+.pdf-data-bar-crop{position:absolute;inset:0;overflow:hidden}
+#essay .pdf-data-bar-crop img{position:absolute;display:block;max-width:none;max-height:none;margin:0;object-fit:fill}
+.data-running .pdf-data-bar-crop{animation:pdf-bar-grow 1.45s cubic-bezier(.2,.65,.25,1) var(--data-delay) both}
+.data-running .pdf-data-ring{animation:pdf-ring-grow 1.45s cubic-bezier(.2,.65,.25,1) 1s both}
+.data-running .pdf-data-row{animation:pdf-row-focus .8s ease var(--data-delay) both}
+@keyframes pdf-bar-grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes pdf-ring-grow{from{stroke-dasharray:0 100}to{stroke-dasharray:49 100}}
+@keyframes pdf-row-focus{0%,100%{background:transparent;box-shadow:none}35%,65%{background:#609dd520;box-shadow:inset 3px 0 #487da9,inset 0 0 0 1px #79a0bd55}}
+@media(prefers-reduced-motion:reduce){.pdf-page.data-running .pdf-data-motion{display:none}}
