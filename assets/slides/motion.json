@@ -1332,5 +1332,36 @@
       "delay": 1080,
       "background": "rgb(255,255,255)"
     }
+  ],
+  "69": [
+    {
+      "type": "count",
+      "box": [
+        1097,
+        828,
+        47,
+        41
+      ],
+      "value": 63,
+      "size": 40,
+      "decimals": 0,
+      "color": "#2b638c",
+      "background": "rgb(247,225,162)"
+    },
+    {
+      "type": "count",
+      "box": [
+        1097,
+        880,
+        47,
+        41
+      ],
+      "value": 10,
+      "size": 40,
+      "decimals": 0,
+      "color": "#2b638c",
+      "delay": 240,
+      "background": "rgb(247,225,162)"
+    }
   ]
 }

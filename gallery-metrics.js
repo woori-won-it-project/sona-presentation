@@ -9,7 +9,7 @@
  function format(e,n){return (e.prefix||'')+(e.comma?n.toLocaleString('en-US',{maximumFractionDigits:0}):n.toFixed(e.decimals||0))+(e.suffix||'')}
  function mount(page){
   const effects=config[page.dataset.pdfPage];if(!effects)return null;
-  const entranceDelay=page.dataset.pdfPage==='7'?0:1000;
+  const entranceDelay=['7','61','63','66','67','68'].includes(page.dataset.pdfPage)?0:1000;
   let layer=page.querySelector('.pdf-data-motion');if(layer)return layer;
   layer=document.createElement('div');layer.className='pdf-data-motion';layer.setAttribute('aria-hidden','true');
   const src=page.querySelector('.pdf-original').getAttribute('src');
@@ -44,7 +44,7 @@
   const layer=mount(page);if(!layer)return;
   const run=generation;
   for(const node of layer.children)if(node._counter)node._counter.text.textContent=format(node._counter.e,node._counter.e.from||0);
-  page.classList.add('data-running');const start=performance.now(),entranceDelay=page.dataset.pdfPage==='7'?0:1000;
+  page.classList.add('data-running');const start=performance.now(),entranceDelay=['7','61','63','66','67','68'].includes(page.dataset.pdfPage)?0:1000;
   function tick(now){
    if(run!==generation||!page.isConnected)return;
    const elapsed=now-start;

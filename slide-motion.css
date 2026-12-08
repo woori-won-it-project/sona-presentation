@@ -1,0 +1,10 @@
+#stage{position:relative;width:min(100%,calc((100dvh - 184px)*16/9));aspect-ratio:16/9;box-shadow:0 12px 60px #0005;overflow:hidden}
+#stage #slide{width:100%;height:100%;box-shadow:none}
+#stage.animating #slide{visibility:hidden}
+#layers{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.slide-piece{position:absolute;overflow:hidden;animation:content-enter .55s cubic-bezier(.2,.65,.25,1) both;animation-delay:var(--delay)}
+.slide-piece img{position:absolute;max-width:none;max-height:none;display:block}
+@keyframes content-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+body:fullscreen #stage{width:min(100%,calc((100dvh - 110px)*16/9))}
+@media(max-width:650px){#stage{width:min(100%,calc((100dvh - 150px)*16/9))}#replay{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.slide-piece{animation:none}}
