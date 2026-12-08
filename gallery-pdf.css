@@ -65,7 +65,7 @@ body>header{justify-content:flex-end}
 .pdf-data-motion{display:none;position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .pdf-page.data-running .pdf-data-motion{display:block}
 .pdf-data-item{position:absolute;overflow:hidden}
-#essay .pdf-data-item svg{display:block;width:100%;height:100%;overflow:hidden}
+#essay .pdf-data-item > svg{display:block;width:100%;height:100%;overflow:hidden}
 .pdf-data-bar{background:var(--data-bg)}
 .pdf-data-bar-crop{position:absolute;inset:0;overflow:hidden}
 #essay .pdf-data-bar-crop img{position:absolute;display:block;max-width:none;max-height:none;margin:0;object-fit:fill}
@@ -177,10 +177,10 @@ body>header{justify-content:flex-end}
 /* Keep deployment seconds at zero while the incoming slide settles. */
 @media(prefers-reduced-motion:no-preference){#essay .pdf-page:is([data-pdf-page="54"],[data-pdf-page="69"]) .pdf-data-motion{display:block}}
 
-/* Compact the detail return controls and page navigation. */
-body.reading>header nav{font-size:clamp(10px,.75vw,12px);padding:.12em;gap:0}
+/* Size the detail controls together so labels and padding scale proportionally. */
+body.reading>header nav{font-size:clamp(11px,.825vw,13.2px);padding:.12em;gap:0}
 body.reading>header nav button{padding:.3em .5em}
-#essay .problem-nav{font-size:clamp(10px,.75vw,12px);padding:.12em .2em;gap:.15em}
+#essay .problem-nav{font-size:clamp(11px,.825vw,13.2px);padding:.12em .2em;gap:.15em}
 #essay .problem-nav button{padding:.3em .5em}
 #essay .problem-counter{min-width:2.8em}
 
@@ -333,23 +333,33 @@ body.reading>header nav button{padding:.3em .5em}
 }
 
 /* Finale focus and card entrances keep the original slide heading and footer in place. */
-/* Use crops of the source slide so the cards keep their original artwork. */
+/* Rebuild only the rounded backgrounds; the source artwork keeps its native scale. */
 #essay .pdf-benefits-page.current .pdf-original { animation:none; }
+#essay .pdf-benefits-page .pdf-original {
+  clip-path:polygon(0 0,100% 0,100% 29.25926%,0 29.25926%,0 83.51852%,100% 83.51852%,100% 100%,0 100%);
+}
 .pdf-benefits-cards { position:absolute; inset:0; pointer-events:none; }
-.pdf-benefits-card { visibility:hidden; transform:scale(1); }
+#essay .pdf-benefits-card {
+  top:32.22222%; width:26.97917%; height:48.88889%;
+  border-radius:4.82625% / 4.73485%;
+  background:var(--card-color); transform:scale(1);
+  transition:transform var(--pdf-benefits-duration,.36s) cubic-bezier(.2,.7,.25,1);
+}
+.pdf-benefits-card > svg {
+  position:absolute; display:block; left:1.35135%; top:4.54545%;
+  width:97.2973%; height:87.68939%;
+}
 #essay .pdf-benefits-page.current[data-outcome-step="1"] .pdf-benefits-card:nth-child(1),
 #essay .pdf-benefits-page.current[data-outcome-step="2"] .pdf-benefits-card:nth-child(2),
 #essay .pdf-benefits-page.current[data-outcome-step="3"] .pdf-benefits-card:nth-child(3) {
-  visibility:visible;
-  transform:scale(1.045);
-  transition:transform var(--pdf-benefits-duration,.36s) cubic-bezier(.2,.7,.25,1);
+  z-index:1; transform:scale(1.045);
 }
 @media(prefers-reduced-motion:reduce){
   .pdf-benefits-card { --pdf-benefits-duration:0s; }
 }
 
+#essay .pdf-direction-page.current .pdf-original { animation:none; }
 @media(prefers-reduced-motion:no-preference){
-  #essay .pdf-direction-page.current .pdf-piece { animation:none; }
   #essay .pdf-direction-page.current .pdf-direction-item {
     animation:pdf-direction-enter .42s cubic-bezier(.2,.7,.25,1) var(--pdf-delay) both;
   }
@@ -361,14 +371,25 @@ body.reading>header nav button{padding:.3em .5em}
 
 #essay .pdf-page[data-pdf-page="78"].current .pdf-original,
 #essay .pdf-limits-motion.current .pdf-original { animation:none; }
+#essay .pdf-limits-motion .pdf-original {
+  clip-path:polygon(0 0,100% 0,100% 27.59259%,0 27.59259%,0 86.57407%,100% 86.57407%,100% 100%,0 100%);
+}
+#essay .pdf-limits-motion .pdf-pieces { display:block; }
+#essay .pdf-limits-motion.current .pdf-pieces { animation:none; }
+#essay .pdf-limits-card {
+  width:39.0625%; height:24.35185%;
+  background:var(--card-color); border-radius:1.46667% / 4.18251%;
+}
+.pdf-limits-card > svg {
+  position:absolute; display:block; left:.53333%; top:5.32319%;
+  width:98.93333%; height:89.35361%;
+}
 @media(prefers-reduced-motion:no-preference) {
-  #essay .pdf-limits-motion .pdf-piece { background:rgb(250,249,246); }
-  #essay .pdf-limits-motion.current .pdf-piece { animation:none; }
-  #essay .pdf-limits-motion.current .pdf-piece img {
+  #essay .pdf-limits-motion.current .pdf-limits-card {
     animation:pdf-limits-reveal .55s cubic-bezier(.2,.65,.25,1) var(--pdf-delay) both;
   }
   @keyframes pdf-limits-reveal {
-    from { opacity:0; transform:translateY(min(6px,.36cqw)); }
+    from { opacity:0; transform:translateY(min(4px,.28cqw)); }
     to { opacity:1; transform:none; }
   }
 }

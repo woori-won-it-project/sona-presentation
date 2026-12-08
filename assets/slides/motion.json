@@ -11,11 +11,26 @@
       "value": 62937,
       "size": 94,
       "decimals": 0,
-      "color": "#415f7a",
+      "color": "#445e78",
       "suffix": "건",
       "comma": true,
       "background": "rgb(212,221,227)",
-      "textY": 81
+      "textY": 81.8,
+      "textX": 4.9,
+      "textScale": [
+        1.014,
+        1.011
+      ],
+      "weight": 625,
+      "digitSlots": [
+        2,
+        65,
+        121,
+        147,
+        211,
+        270,
+        326
+      ]
     },
     {
       "type": "count",
@@ -28,41 +43,81 @@
       "value": 49,
       "size": 78,
       "decimals": 0,
-      "color": "#2b68a8",
+      "color": "#2866a3",
       "suffix": "%",
-      "background": "rgb(231,237,242)"
+      "background": "rgb(231,237,242)",
+      "textX": 8.0,
+      "textY": 69.9,
+      "textScale": [
+        1.008,
+        1.068
+      ],
+      "weight": 650,
+      "digitSlots": [
+        6,
+        63,
+        118
+      ]
     },
     {
       "type": "count",
       "box": [
         170,
         779,
-        160,
+        168,
         47
       ],
       "value": 19.6,
       "size": 44,
       "decimals": 1,
-      "color": "#415f7a",
+      "color": "#445e78",
       "prefix": "+",
       "suffix": "%",
-      "background": "rgb(255,255,255)"
+      "background": "rgb(255,255,255)",
+      "textX": 0.9,
+      "textY": 40.9,
+      "textScale": [
+        1.047,
+        1.061
+      ],
+      "weight": 650,
+      "digitSlots": [
+        30,
+        50,
+        83,
+        96,
+        127
+      ]
     },
     {
       "type": "count",
       "box": [
         537,
         779,
-        160,
+        168,
         47
       ],
       "value": 12,
       "size": 44,
       "decimals": 1,
-      "color": "#415f7a",
+      "color": "#445e78",
       "prefix": "+",
       "suffix": "%",
-      "background": "rgb(255,255,255)"
+      "background": "rgb(255,255,255)",
+      "textX": 1.9,
+      "textY": 41.0,
+      "textScale": [
+        1.034,
+        1.029
+      ],
+      "weight": 675,
+      "digitSlots": [
+        30,
+        52,
+        83,
+        96,
+        127
+      ]
     },
     {
       "type": "donut",
@@ -595,10 +650,17 @@
       "value": 13,
       "size": 56,
       "decimals": 0,
-      "color": "#415f7a",
+      "color": "#536675",
       "prefix": "약 ",
       "suffix": "분",
-      "background": "rgb(233,239,243)"
+      "background": "rgb(233,239,243)",
+      "textX": 5.1,
+      "textY": 51.4,
+      "textScale": [
+        0.935,
+        0.92
+      ],
+      "weight": 650
     },
     {
       "type": "count",
@@ -611,10 +673,17 @@
       "value": 3,
       "size": 56,
       "decimals": 0,
-      "color": "#415f7a",
+      "color": "#445e78",
       "prefix": "약 ",
       "suffix": "분",
-      "background": "rgb(233,239,243)"
+      "background": "rgb(233,239,243)",
+      "textX": 3.0,
+      "textY": 54.8,
+      "textScale": [
+        1.048,
+        1.04
+      ],
+      "weight": 650
     },
     {
       "type": "bar",
@@ -649,11 +718,15 @@
       "value": 780,
       "size": 39,
       "decimals": 0,
-      "color": "#161a1d",
-      "weight": 750,
+      "color": "#000000",
       "background": "rgb(250,249,246)",
-      "textX": 3,
-      "textY": 36
+      "textX": 10.2,
+      "textY": 35.2,
+      "textScale": [
+        0.805,
+        0.759
+      ],
+      "weight": 650
     },
     {
       "type": "count",
@@ -666,11 +739,15 @@
       "value": 190,
       "size": 39,
       "decimals": 0,
-      "color": "#161a1d",
-      "weight": 750,
+      "color": "#000000",
       "background": "rgb(250,249,246)",
-      "textX": 3,
-      "textY": 36
+      "textX": 10.2,
+      "textY": 34.2,
+      "textScale": [
+        0.786,
+        0.793
+      ],
+      "weight": 675
     }
   ],
   "63": [
@@ -685,10 +762,17 @@
       "value": 5,
       "size": 56,
       "decimals": 0,
-      "color": "#415f7a",
+      "color": "#536675",
       "prefix": "약 ",
       "suffix": "분",
-      "background": "rgb(233,239,243)"
+      "background": "rgb(233,239,243)",
+      "textX": 0.1,
+      "textY": 51.4,
+      "textScale": [
+        0.935,
+        0.92
+      ],
+      "weight": 650
     },
     {
       "type": "count",
@@ -701,10 +785,17 @@
       "value": 2,
       "size": 56,
       "decimals": 0,
-      "color": "#415f7a",
+      "color": "#445e78",
       "prefix": "약 ",
       "suffix": "분",
-      "background": "rgb(233,239,243)"
+      "background": "rgb(233,239,243)",
+      "textX": 3.0,
+      "textY": 54.8,
+      "textScale": [
+        1.046,
+        1.04
+      ],
+      "weight": 650
     },
     {
       "type": "bar",
@@ -739,11 +830,14 @@
       "value": 333,
       "size": 39,
       "decimals": 0,
-      "color": "#161a1d",
-      "weight": 750,
+      "color": "#000000",
       "background": "rgb(250,249,246)",
-      "textX": 3,
-      "textY": 36
+      "textX": 10.2,
+      "textY": 34.2,
+      "textScale": [
+        0.769,
+        0.759
+      ]
     },
     {
       "type": "count",
@@ -756,11 +850,15 @@
       "value": 120,
       "size": 39,
       "decimals": 0,
-      "color": "#161a1d",
-      "weight": 750,
+      "color": "#000000",
       "background": "rgb(250,249,246)",
-      "textX": 3,
-      "textY": 36
+      "textX": 10.2,
+      "textY": 34.2,
+      "textScale": [
+        0.785,
+        0.759
+      ],
+      "weight": 675
     }
   ],
   "66": [
@@ -768,8 +866,8 @@
       "type": "count",
       "size": 36,
       "decimals": 0,
-      "color": "#2b638c",
-      "textY": 30,
+      "color": "#265a87",
+      "textY": 30.9,
       "delay": 0,
       "box": [
         1460,
@@ -782,8 +880,18 @@
       "from": 0,
       "scramble": true,
       "duration": 2400,
-      "textX": 3,
-      "backgroundWidth": 76
+      "textX": 5.9,
+      "textScale": [
+        1.065,
+        1.111
+      ],
+      "weight": 850,
+      "backgroundBox": [
+        5,
+        1,
+        69,
+        33
+      ]
     },
     {
       "type": "row",
@@ -996,11 +1104,21 @@
       "value": 556,
       "size": 36,
       "decimals": 0,
-      "color": "#415f7a",
+      "color": "#265a87",
       "background": "rgb(247,224,161)",
-      "textX": 3,
-      "textY": 33,
-      "backgroundWidth": 85
+      "textX": 5.0,
+      "textY": 34.9,
+      "textScale": [
+        1.049,
+        1.111
+      ],
+      "weight": 900,
+      "backgroundBox": [
+        4,
+        5,
+        76,
+        34
+      ]
     },
     {
       "type": "row",
@@ -1114,12 +1232,21 @@
       "value": 228,
       "size": 35,
       "decimals": 0,
-      "color": "#415f7a",
+      "color": "#265a87",
       "background": "rgb(247,224,161)",
-      "backgroundWidth": 77,
-      "textY": 31,
-      "radius": 3,
-      "textX": 2
+      "textY": 33.9,
+      "textX": 1.9,
+      "textScale": [
+        1.068,
+        1.115
+      ],
+      "weight": 850,
+      "backgroundBox": [
+        1,
+        5,
+        73,
+        31
+      ]
     },
     {
       "type": "row",
@@ -1211,14 +1338,22 @@
       "value": 63,
       "size": 38,
       "decimals": 0,
-      "color": "#2b638c",
+      "color": "#265a87",
       "background": "rgb(247,224,161)",
-      "textY": 30,
-      "textX": 1,
-      "fitWidth": true,
-      "radius": 3,
+      "textY": 29.0,
+      "textX": 1.1,
       "delay": 0,
-      "backgroundWidth": 49
+      "textScale": [
+        0.934,
+        0.966
+      ],
+      "weight": 900,
+      "backgroundBox": [
+        0,
+        1,
+        48,
+        31
+      ]
     },
     {
       "type": "count",
@@ -1231,14 +1366,22 @@
       "value": 10,
       "size": 38,
       "decimals": 0,
-      "color": "#2b638c",
+      "color": "#265a87",
       "delay": 0,
       "background": "rgb(247,224,161)",
-      "textY": 30,
-      "textX": 1,
-      "fitWidth": true,
-      "radius": 3,
-      "backgroundWidth": 49
+      "textY": 30.0,
+      "textX": 6.1,
+      "textScale": [
+        0.92,
+        0.966
+      ],
+      "weight": 850,
+      "backgroundBox": [
+        5,
+        1,
+        43,
+        32
+      ]
     }
   ]
 }
