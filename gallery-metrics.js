@@ -2,7 +2,9 @@
 (()=>{
  const config=JSON.parse(document.querySelector('#pdf-motion-data').textContent);
  const detail=document.querySelector('#detail'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
- let active=null,raf=0,generation=0;
+ let active=null,raf=0,generation=0,lastScroll=performance.now();
+ const waitsForArrival=page=>['54','69'].includes(page.dataset.pdfPage);
+ detail.addEventListener('scroll',()=>{lastScroll=performance.now()},{passive:true});
  const svgNS='http://www.w3.org/2000/svg';
  const percent=(n,base)=>n/base*100+'%';
  function svgElement(tag,attrs){const node=document.createElementNS(svgNS,tag);for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);return node}
@@ -20,7 +22,8 @@
     const svg=svgElement('svg',{viewBox:`0 0 ${w} ${h}`,preserveAspectRatio:'none'});
     svg.append(svgElement('rect',{width:w,height:h,fill:e.background}));
     const text=svgElement('text',{x:0,y:h*.81,fill:e.color,'font-size':e.size,'font-weight':e.weight||700,'font-family':'P, sans-serif'});
-    text.textContent=format(e,e.value);svg.append(text);node.append(svg);node._counter={text,e};
+    if(e.fitWidth){text.setAttribute('textLength',w-2);text.setAttribute('lengthAdjust','spacingAndGlyphs')}
+    text.textContent=format(e,waitsForArrival(page)?(e.from||0):e.value);svg.append(text);node.append(svg);node._counter={text,e};
    }else if(e.type==='bar'){
     const crop=document.createElement('div');crop.className='pdf-data-bar-crop';const img=new Image();img.src=src;img.alt='';
     img.style.cssText=`width:${1920/w*100}%;height:${1080/h*100}%;left:${-x/w*100}%;top:${-y/h*100}%`;
@@ -37,21 +40,25 @@
   page.querySelector('.pdf-frame').append(layer);return layer;
  }
  function sync(){
+  if(!reduced.matches)for(const prepared of detail.querySelectorAll('.pdf-page:is([data-pdf-page="54"],[data-pdf-page="69"])'))mount(prepared);
   const page=detail.hidden?null:detail.querySelector('.pdf-page.current');
   if(page===active)return;
-  generation++;cancelAnimationFrame(raf);if(active)active.classList.remove('data-running');active=page;
+  generation++;cancelAnimationFrame(raf);if(active){active.classList.remove('data-running');if(waitsForArrival(active))for(const node of active.querySelectorAll('.pdf-data-item'))if(node._counter)node._counter.text.textContent=format(node._counter.e,node._counter.e.from||0)}active=page;
   if(!page||reduced.matches)return;
   const layer=mount(page);if(!layer)return;
   const run=generation;
   for(const node of layer.children)if(node._counter)node._counter.text.textContent=format(node._counter.e,node._counter.e.from||0);
   page.classList.add('data-running');const start=performance.now(),entranceDelay=['7','61','63','66','67','68'].includes(page.dataset.pdfPage)?0:1000;
+  const waitForArrival=waitsForArrival(page),counterDuration=1450+Math.max(0,...config[page.dataset.pdfPage].map(e=>e.delay||0));let counterStart=null;
   function tick(now){
    if(run!==generation||!page.isConnected)return;
    const elapsed=now-start;
-   for(const node of layer.children){if(!node._counter)continue;const {text,e}=node._counter,p=Math.max(0,Math.min(1,(elapsed-entranceDelay-(e.delay||0))/1450)),ease=1-Math.pow(1-p,3),from=e.from||0;
+   if(waitForArrival&&counterStart===null&&elapsed>=1250&&now-lastScroll>=150)counterStart=now;
+   const counterElapsed=waitForArrival?(counterStart===null?0:now-counterStart):elapsed-entranceDelay;
+   for(const node of layer.children){if(!node._counter)continue;const {text,e}=node._counter,p=Math.max(0,Math.min(1,(counterElapsed-(e.delay||0))/1450)),ease=1-Math.pow(1-p,3),from=e.from||0;
     text.textContent=format(e,p===1?e.value:from+(e.value-from)*ease);
    }
-   if(elapsed<5000)raf=requestAnimationFrame(tick);else raf=0;
+   if(waitForArrival?(counterStart===null||now-counterStart<counterDuration):elapsed<5000)raf=requestAnimationFrame(tick);else raf=0;
   }
   raf=requestAnimationFrame(tick);
  }
