@@ -108,9 +108,6 @@ body>header{justify-content:flex-end}
 @media(prefers-reduced-motion:no-preference){#essay .pdf-page:is([data-pdf-page="54"],[data-pdf-page="69"]) .pdf-data-motion{display:block}}
 
 /* Mask each original region while its complete crop animates over the slide. */
-@media(prefers-reduced-motion:reduce) {
-  #essay .pdf-collab-outgoing { display:none; }
-}
 @media(prefers-reduced-motion:no-preference) {
   #essay .pdf-collab-motion.current .pdf-original,
   #essay .pdf-collab-motion.current .pdf-pieces {
@@ -169,14 +166,6 @@ body>header{justify-content:flex-end}
   #essay .pdf-collab-lens-connector {
     --collab-enter:pdf-collab-lens-connect;
     mask-image:radial-gradient(var(--collab-lens-mask), transparent 99.7%, #000 100%);
-  }
-  #essay .pdf-collab-entering > .pdf-frame > .pdf-pieces > .pdf-piece,
-  #essay .pdf-collab-entering > .pdf-frame > .pdf-pieces > .pdf-piece > .pdf-collab-crop {
-    animation-play-state:paused;
-  }
-  #essay .pdf-collab-outgoing {
-    position:absolute; inset:0; z-index:5; pointer-events:none;
-    background:rgb(250,249,246);
   }
   @keyframes pdf-collab-pop {
     from { opacity:0; transform:translateY(var(--collab-lift)) scale(var(--collab-start)) }
