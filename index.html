@@ -15,6 +15,8 @@ nav,.identity{background:#18232def;color:white;padding:.35em;border-radius:3em;p
 .identity{gap:1em;padding:.62em 1.2em}
 .identity b{font-size:1.35em;letter-spacing:-.07em}
 footer nav{background:#f8f5eb;color:#172431}
+footer :is(#prev,#next){display:none}
+footer nav:has(#back[hidden]){display:none}
 #caption{pointer-events:auto;text-align:left;padding:0;background:none;color:white;text-shadow:0 2px 12px #172331}
 #caption b{display:block;font-size:2.25em;letter-spacing:-.05em;margin-top:.13em}
 #route{position:fixed;bottom:0;height:4px;background:#ffac68}
@@ -1417,14 +1419,9 @@ body>header{justify-content:flex-end}
 #essay .pdf-mascot-scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .sona-presenter{position:relative;width:100%;height:100%;clip-path:inset(0 0 4% 0)}
 .mascot-pose{position:absolute;inset:0;background-image:url('assets/mascot/sona-teaching-sprites-v2.png');background-size:200% 200%;background-repeat:no-repeat;opacity:0}
-.pose-point{background-position:0 0;opacity:1}.pose-read{background-position:100% 0}.pose-explain{background-position:0 100%}.pose-nod{background-position:100% 100%}
-@media(prefers-reduced-motion:no-preference){
- .pdf-page.current .mascot-pose{animation:sona-teaching-poses 6s linear infinite}
- .pdf-page.current .pose-read{animation-delay:-4.5s}
- .pdf-page.current .pose-explain{animation-delay:-3s}
- .pdf-page.current .pose-nod{animation-delay:-1.5s}
- @keyframes sona-teaching-poses{0%,21%{opacity:1}25%,96%{opacity:0}100%{opacity:1}}
-}
+.pose-point,.pose-read,.pose-nod{opacity:0}.pose-explain{background-position:0 100%;opacity:1}
+.mascot-rig{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.mascot-rig-ready .mascot-pose{display:none}
 
 
 /* Enlarge the persona profile after the slide entrance, keeping it readable. */
@@ -1449,7 +1446,7 @@ body>header{justify-content:flex-end}
 <button id="inspect" hidden></button>
 <div id="detail" tabindex="-1" hidden><div class="spread"><div class="mount"><img id="flat" alt=""></div><article></article></div><div class="related"><h2>이어서 볼 작품</h2><div></div></div></div>
 <footer><button id="caption"></button><nav><button id="back" hidden>전시장으로　×</button><button id="prev" aria-label="이전 작품">←</button><button id="next" aria-label="다음 작품">→</button></nav></footer>
-<div id="hint">스크롤로 걷기　·　작품을 클릭해 가까이 보기</div><div id="route"></div>
+<div id="route"></div>
 
 <button id="again" hidden>장면 다시 보기 ↻</button>
 <div id="tour-cover" hidden><img alt=""></div>
@@ -5780,7 +5777,7 @@ void main() {
     ctx.beginPath();ctx.ellipse(x,y+39,49,28,0,Math.PI,Math.PI*2);ctx.fill();
   });
 })}
-function Hg(i,t){return Ii(960,1080,e=>{let n=["#f59769","#bacfef","#ffc94f","#244ac3","#c5ddc6","#e9b7d3","#193460","#f4d88b"][i],s=["#502a27","#183e81","#503724","#ffefc9","#174b40","#592346","#fceaaf","#243c76"][i];function r(l,c,h,f,u=s){e.fillStyle=u,e.font="900 "+f+"px P",e.textAlign="center",e.fillText(l,c,h,895)}function a(l,c,h,f){e.drawImage(t[0],512*(l%3),512*Math.floor(l/3),512,512,c-f/2,h,f,f)}function o(l,c,h,f){e.drawImage(t[1],512*(l%3),512*Math.floor(l/3),512,512,c,h,f,f)}if(e.fillStyle=n,e.fillRect(0,0,960,1080),i===0)r("\uAC80\uC218",300,425,212),r("\uC644\uB8CC?",300,659,180,"#fff1d2"),a(0,740,213,760);else if(i===1){e.strokeStyle=s,e.lineWidth=32;for(let l=0;l<3;l++)e.beginPath(),e.arc(480,550,390-l*60,0,Math.PI*2),e.stroke();a(4,480,155,814)}else if(i===2){r("487",480,443,380),e.save(),e.beginPath(),e.arc(480,692,293,0,Math.PI*2),e.clip();let l=t[2],c=Math.min(l.width,l.height);e.drawImage(l,(l.width-c)/2,(l.height-c)/2,c,c,187,399,586,586),e.restore()}else i===3?(r("81",480,585,570),[2,0,3,5].forEach((l,c)=>a(l,135+230*c,458,485))):i===4?[2,3,4,5].forEach((l,c)=>o(l,54+c%2*430,122+Math.floor(c/2)*430,422)):i===5?(r("?",480,860,900),a(3,480,325,650)):i===6?(r("+16.9",480,399,310),r("%p",790,525,94),e.fillStyle="#6288df",e.fillRect(100,684,360,280),e.fillStyle="#ffe4a0",e.fillRect(500,602,360,362),a(1,490,418,543)):(r("SONA",480,410,285),[0,1,4,3,5].forEach((l,c)=>a(l,115+183*c,425+c%2*140,400)));r(gs(i)+"    /    "+ce[i][0],480,78,43)})}var Jh=[],Wn=!1,sr=null,Wg=4400;
+function Hg(i,t){return Ii(960,1080,e=>{let n=["#f59769","#bacfef","#ffc94f","#244ac3","#c5ddc6","#e9b7d3","#193460","#f4d88b"][i],s=["#502a27","#183e81","#503724","#ffefc9","#174b40","#592346","#fceaaf","#243c76"][i];function r(l,c,h,f,u=s){e.fillStyle=u,e.font="900 "+f+"px P",e.textAlign="center",e.fillText(l,c,h,895)}function a(l,c,h,f){e.drawImage(t[0],512*(l%3),512*Math.floor(l/3),512,512,c-f/2,h,f,f)}function o(l,c,h,f){e.drawImage(t[1],512*(l%3),512*Math.floor(l/3),512,512,c,h,f,f)}if(e.fillStyle=n,e.fillRect(0,0,960,1080),i===0)r("\uAC80\uC218",300,425,212),r("\uC644\uB8CC?",300,659,180,"#fff1d2"),a(0,740,213,760);else if(i===1){e.strokeStyle=s,e.lineWidth=32;for(let l=0;l<3;l++)e.beginPath(),e.arc(480,550,390-l*60,0,Math.PI*2),e.stroke();a(4,480,155,814)}else if(i===2){r("487",480,443,380),e.save(),e.beginPath(),e.arc(480,692,293,0,Math.PI*2),e.clip();let l=t[2],c=Math.min(l.width,l.height);e.drawImage(l,(l.width-c)/2,(l.height-c)/2,c,c,187,399,586,586),e.restore()}else i===3?(r("81",480,585,570),[2,0,3,5].forEach((l,c)=>a(l,135+230*c,458,485))):i===4?[2,3,4,5].forEach((l,c)=>o(l,54+c%2*430,122+Math.floor(c/2)*430,422)):i===5?(r("?",480,860,900),a(3,480,325,650)):i===6?(r("+16.9",480,399,310),r("%p",790,525,94),e.fillStyle="#6288df",e.fillRect(100,684,360,280),e.fillStyle="#ffe4a0",e.fillRect(500,602,360,362),a(1,490,418,543)):(r("SONA",480,410,285),[0,1,4,3,5].forEach((l,c)=>a(l,115+183*c,425+c%2*140,400)));r(gs(i)+"    /    "+ce[i][0],480,78,43)})}var Jh=[],Wn=!1,sr=null,Wg=7200;
 let galleryReady = false, startTourWhenReady = false;
 function Ui(){Wn=!1,document.body.classList.remove("opening"),qn()}function $h(){we&&(ro(),pn=Xn=Te=En=0,sr=null,Wn=!0,document.body.classList.add("opening"),qn())}at("#skip").onclick=Ui;at("#replay").onclick=$h;addEventListener("keydown", event => {
   if (!document.body.classList.contains("opening") ||
@@ -7526,11 +7523,11 @@ THE SOFTWARE.
   const status=document.createElement('span');status.className='team-zoom-status';status.setAttribute('aria-live','polite');
   layer.append(status);frame.append(layer);
   function select(value){
-   index=Math.max(-1,Math.min(groups.length-1,value));frame.classList.toggle('team-zoom-active',index>=0);
-   cards.forEach((card,i)=>card.classList.toggle('selected',index>=0&&groups[index].includes(i)));
-   status.textContent=index<0?'팀원 전체 보기':groups[index].map(i=>members[i].name).join(' · ')+' · '+(index+1)+' / '+groups.length;
+   index=Math.max(-1,Math.min(groups.length,value));frame.classList.toggle('team-zoom-active',index>=0&&index<groups.length);
+   cards.forEach((card,i)=>card.classList.toggle('selected',index>=0&&index<groups.length&&groups[index].includes(i)));
+   status.textContent=index<0||index===groups.length?'팀원 전체 보기':groups[index].map(i=>members[i].name).join(' · ')+' · '+(index+1)+' / '+groups.length;
   }
-  select(-1);const api={reset:()=>select(-1),step:direction=>{if(direction>0&&index<groups.length-1){select(index+1);return true}if(direction<0&&index>=0){select(index-1);return true}return false},close:()=>{if(index<0)return false;select(-1);return true}};page._teamZoom=api;return api;
+  select(-1);const api={reset:()=>select(-1),step:direction=>{if(direction>0&&index<groups.length){select(index+1);return true}if(direction<0&&index>=0){select(index-1);return true}return false},close:()=>{if(index<0||index===groups.length)return false;select(-1);return true}};page._teamZoom=api;return api;
  }
  function sync(){
   const page=detail.hidden?null:detail.querySelector('.pdf-page[data-pdf-page="4"].current');
@@ -7541,4 +7538,99 @@ THE SOFTWARE.
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&active?._teamZoom.close()){event.preventDefault();event.stopImmediatePropagation()}},true);
  sync();
 })();
+</script><script>
+/* A continuous, softly weighted mesh keeps the mascot's head and arms connected. */
+(()=>{
+ const detail=document.querySelector('#detail'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ let active=null,raf=0;
+ const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+ const pulse=(t,a,b)=>t<=a||t>=b?0:Math.sin(Math.PI*(t-a)/(b-a))**2;
+ function pose(x,y,t){
+  const phase=t%9;
+  const breath=Math.sin(t*Math.PI*2/4.5);
+  let px=x,py=y;
+  function joint(cx,cy,angle,weight){
+   const dx=x-cx,dy=y-cy,c=Math.cos(angle),s=Math.sin(angle);
+   px+=(dx*c-dy*s-dx)*weight;py+=(dx*s+dy*c-dy)*weight;
+  }
+  const head=(1-smooth(300,354,y))*smooth(180,232,x)*(1-smooth(544,580,x));
+  const nod=pulse(phase,1.2,2.5)+.7*pulse(phase,2.65,3.65);
+  joint(390,332,(nod*2.8+Math.sin(t*Math.PI*2/9)*.7)*Math.PI/180,head);
+  py+=head*nod*2.5;
+  const right=smooth(426,510,x)*smooth(286,330,y);
+  joint(450,396,(-5*pulse(phase,3.4,7.8)+Math.sin(t*Math.PI*2/4.5)*.7)*Math.PI/180,right);
+  const left=(1-smooth(250,310,x))*smooth(316,348,y);
+  joint(286,380,(2.2*pulse(phase,0,3.3)-1.2*pulse(phase,4.2,8.6))*Math.PI/180,left);
+  const upper=1-smooth(440,500,y);
+  return [px+upper*Math.sin(t*Math.PI*2/9)*1.2,py-upper*breath*1.1];
+ }
+ function mount(page){
+  if(page._mascotRig)return page._mascotRig;
+  const host=page.querySelector('.sona-presenter');if(!host)return null;
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)return null;
+  canvas.className='mascot-rig';canvas.width=768;canvas.height=512;canvas.setAttribute('aria-hidden','true');
+  const source=document.createElement('canvas');source.width=768;source.height=512;
+  const sourceContext=source.getContext('2d');if(!sourceContext)return null;
+  const image=new Image();let ready=false;
+  const cols=24,rows=18,vertices=[],triangles=[];
+  for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++)vertices.push([i*768/cols,j*512/rows]);
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   const a=j*(cols+1)+i,b=a+1,c=a+cols+1,d=c+1;
+   triangles.push([a,b,c],[b,d,c]);
+  }
+  function triangle(ids,points){
+   const [a,b,c]=ids.map(i=>vertices[i]),[p,q,r]=ids.map(i=>points[i]);
+   const ux=b[0]-a[0],uy=b[1]-a[1],vx=c[0]-a[0],vy=c[1]-a[1],det=ux*vy-vx*uy;
+   const m0=((q[0]-p[0])*vy-(r[0]-p[0])*uy)/det;
+   const m1=((q[1]-p[1])*vy-(r[1]-p[1])*uy)/det;
+   const m2=((r[0]-p[0])*ux-(q[0]-p[0])*vx)/det;
+   const m3=((r[1]-p[1])*ux-(q[1]-p[1])*vx)/det;
+   ctx.save();ctx.beginPath();
+   // Slightly overlap triangle edges to avoid antialiasing seams.
+   const cx=(p[0]+q[0]+r[0])/3,cy=(p[1]+q[1]+r[1])/3;
+   for(const [i,v] of [p,q,r].entries()){
+    const dx=v[0]-cx,dy=v[1]-cy,len=Math.hypot(dx,dy),x=v[0]+dx/len*1.5,y=v[1]+dy/len*1.5;
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+   }
+   ctx.closePath();ctx.clip();ctx.setTransform(m0,m1,m2,m3,p[0]-m0*a[0]-m2*a[1],p[1]-m1*a[0]-m3*a[1]);
+   ctx.drawImage(source,0,0);ctx.restore();
+  }
+  function draw(t){
+   if(!ready)return;
+   ctx.clearRect(0,0,768,512);
+   if(reduced.matches){ctx.drawImage(source,0,0);return}
+   const points=vertices.map(([x,y])=>pose(x,y,t));
+   for(const ids of triangles)triangle(ids,points);
+  }
+  const rig={draw,get ready(){return ready}};page._mascotRig=rig;host.append(canvas);
+  image.onload=()=>{
+   const w=image.naturalWidth/2,h=image.naturalHeight/2;
+   sourceContext.drawImage(image,0,h,w,h,0,0,768,512);ready=true;
+   draw(0);host.classList.add('mascot-rig-ready');
+   if(active===page)restart();
+  };
+  image.src='assets/mascot/sona-teaching-sprites-v2.png';
+  return rig;
+ }
+ function restart(){
+  cancelAnimationFrame(raf);raf=0;
+  if(!active||document.hidden)return;
+  const rig=mount(active);if(!rig?.ready)return;
+  rig.draw(0);if(reduced.matches)return;
+  const start=performance.now();let last=-Infinity;
+  function tick(now){
+   if(!active||document.hidden)return;
+   if(now-last>=1000/30){rig.draw((now-start)/1000);last=now}
+   raf=requestAnimationFrame(tick);
+  }
+  raf=requestAnimationFrame(tick);
+ }
+ function sync(){
+  const page=detail.hidden?null:detail.querySelector('.pdf-page[data-pdf-page="82"].current');
+  if(page===active)return;active=page;restart();
+ }
+ new MutationObserver(sync).observe(detail,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
+ reduced.addEventListener('change',restart);document.addEventListener('visibilitychange',restart);sync();
+})();
+
 </script></html>
