@@ -5,8 +5,28 @@
   const paper = "#faf9f6";
   const blue = "#547697";
   const settle = "cubic-bezier(.25,.1,.25,1)";
-  const downloadLensBackdrop = "assets/slides/page-046-lens-backdrop.png";
+  const contentEase = "cubic-bezier(.2,.65,.25,1)";
+  const contentDuration = 550;
+  const lensDesigns = {
+    35: {center: [1085, 535], radius: 235, source: [360, 837],
+      artwork: ["persona-lens-jinsu.png", 912.875, 391.45, 344.25, 287.1], fill: "#faf8f3"},
+    38: {center: [1093.94, 481.94], radius: 131.08, source: [865, 416],
+      artwork: ["pdf-download-lens-button.png", 979.94, 447.284, 228, 69.312], fill: "#f7fafd"},
+    39: {center: [1562.5, 518], radius: 295.5 * .85, source: [932, 520],
+      artwork: ["analysis-progress-lens.png", 1340, 316, 444, 444], fill: "#f3f7fa"}
+  };
+  const researchRows = [
+    [[125, 440, 1654, 107], "#f8f7f3"],
+    [[125, 580, 1654, 107], "#f8f7f3"],
+    [[125, 721, 1654, 107], "#f8f7f3"],
+    [[94, 868, 1732, 116], paper]
+  ];
+  const sessionCards = [[95, 426, 413, 439], [534, 426, 413, 439],
+    [973, 426, 413, 439], [1412, 426, 413, 439]];
+  const focusSteps = {"37": researchRows.length, "40": sessionCards.length, "41": 2, "43": 3};
   let activePage = null;
+  let profilePage = null;
+  let profileLens = null;
   let stopMotion = () => {};
   let focusPage = null;
   let focusStep = 0;
@@ -23,6 +43,80 @@
     return node("rect", {x, y, width, height, ...attributes}, parent);
   }
 
+  function overlayFor(frame, name, persistent = false) {
+    return node("svg", {
+      class: `tech-slide-motion ${persistent ? "tech-slide-focus " : ""}${name}`,
+      viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false"
+    }, frame);
+  }
+
+  function pulseCrop(svg, source, [x, y, width, height], color, {
+    scale, lift = 0, duration = lift ? 680 : 480, easing = settle, peakAt = .4
+  }) {
+    const bounds = [x, y, width, height];
+    rectangle(svg, bounds, {fill: color});
+    const clipId = "tech-pulse-crop";
+    rectangle(node("clipPath", {id: clipId}, svg), bounds, lift ? {rx: 28} : {});
+    const group = node("g", {class: "tech-pulse"}, svg);
+    node("image", {href: source, width: 1920, height: 1080, "clip-path": `url(#${clipId})`}, group);
+    group.style.transformOrigin = `${x + width / 2}px ${y + height / 2}px`;
+    const rest = {transform: "scale(1)", filter: "drop-shadow(0 0 0 transparent)"};
+    const peak = lift ? {
+      transform: `translateY(-${lift}px) scale(${scale})`,
+      filter: "drop-shadow(0 8px 9px #20394c30)"
+    } : {transform: `scale(${scale})`};
+    return group.animate([
+      {...rest, easing},
+      {...peak, offset: peakAt, easing},
+      rest
+    ], {duration});
+  }
+
+  function collaborationLens(svg, number, travel = true) {
+    const design = lensDesigns[number];
+    const {center: [cx, cy], source: [sx, sy], radius, artwork: [file, x, y, width, height]} = design;
+    const defs = node("defs", {}, svg);
+    const clipId = `tech-lens-${number}`;
+    const rim = radius * (8.7 / 206);
+    const clip = node("clipPath", {id: clipId}, defs);
+    node("circle", {cx, cy, r: radius - rim}, clip);
+    const maskId = `tech-connector-${number}`;
+    const mask = node("mask", {id: maskId, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: 1920, height: 1080}, defs);
+    rectangle(mask, [0, 0, 1920, 1080], {fill: "white"});
+    node("circle", {cx, cy, r: radius - .5, fill: "black"}, mask);
+
+    // Map the original slide 60 connector from its source and lens to this slide's pair.
+    const refX = 1202, refY = 472, refDx = 380, refDy = -196;
+    const angle = (dx, dy) => Math.atan2(dy, dx) * 180 / Math.PI;
+    const distance = Math.hypot(cx - sx, cy - sy);
+    const length = distance / Math.hypot(refDx, refDy);
+    const ux = (cx - sx) / distance, uy = (cy - sy) / distance;
+    // Keep the stretched connector behind the rim, even for distant source cards.
+    const cone = node("clipPath", {id: `${maskId}-cone`}, defs);
+    node("polygon", {points: `${sx},${sy} ${cx-uy*radius*.95},${cy+ux*radius*.95} ${cx+uy*radius*.95},${cy-ux*radius*.95}`}, cone);
+    const connector = node("g", {
+      class: travel ? "tech-lens-connect" : "", "mask": `url(#${maskId})`, "clip-path": `url(#${maskId}-cone)`
+    }, svg);
+    node("image", {
+      href: "assets/slides/collaboration-lens-connector.png", x: 820, y: 265, width: 588, height: 414,
+      transform: `translate(${cx} ${cy}) rotate(${angle(cx-sx,cy-sy)}) scale(${length} ${radius/206}) rotate(${-angle(refDx,refDy)}) translate(${-refX} ${-refY})`
+    }, connector);
+
+    const lens = node("g", {class: travel ? "tech-lens-travel" : "tech-lens"}, svg);
+    lens.style.transformOrigin = `${cx}px ${cy}px`;
+    if (travel) {
+      lens.style.setProperty("--lens-start-x", `${sx-cx}px`);
+      lens.style.setProperty("--lens-start-y", `${sy-cy}px`);
+      lens.style.setProperty("--lens-rise-x", `${(sx-cx)*.975}px`);
+      lens.style.setProperty("--lens-rise-y", `${(sy-cy)*.975}px`);
+    }
+    node("circle", {cx, cy, r: radius, fill: "white", class: "tech-lens-rim"}, lens);
+    const content = node("g", {"clip-path": `url(#${clipId})`}, lens);
+    node("circle", {cx, cy, r: radius, fill: design.fill}, content);
+    node("image", {href: `assets/slides/${file}`, x, y, width, height}, content);
+    return {lens, content, defs};
+  }
+
   function buildMotion(svg, source) {
     const animations = [];
     const definitions = node("defs", {}, svg);
@@ -33,12 +127,12 @@
       return animation;
     }
 
-    function reveal(bounds, delay, duration = 460) {
+    function reveal(bounds, delay, duration = 460, easing = settle) {
       const cover = rectangle(svg, bounds, {fill: paper});
-      play(cover, [{opacity: 1}, {opacity: 0}], {delay, duration, easing: settle, fill: "both"});
+      play(cover, [{opacity: 1}, {opacity: 0}], {delay, duration, easing, fill: "both"});
     }
 
-    function revealGroup(bounds, delay, from = "scale(.98)", duration = 460) {
+    function revealGroup(bounds, delay, from = "scale(.98)", duration = 460, easing = "cubic-bezier(.16,1,.3,1)") {
       const [x, y, width, height] = bounds;
       rectangle(svg, bounds, {fill: paper});
       const clipId = `tech-group-${delay}`;
@@ -47,9 +141,13 @@
       const artwork = node("image", {href: source, width: 1920, height: 1080}, group);
       artwork.style.transformOrigin = `${x + width / 2}px ${y + height / 2}px`;
       play(artwork, [
-        {opacity: 0, transform: from, easing: "cubic-bezier(.16,1,.3,1)"},
+        {opacity: 0, transform: from, easing},
         {opacity: 1, transform: "none"}
       ], {delay, duration, fill: "both"});
+    }
+
+    function enterGroup(bounds, delay) {
+      revealGroup(bounds, delay, "translateY(10px)", contentDuration, contentEase);
     }
 
     function send(x, y, endX, delay, {duration = 410, color = blue, length = 30, width = 4} = {}) {
@@ -65,139 +163,128 @@
       ], {delay, duration, easing: settle});
     }
 
-    function progress(parent) {
-      // Replace only the resting fill inside the original track.
-      const track = [1355, 638, 461, 12];
-      rectangle(node("clipPath", {id: "tech-progress-track"}, definitions), track, {rx: 6});
-      const bar = node("g", {"clip-path": "url(#tech-progress-track)"}, parent);
-      rectangle(bar, [1474, 638, 226, 12], {fill: "#e8eff6"});
-      const fill = rectangle(bar, [1355, 638, 226, 12], {fill: "#577a9e", rx: 6});
-      play(fill, [
-        {transform: "translateX(-226px)"},
-        {transform: "translateX(461px)"}
-      ], {duration: 2200, iterations: Infinity, easing: "cubic-bezier(.4,0,.6,1)"});
-      return bar;
+    function downloadLens() {
+      collaborationLens(svg, 38);
     }
 
-    function popLens(cx, cy, radius) {
-      const clip = node("clipPath", {id: "tech-lens"}, definitions);
-      node("circle", {cx, cy, r: radius}, clip);
-      const artwork = node("g", {class: "tech-lens", "clip-path": "url(#tech-lens)"}, svg);
-      artwork.style.transformOrigin = `${cx}px ${cy}px`;
-      node("image", {href: source, width: 1920, height: 1080}, artwork);
-      const entrance = play(artwork, [
+    function progressLens() {
+      const {lens, content, defs} = collaborationLens(svg, 39, false);
+      const track = [1399, 634, 385, 8];
+      rectangle(content, [1398, 632, 387, 11], {fill: "white"});
+      rectangle(node("clipPath", {id: "tech-progress-track"}, defs), track, {rx: 5});
+      const bar = node("g", {"clip-path": "url(#tech-progress-track)"}, content);
+      rectangle(bar, track, {fill: "#e8eff6"});
+      const fill = rectangle(bar, [1534, 634, 189, 8], {fill: "#577a9e", rx: 4});
+      if (reducedMotion.matches) return;
+
+      const playBar = () => {
+        fill.setAttribute("x", 1399);
+        play(fill, [
+          {transform: "translateX(-189px)"},
+          {transform: "translateX(385px)"}
+        ], {duration: 2200, iterations: Infinity, easing: "cubic-bezier(.4,0,.6,1)"});
+      };
+      play(lens, [
         {opacity: 0, transform: "scale(.78)", easing: "cubic-bezier(.16,.8,.28,1)"},
         {opacity: 1, transform: "scale(1.055)", offset: .62, easing: settle},
         {opacity: 1, transform: "scale(1)"}
       ], {duration: 670, fill: "both"});
-      return {artwork, entrance};
+      playBar();
     }
 
-    function downloadLens() {
-      const cx = 1093.94;
-      const cy = 481.94;
-      const radius = 131.08;
-      const bounds = [959, 348, 270, 269];
-      const [x, y, width, height] = bounds;
-      const behind = node("clipPath", {id: "tech-download-lens-backdrop"}, definitions);
-      node("circle", {cx, cy, r: radius + 2}, behind);
-      const fade = node("linearGradient", {
-        id: "tech-download-lens-connector", gradientUnits: "userSpaceOnUse", x1: 969, x2: 1070
-      }, definitions);
-      node("stop", {offset: 0, "stop-color": "white"}, fade);
-      node("stop", {offset: 1, "stop-color": "black"}, fade);
-      const connector = node("mask", {
-        id: "tech-download-lens-connector-mask", maskUnits: "userSpaceOnUse", x, y, width, height
-      }, definitions);
-      rectangle(connector, bounds, {fill: "url(#tech-download-lens-connector)"});
-      node("circle", {cx, cy, r: radius + 2, fill: paper}, svg);
-      node("image", {
-        href: downloadLensBackdrop, x, y, width, height,
-        "clip-path": "url(#tech-download-lens-backdrop)", mask: "url(#tech-download-lens-connector-mask)"
-      }, svg);
-      popLens(cx, cy, radius);
-    }
-
-    function progressLens() {
-      const cx = 1562.5;
-      const cy = 518;
-      const radius = 295.5;
-      const clip = node("clipPath", {id: "tech-progress-lens-backdrop"}, definitions);
-      node("circle", {cx, cy, r: radius + 2}, clip);
-      const backdrop = node("g", {"clip-path": "url(#tech-progress-lens-backdrop)"}, svg);
-      node("circle", {cx, cy, r: radius + 2, fill: paper}, backdrop);
-      // Extend a clean column of the screenshot and its callout connector behind the lens.
-      const screenshot = node("svg", {
-        x: 1264, y: 459, width: 331, height: 357, viewBox: "1200 459 1 357", preserveAspectRatio: "none"
-      }, backdrop);
-      node("image", {href: source, width: 1920, height: 1080}, screenshot);
-      const connector = node("linearGradient", {
-        id: "tech-progress-lens-connector", gradientUnits: "userSpaceOnUse",
-        x1: 1214, y1: 859, x2: 1385, y2: 657
-      }, definitions);
-      node("stop", {offset: 0, "stop-color": "white", "stop-opacity": .12}, connector);
-      node("stop", {offset: 1, "stop-color": "white", "stop-opacity": .93}, connector);
-      node("path", {d: "M1275 459H1595V811L1214 859Z", fill: "url(#tech-progress-lens-connector)"}, backdrop);
-      const {artwork, entrance} = popLens(cx, cy, radius);
-      const bar = progress(artwork);
-      entrance.finished.then(() => {
-        svg.append(bar);
-        artwork.remove();
-        backdrop.remove();
-      }, () => {});
-    }
-
-    return {animations, reveal, revealGroup, send, downloadLens, progressLens};
+    return {animations, reveal, revealGroup, enterGroup, send, downloadLens, progressLens};
   }
 
   // These keys use the printed slide numbers. Slides without a sequence stay static.
   const sequences = {
     33({reveal}) {
       const boxes = [[198, 384, 490, 592], [790, 453, 937, 158], [790, 612, 937, 170], [790, 782, 937, 169]];
-      boxes.forEach((bounds, index) => reveal(bounds, 70 + index * 240, 650));
+      boxes.forEach((bounds, index) => reveal(bounds, 65 + index * 195, contentDuration, contentEase));
     },
     34({reveal, send}) {
       [[380, 678], [811, 1107], [1243, 1539]].forEach(([start, end], index) => send(start, 471, end, 510 + index * 570));
-      reveal([408, 849, 1075, 108], 2180, 520);
+      reveal([408, 849, 1075, 108], 2180, contentDuration, contentEase);
     },
-    36({revealGroup}) {
+    36({enterGroup}) {
       const groups = [[101, 360, 389, 591], [530, 360, 417, 591], [982, 360, 401, 591], [1428, 360, 388, 591]];
-      groups.forEach((bounds, index) => revealGroup(bounds, 80 + index * 270, "translateX(-12px)", 570));
+      groups.forEach((bounds, index) => enterGroup(bounds, 65 + index * 195));
     },
     38({reveal, downloadLens}) {
       downloadLens();
+      if (reducedMotion.matches) return;
       reveal([1016, 613, 126, 102], 760, 420);
       reveal([1230, 304, 563, 670], 1310, 590);
     },
     39({progressLens}) {
       progressLens();
     },
-    40({send}) {
-      [159, 598, 1037, 1476].forEach((start, index) => {
-        send(start, 636.5, start + 283, 160 + index * 280, {duration: 490, length: 66, width: 3});
-      });
-    },
-    41({revealGroup}) {
-      revealGroup([79, 321, 1761, 305], 240);
-      revealGroup([79, 667, 1761, 311], 900);
-    },
     42({revealGroup}) {
       // Include the incoming arrow in the same crop as the next column.
       const groups = [[155, 397, 511, 535], [670, 397, 544, 535], [1220, 397, 554, 535]];
-      groups.forEach((bounds, index) => revealGroup(bounds, 110 + index * 440, "translateY(16px)"));
+      groups.forEach((bounds, index) => revealGroup(bounds, 140 + index * 360, "translateX(-14px)", 640, settle));
     }
   };
+
+  function renderRecovery(overlay, source, step) {
+    const normal = [79, 321, 1761, 305];
+    const recovery = [79, 667, 1761, 311];
+    if (step === 0) rectangle(overlay, normal, {fill: paper});
+    const recoveryCover = step < 2 ? rectangle(overlay, recovery, {fill: paper}) : null;
+    if (step === 0 || reducedMotion.matches) return;
+
+    const {animations, revealGroup} = buildMotion(overlay, source);
+    if (step === 1) {
+      revealGroup([79, 321, 260, 65], 0);
+      revealGroup([79, 391, 525, 235], 80);
+      revealGroup([620, 391, 600, 235], 320);
+      revealGroup([1240, 391, 600, 235], 560);
+    } else {
+      revealGroup([79, 667, 260, 70], 0);
+      revealGroup([327, 763, 1264, 37], 80);
+      revealGroup([250, 804, 190, 66], 81);
+      revealGroup([870, 804, 180, 66], 321);
+      revealGroup([1440, 804, 270, 66], 561);
+      revealGroup([448, 902, 1030, 76], 1021);
+    }
+    Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+      if (recoveryCover) overlay.replaceChildren(recoveryCover);
+      else overlay.remove();
+    });
+  }
 
   function renderFocus() {
     focusOverlay?.getAnimations({subtree: true}).forEach(animation => animation.cancel());
     focusOverlay?.remove();
     focusOverlay = null;
-    if (!focusPage || !focusStep) return;
+    if (!focusPage) return;
+    const slide = focusPage.dataset.techMotion;
+    if (!focusStep && slide !== "41") return;
 
     const frame = focusPage.querySelector(".pdf-frame");
     focusOverlay = node("svg", {
       class: "tech-slide-motion tech-slide-focus", viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false"
     }, frame);
+    if (slide === "41") {
+      renderRecovery(focusOverlay, frame.querySelector(".pdf-original").src, focusStep);
+      return;
+    }
+    if (slide === "37" || slide === "40") {
+      if (reducedMotion.matches) {
+        focusOverlay.remove();
+        focusOverlay = null;
+        return;
+      }
+      const overlay = focusOverlay;
+      const source = frame.querySelector(".pdf-original").src;
+      const animation = slide === "37"
+        ? pulseCrop(overlay, source, ...researchRows[focusStep - 1], {
+          scale: 1.009, duration: 680, easing: "cubic-bezier(.45,0,.55,1)", peakAt: .5
+        })
+        : pulseCrop(overlay, source, sessionCards[focusStep - 1], paper, {scale: 1.06, lift: 8});
+      animation
+        .finished.then(() => overlay.remove(), () => {});
+      return;
+    }
     if (focusStep === 2) {
       const badge = [1017, 834, 330, 74];
       if (reducedMotion.matches) {
@@ -227,55 +314,64 @@
   window.sonaTechFocusStep = direction => {
     if (!focusPage || detail.hidden || !focusPage.classList.contains("current")) return false;
     const next = focusStep + direction;
-    if (next < 0 || next > 3) return false;
+    if (next < 0 || next > focusSteps[focusPage.dataset.techMotion]) return false;
     focusStep = next;
     renderFocus();
     return true;
   };
 
+  function syncProfile(current) {
+    const page = current?.dataset.techMotion === "35" && current.classList.contains("profile-expanded") ? current : null;
+    if (page === profilePage) return;
+    profileLens?.remove();
+    profilePage = page;
+    profileLens = page ? overlayFor(page.querySelector(".pdf-frame"), "tech-profile-lens", true) : null;
+    if (profileLens) collaborationLens(profileLens, 35);
+  }
+
   function sync() {
     const current = detail.hidden ? null :
       detail.querySelector("#essay.tech-section .pdf-page[data-tech-motion].current");
-    const nextFocusPage = current?.dataset.techMotion === "43" ? current : null;
+    syncProfile(current);
+    const nextFocusPage = focusSteps[current?.dataset.techMotion] ? current : null;
     if (nextFocusPage !== focusPage) {
       focusPage = nextFocusPage;
       focusStep = 0;
       renderFocus();
     }
-    const page = reducedMotion.matches ? null : current;
+    const persistentLens = ["38", "39"].includes(current?.dataset.techMotion);
+    const page = reducedMotion.matches && !persistentLens ? null : current;
     if (page === activePage) return;
 
     stopMotion();
     activePage = page;
     stopMotion = () => {};
-    if (!page || !sequences[page.dataset.techMotion]) return;
+    if (!page) return;
 
     const frame = page.querySelector(".pdf-frame");
     const source = frame.querySelector(".pdf-original");
     const number = page.dataset.techMotion;
-    const overlay = node("svg", {
-      class: "tech-slide-motion", viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false"
-    });
+    if (number !== "35" && !sequences[number]) return;
+    const overlay = overlayFor(null, "tech-entrance", persistentLens);
     let cancelled = false;
-    let motion;
+    let animations = [];
     stopMotion = () => {
       cancelled = true;
-      motion?.animations.forEach(animation => animation.cancel());
+      animations.forEach(animation => animation.cancel());
       overlay.remove();
     };
-    const ready = [source.decode()];
-    if (number === "38") {
-      const backdrop = new Image();
-      backdrop.src = downloadLensBackdrop;
-      ready.push(backdrop.decode());
-    }
-    Promise.all(ready).then(() => {
+    source.decode().then(() => {
       if (cancelled) return;
-      motion = buildMotion(overlay, source.src);
       frame.append(overlay);
-      sequences[number](motion);
-      if (number !== "39") {
-        Promise.allSettled(motion.animations.map(animation => animation.finished)).then(() => overlay.remove());
+      if (number === "35") {
+        animations = [pulseCrop(overlay, source.src, [1400, 369, 284, 91], paper, {scale: 1.12})];
+      } else {
+        const motion = buildMotion(overlay, source.src);
+        animations = motion.animations;
+        sequences[number](motion);
+      }
+      if (!persistentLens) {
+        Promise.allSettled(animations.map(animation => animation.finished)).then(() => overlay.remove());
       }
     }, () => {
       // The original slide remains visible if an animation image is unavailable.
@@ -286,6 +382,10 @@
     subtree: true, childList: true, attributes: true, attributeFilter: ["class", "hidden"]
   });
   reducedMotion.addEventListener("change", () => {
+    if (["38", "39"].includes(activePage?.dataset.techMotion)) {
+      stopMotion();
+      activePage = null;
+    }
     sync();
     renderFocus();
   });
