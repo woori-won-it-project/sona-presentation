@@ -805,7 +805,8 @@
       "decimals": 1,
       "color": "#111",
       "suffix": "%",
-      "background": "rgb(255,255,255)"
+      "background": "rgb(255,255,255)",
+      "fitWidth": true
     },
     {
       "type": "count",
@@ -820,7 +821,8 @@
       "decimals": 2,
       "color": "#111",
       "suffix": "%",
-      "background": "rgb(255,255,255)"
+      "background": "rgb(255,255,255)",
+      "fitWidth": true
     },
     {
       "type": "count",
@@ -835,7 +837,8 @@
       "decimals": 2,
       "color": "#111",
       "suffix": "%",
-      "background": "rgb(255,255,255)"
+      "background": "rgb(255,255,255)",
+      "fitWidth": true
     },
     {
       "type": "count",
@@ -850,7 +853,8 @@
       "decimals": 2,
       "color": "#111",
       "suffix": "%",
-      "background": "rgb(255,255,255)"
+      "background": "rgb(255,255,255)",
+      "fitWidth": true
     },
     {
       "type": "count",
@@ -1108,36 +1112,6 @@
       "size": 43,
       "decimals": 0,
       "color": "#415f7a",
-      "background": "rgb(247,225,162)"
-    },
-    {
-      "type": "count",
-      "box": [
-        1302,
-        734,
-        145,
-        44
-      ],
-      "value": 80.97,
-      "size": 43,
-      "decimals": 2,
-      "color": "#415f7a",
-      "suffix": "%",
-      "background": "rgb(247,225,162)"
-    },
-    {
-      "type": "count",
-      "box": [
-        1302,
-        790,
-        145,
-        44
-      ],
-      "value": 67.8,
-      "size": 43,
-      "decimals": 2,
-      "color": "#415f7a",
-      "suffix": "%",
       "background": "rgb(247,225,162)"
     },
     {
