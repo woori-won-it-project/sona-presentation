@@ -612,7 +612,6 @@
       "size": 56,
       "decimals": 0,
       "color": "#415f7a",
-      "from": 13,
       "prefix": "약 ",
       "suffix": "분",
       "background": "rgb(233,239,243)"
@@ -703,7 +702,6 @@
       "size": 56,
       "decimals": 0,
       "color": "#415f7a",
-      "from": 5,
       "prefix": "약 ",
       "suffix": "분",
       "background": "rgb(233,239,243)"
