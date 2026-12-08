@@ -6,7 +6,7 @@
         140,
         476,
         405,
-        100
+        118
       ],
       "value": 62937,
       "size": 94,
@@ -14,7 +14,8 @@
       "color": "#415f7a",
       "suffix": "건",
       "comma": true,
-      "background": "rgb(212,221,227)"
+      "background": "rgb(212,221,227)",
+      "textY": 81
     },
     {
       "type": "count",

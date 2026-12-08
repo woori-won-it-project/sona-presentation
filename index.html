@@ -1403,16 +1403,17 @@ body>header{justify-content:flex-end}
 @media(prefers-reduced-motion:reduce){#essay .pdf-icon-motion{display:none}}
 
 /* Small joint movements keep the portrait arches and slide text stationary. */
-#essay .pdf-character-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:3}
+#essay .pdf-character-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:3;visibility:hidden}
+#essay .pdf-page.characters-running .pdf-character-motion{visibility:visible}
 .pdf-greeting-head{transform-origin:150px 474px}
 .pdf-nodding-head{transform-origin:490px 326px}
 .pdf-reader-head{transform-origin:626px 700px}
 .pdf-reader-book{transform-origin:693px 810px}
 @media(prefers-reduced-motion:no-preference){
- .pdf-page.current .pdf-greeting-head{animation:character-greeting 5.4s ease-in-out 1.4s infinite}
- .pdf-page.current .pdf-nodding-head{animation:character-nod 4.8s ease-in-out 1.5s infinite}
- .pdf-page.current .pdf-reader-head{animation:character-reading 5.6s ease-in-out 1.9s infinite}
- .pdf-page.current .pdf-reader-book{animation:character-book-adjust 5.6s ease-in-out 1.9s infinite}
+ .pdf-page.characters-running .pdf-greeting-head{animation:character-greeting 5.4s ease-in-out 0s infinite}
+ .pdf-page.characters-running .pdf-nodding-head{animation:character-nod 4.8s ease-in-out .1s infinite}
+ .pdf-page.characters-running .pdf-reader-head{animation:character-reading 5.6s ease-in-out .5s infinite}
+ .pdf-page.characters-running .pdf-reader-book{animation:character-book-adjust 5.6s ease-in-out .5s infinite}
  @keyframes character-greeting{0%,55%,100%{transform:none}15%{transform:rotate(2deg) translateY(2px)}28%{transform:rotate(-1deg)}40%{transform:none}}
  @keyframes character-nod{0%,48%,100%{transform:none}16%,34%{transform:translateY(3px) rotate(1.5deg) scaleY(.98)}25%,43%{transform:none}}
  @keyframes character-reading{0%,60%,100%{transform:none}18%{transform:rotate(2.5deg) translateY(3px)}30%{transform:rotate(1deg) translateY(1px)}42%{transform:rotate(2.5deg) translateY(3px)}54%{transform:none}}
@@ -1446,9 +1447,49 @@ body>header{justify-content:flex-end}
 
 /* Keep deployment seconds at zero while the incoming slide settles. */
 @media(prefers-reduced-motion:no-preference){#essay .pdf-page:is([data-pdf-page="54"],[data-pdf-page="69"]) .pdf-data-motion{display:block}}
+/* A quiet exhibition title gives way to the room on the camera timeline. */
+#exhibition-intro{display:none;position:fixed;inset:0;z-index:4;pointer-events:none;color:#29465d;opacity:var(--intro-visibility,1);background:#f5f3ed}
+.opening #exhibition-intro{display:block}
+.exhibition-heading{position:absolute;left:6vw;right:6vw;top:48%;transform:translateY(-50%);text-align:center}
+.exhibition-kicker{font-size:clamp(10px,.8vw,13px);letter-spacing:.3em;font-weight:500}
+.exhibition-heading::before{content:"";display:block;width:clamp(120px,12vw,172px);aspect-ratio:1;margin:0 auto 24px;background:url('assets/sona-intro-logo.png') center 52%/150% auto no-repeat}
+#exhibition-intro h1{font-size:clamp(31px,3.7vw,60px);font-weight:400;letter-spacing:-.05em;line-height:1.25;margin:.5em auto .4em;max-width:1000px;text-wrap:balance}
+#exhibition-intro p{color:#67716f;font-size:clamp(12px,1vw,16px);font-weight:400;letter-spacing:.02em;margin:0;line-height:1.8}
+.exhibition-index{position:absolute;left:4vw;right:4vw;bottom:5vh;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #29465d30;padding-top:18px;font-size:clamp(10px,.75vw,12px);letter-spacing:.12em;color:#67716f}
+.exhibition-index strong{font-size:14px;font-weight:500;letter-spacing:.16em;color:#29465d}
+.opening #skip{z-index:5;background:#f5f3ede6;border:1px solid #29465d50;border-radius:0;color:#29465d;font-size:12px;padding:10px 16px}
+.gallery-wordmark{font-size:15px;font-weight:600;letter-spacing:.16em;color:#29465d;white-space:nowrap}
+body:not(.reading)>header{display:none;inset:0 0 auto;padding:18px 4vw;min-height:68px;justify-content:space-between;background:#f5f3edf2;border-bottom:1px solid #29465d20;color:#29465d}
+body:not(.reading)>header nav{background:transparent;color:inherit;padding:0;border-radius:0;gap:clamp(4px,1.3vw,22px)}
+body:not(.reading)>header nav button{padding:7px 0;border-radius:0;font-size:clamp(11px,.9vw,14px);font-weight:400;border-bottom:1px solid transparent}
+body:not(.reading)>header nav button:hover{background:transparent;border-color:currentColor}
+body.reading .gallery-wordmark{display:none}
+body:not(.reading)>footer{left:4vw;right:4vw;bottom:4vh}
+body:not(.reading) #caption{padding:0 0 0 18px;border-left:1px solid #f5f3ed70;border-radius:0;background:transparent;color:#f5f3ed;text-shadow:none}
+body:not(.reading) #caption:hover{background:transparent}
+body:not(.reading) #caption-progress{font-size:11px;letter-spacing:.16em;font-weight:400;color:#f5f3edb0}
+body:not(.reading) #caption-title{font-size:clamp(18px,1.7vw,28px);font-weight:400}
+body:not(.reading) .caption-arrow{font-size:16px;font-weight:400}
+@media(max-width:600px){body:not(.reading)>header{padding:14px 4vw;min-height:60px}.gallery-wordmark{font-size:12px}body:not(.reading)>header nav{gap:10px}body:not(.reading)>header nav button{font-size:10px}.exhibition-heading{top:45%}.exhibition-heading::before{margin-bottom:24px}.exhibition-index{font-size:9px;letter-spacing:0}.exhibition-index strong{font-size:12px}#exhibition-intro p{max-width:28em;margin:auto}}
+@media(prefers-reduced-motion:reduce){#exhibition-intro{display:none!important}}
+
+
+/* Compact the detail return controls and page navigation. */
+body.reading>header nav{font-size:clamp(10px,.75vw,12px);padding:.12em;gap:0}
+body.reading>header nav button{padding:.3em .5em}
+#essay .problem-nav{font-size:clamp(10px,.75vw,12px);padding:.12em .2em;gap:.15em}
+#essay .problem-nav button{padding:.3em .5em}
+#essay .problem-counter{min-width:2.8em}
+
+
+/* Hide detail controls while the document is in fullscreen presentation mode. */
+:fullscreen body.reading>header,:fullscreen #essay .problem-nav{display:none!important}
+
 </style><body class="opening">
+<div id="exhibition-intro" aria-hidden="true"><div class="exhibition-heading"><div class="exhibition-kicker">SONA EXHIBITION</div><h1>AI 페르소나 기반 보험 분쟁 예방 서비스</h1><p>한문서, 81개의 시선</p></div><div class="exhibition-index"><strong>SONA</strong><span>8개의 이야기 · 하나의 전시</span></div></div>
+
 <canvas id="room" aria-label="SONA 전시 공간"></canvas>
-<button id="skip">건너뛰기　→</button><header>
+<button id="skip">건너뛰기　→</button><header><span class="gallery-wordmark">SONA</span>
 <nav><button id="replay" title="오프닝 다시 보기" aria-label="오프닝 다시 보기">↻</button><button id="quick">팀 소개 보기</button><button id="tour">전체 발표</button><button id="menu">작품 목록</button><button id="return" hidden>← 작품으로</button><button id="edit" hidden>편집</button><button id="save" hidden>저장</button><button id="full" aria-label="전체 화면">⛶</button></nav></header>
 <button id="inspect" hidden></button>
 <div id="detail" tabindex="-1" hidden><div class="spread"><div class="mount"><img id="flat" alt=""></div><article></article></div><div class="related"><h2>이어서 볼 작품</h2><div></div></div></div>
@@ -1523,7 +1564,7 @@ body>header{justify-content:flex-end}
 <section class="leaf problem-page pdf-page" data-pdf-page="68" aria-label="PDF 68페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-068.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:7.685185185185185%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-068.png" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:7.685185185185185%;width:100%;height:5.277777777777778%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-068.png" alt="" style="width:100%;height:1894.7368421052631%;left:0%;top:-145.61403508771932%"></div><div class="pdf-piece" style="left:0%;top:12.962962962962962%;width:100%;height:11.38888888888889%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-068.png" alt="" style="width:100%;height:878.0487804878048%;left:0%;top:-113.8211382113821%"></div><div class="pdf-piece" style="left:0%;top:24.35185185185185%;width:50.10416666666667%;height:13.518518518518519%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-068.png" alt="" style="width:199.58419958419955%;height:739.7260273972603%;left:0%;top:-180.13698630136986%"></div><div class="pdf-piece" style="left:50.10416666666667%;top:24.35185185185185%;width:49.895833333333336%;height:15.37037037037037%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-068.png" alt="" style="width:200.41753653444675%;height:650.6024096385543%;left:-100.41753653444675%;top:-158.43373493975903%"></div><div class="pdf-piece" style="left:0%;top:37.870370370370374%;width:50.10416666666667%;height:7.87037037037037%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-068.png" alt="" style="width:199.58419958419955%;height:1270.5882352941176%;left:0%;top:-481.17647058823536%"></div><div class="pdf-piece" style="left:0%;top:45.74074074074074%;width:54.63541666666667%;height:37.407407407407405%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-068.png" alt="" style="width:183.03145853193516%;height:267.3267326732674%;left:0%;top:-122.27722772277228%"></div><div class="pdf-piece" style="left:50.10416666666667%;top:39.72222222222222%;width:49.895833333333336%;height:6.018518518518518%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-068.png" alt="" style="width:200.41753653444675%;height:1661.5384615384617%;left:-100.41753653444675%;top:-660%"></div><div class="pdf-piece" style="left:54.63541666666667%;top:45.74074074074074%;width:45.364583333333336%;height:31.851851851851855%;--pdf-delay:520ms"><img loading="lazy" src="assets/slides/page-068.png" alt="" style="width:220.43628013777266%;height:313.953488372093%;left:-120.43628013777268%;top:-143.60465116279067%"></div><div class="pdf-piece" style="left:0%;top:83.14814814814815%;width:54.63541666666667%;height:16.85185185185185%;--pdf-delay:585ms"><img loading="lazy" src="assets/slides/page-068.png" alt="" style="width:183.03145853193516%;height:593.4065934065934%;left:0%;top:-493.4065934065934%"></div><div class="pdf-piece" style="left:54.63541666666667%;top:77.5925925925926%;width:45.364583333333336%;height:22.407407407407405%;--pdf-delay:650ms"><img loading="lazy" src="assets/slides/page-068.png" alt="" style="width:220.43628013777266%;height:446.28099173553727%;left:-120.43628013777268%;top:-346.28099173553727%"></div></div></div></section>
 <section class="leaf problem-page pdf-page" data-pdf-page="69" aria-label="PDF 69페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-069.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:11.481481481481481%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-069.png" alt="" style="width:100%;height:870.9677419354839%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:11.481481481481481%;width:100%;height:9.25925925925926%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-069.png" alt="" style="width:100%;height:1080%;left:0%;top:-124%"></div><div class="pdf-piece" style="left:0%;top:20.74074074074074%;width:49.6875%;height:79.25925925925927%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-069.png" alt="" style="width:201.25786163522014%;height:126.16822429906541%;left:0%;top:-26.168224299065418%"></div><div class="pdf-piece" style="left:49.6875%;top:20.74074074074074%;width:50.31250000000001%;height:32.96296296296296%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-069.png" alt="" style="width:198.75776397515526%;height:303.37078651685397%;left:-98.75776397515527%;top:-62.92134831460674%"></div><div class="pdf-piece" style="left:49.6875%;top:53.70370370370371%;width:50.31250000000001%;height:35.18518518518518%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-069.png" alt="" style="width:198.75776397515526%;height:284.2105263157895%;left:-98.75776397515527%;top:-152.63157894736844%"></div><div class="pdf-piece" style="left:49.6875%;top:88.88888888888889%;width:50.31250000000001%;height:11.11111111111111%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-069.png" alt="" style="width:198.75776397515526%;height:900%;left:-98.75776397515527%;top:-800%"></div></div></div></section><nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template>
 
-<template id="collab-section-content"><section class="leaf problem-page pdf-page" data-pdf-page="70" aria-label="PDF 70페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-070.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:100%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-070.png" alt="" style="width:100%;height:100%;left:0%;top:0%"></div></div></div></section>
+<template id="collab-section-content">
 <section class="leaf problem-page pdf-page" data-pdf-page="71" aria-label="PDF 71페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-071.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:7.685185185185185%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:7.685185185185185%;width:100%;height:4.351851851851852%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:100%;height:2297.872340425532%;left:0%;top:-176.59574468085106%"></div><div class="pdf-piece" style="left:0%;top:12.037037037037036%;width:100%;height:16.38888888888889%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:100%;height:610.1694915254237%;left:0%;top:-73.4463276836158%"></div><div class="pdf-piece" style="left:0%;top:28.425925925925927%;width:32.708333333333336%;height:18.98148148148148%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:305.7324840764331%;height:526.829268292683%;left:0%;top:-149.75609756097563%"></div><div class="pdf-piece" style="left:32.708333333333336%;top:28.425925925925927%;width:32.96875%;height:28.703703703703702%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:303.3175355450237%;height:348.38709677419354%;left:-99.21011058451818%;top:-99.03225806451614%"></div><div class="pdf-piece" style="left:65.67708333333333%;top:28.425925925925927%;width:34.322916666666664%;height:28.703703703703702%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:291.350531107739%;height:348.38709677419354%;left:-191.35053110773902%;top:-99.03225806451614%"></div><div class="pdf-piece" style="left:0%;top:47.40740740740741%;width:32.708333333333336%;height:9.722222222222223%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:305.7324840764331%;height:1028.5714285714284%;left:0%;top:-487.6190476190476%"></div><div class="pdf-piece" style="left:0%;top:57.12962962962963%;width:63.28125%;height:27.870370370370374%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:158.02469135802468%;height:358.8039867109634%;left:0%;top:-204.9833887043189%"></div><div class="pdf-piece" style="left:63.28125%;top:57.12962962962963%;width:36.71875%;height:27.870370370370374%;--pdf-delay:520ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:272.3404255319149%;height:358.8039867109634%;left:-172.3404255319149%;top:-204.9833887043189%"></div><div class="pdf-piece" style="left:0%;top:85%;width:100%;height:15%;--pdf-delay:585ms"><img loading="lazy" src="assets/slides/page-071.png" alt="" style="width:100%;height:666.6666666666666%;left:0%;top:-566.6666666666667%"></div></div></div></section>
 <section class="leaf problem-page pdf-page" data-pdf-page="72" aria-label="PDF 72페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-072.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:7.685185185185185%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:7.685185185185185%;width:100%;height:4.722222222222222%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:100%;height:2117.6470588235293%;left:0%;top:-162.7450980392157%"></div><div class="pdf-piece" style="left:0%;top:12.407407407407407%;width:100%;height:12.314814814814815%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:100%;height:812.0300751879699%;left:0%;top:-100.75187969924811%"></div><div class="pdf-piece" style="left:0%;top:24.72222222222222%;width:18.125%;height:75.27777777777777%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:551.7241379310345%;height:132.84132841328415%;left:0%;top:-32.84132841328413%"></div><div class="pdf-piece" style="left:18.125%;top:24.72222222222222%;width:9.53125%;height:48.333333333333336%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:1049.1803278688524%;height:206.8965517241379%;left:-190.1639344262295%;top:-51.14942528735632%"></div><div class="pdf-piece" style="left:27.65625%;top:24.72222222222222%;width:34.11458333333333%;height:75.27777777777777%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:293.12977099236645%;height:132.84132841328415%;left:-81.06870229007635%;top:-32.84132841328413%"></div><div class="pdf-piece" style="left:61.77083333333333%;top:24.72222222222222%;width:28.020833333333332%;height:75.27777777777777%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:356.8773234200744%;height:132.84132841328415%;left:-220.4460966542751%;top:-32.84132841328413%"></div><div class="pdf-piece" style="left:89.79166666666667%;top:24.72222222222222%;width:10.208333333333334%;height:75.27777777777777%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:979.5918367346939%;height:132.84132841328415%;left:-879.5918367346939%;top:-32.84132841328413%"></div><div class="pdf-piece" style="left:18.125%;top:73.05555555555556%;width:9.53125%;height:26.944444444444443%;--pdf-delay:520ms"><img loading="lazy" src="assets/slides/page-072.png" alt="" style="width:1049.1803278688524%;height:371.13402061855675%;left:-190.1639344262295%;top:-271.1340206185567%"></div></div></div></section>
 <section class="leaf problem-page pdf-page" data-pdf-page="73" aria-label="PDF 73페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-073.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:7.685185185185185%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:7.685185185185185%;width:100%;height:4.907407407407407%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:100%;height:2037.7358490566037%;left:0%;top:-156.60377358490564%"></div><div class="pdf-piece" style="left:0%;top:12.592592592592592%;width:100%;height:10.277777777777777%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:100%;height:972.972972972973%;left:0%;top:-122.52252252252251%"></div><div class="pdf-piece" style="left:0%;top:22.87037037037037%;width:100%;height:77.12962962962962%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-073.png" alt="" style="width:100%;height:129.65186074429775%;left:0%;top:-29.651860744297725%"></div></div></div></section>
@@ -1531,7 +1572,7 @@ body>header{justify-content:flex-end}
 <section class="leaf problem-page pdf-page" data-pdf-page="75" aria-label="PDF 75페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-075.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:11.574074074074074%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:100%;height:864%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:11.574074074074074%;width:100%;height:11.481481481481481%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:100%;height:870.9677419354839%;left:0%;top:-100.80645161290323%"></div><div class="pdf-piece" style="left:0%;top:23.055555555555557%;width:45.364583333333336%;height:15.74074074074074%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:220.43628013777266%;height:635.2941176470588%;left:0%;top:-146.47058823529414%"></div><div class="pdf-piece" style="left:45.364583333333336%;top:23.055555555555557%;width:9.479166666666666%;height:63.05555555555556%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:1054.945054945055%;height:158.59030837004406%;left:-478.57142857142867%;top:-36.56387665198238%"></div><div class="pdf-piece" style="left:54.84375%;top:23.055555555555557%;width:45.15625%;height:63.05555555555556%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:221.45328719723184%;height:158.59030837004406%;left:-121.45328719723183%;top:-36.56387665198238%"></div><div class="pdf-piece" style="left:0%;top:38.7962962962963%;width:45.364583333333336%;height:47.31481481481482%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:220.43628013777266%;height:211.35029354207435%;left:0%;top:-81.99608610567515%"></div><div class="pdf-piece" style="left:0%;top:86.11111111111111%;width:100%;height:13.88888888888889%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-075.png" alt="" style="width:100%;height:720%;left:0%;top:-620%"></div></div></div></section>
 <section class="leaf problem-page pdf-page" data-pdf-page="76" aria-label="PDF 76페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-076.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:11.574074074074074%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:100%;height:864%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:11.574074074074074%;width:100%;height:8.88888888888889%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:100%;height:1125%;left:0%;top:-130.20833333333331%"></div><div class="pdf-piece" style="left:0%;top:20.462962962962962%;width:100%;height:7.962962962962964%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:100%;height:1255.813953488372%;left:0%;top:-256.97674418604646%"></div><div class="pdf-piece" style="left:0%;top:28.425925925925927%;width:39.947916666666664%;height:22.87037037037037%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:250.3259452411995%;height:437.246963562753%;left:0%;top:-124.29149797570851%"></div><div class="pdf-piece" style="left:39.947916666666664%;top:28.425925925925927%;width:60.05208333333333%;height:22.87037037037037%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:166.52211621856029%;height:437.246963562753%;left:-66.52211621856029%;top:-124.29149797570851%"></div><div class="pdf-piece" style="left:0%;top:51.2962962962963%;width:34.583333333333336%;height:28.61111111111111%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:289.15662650602405%;height:349.5145631067961%;left:0%;top:-179.28802588996763%"></div><div class="pdf-piece" style="left:34.583333333333336%;top:51.2962962962963%;width:65.41666666666667%;height:28.61111111111111%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:152.86624203821654%;height:349.5145631067961%;left:-52.86624203821656%;top:-179.28802588996763%"></div><div class="pdf-piece" style="left:0%;top:79.9074074074074%;width:100%;height:10.833333333333334%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:100%;height:923.076923076923%;left:0%;top:-737.6068376068375%"></div><div class="pdf-piece" style="left:0%;top:90.74074074074075%;width:100%;height:9.25925925925926%;--pdf-delay:520ms"><img loading="lazy" src="assets/slides/page-076.png" alt="" style="width:100%;height:1080%;left:0%;top:-980.0000000000001%"></div></div></div></section><nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template>
 
-<template id="finale-section-content"><section class="leaf problem-page pdf-page" data-pdf-page="77" aria-label="PDF 77페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-077.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:100%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-077.png" alt="" style="width:100%;height:100%;left:0%;top:0%"></div></div></div></section>
+<template id="finale-section-content">
 <section class="leaf problem-page pdf-page" data-pdf-page="78" aria-label="PDF 78페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-078.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:7.685185185185185%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-078.png" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:7.685185185185185%;width:100%;height:4.722222222222222%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-078.png" alt="" style="width:100%;height:2117.6470588235293%;left:0%;top:-162.7450980392157%"></div><div class="pdf-piece" style="left:0%;top:12.407407407407407%;width:100%;height:11.203703703703702%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-078.png" alt="" style="width:100%;height:892.5619834710745%;left:0%;top:-110.74380165289257%"></div><div class="pdf-piece" style="left:0%;top:23.61111111111111%;width:30.677083333333332%;height:52.87037037037037%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-078.png" alt="" style="width:325.9762308998302%;height:189.14185639229424%;left:0%;top:-44.65849387040281%"></div><div class="pdf-piece" style="left:30.677083333333332%;top:23.61111111111111%;width:69.32291666666667%;height:52.87037037037037%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-078.png" alt="" style="width:144.25244177310293%;height:189.14185639229424%;left:-44.25244177310292%;top:-44.65849387040281%"></div><div class="pdf-piece" style="left:0%;top:76.48148148148148%;width:100%;height:5.462962962962963%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-078.png" alt="" style="width:100%;height:1830.5084745762713%;left:0%;top:-1400%"></div><div class="pdf-piece" style="left:0%;top:81.94444444444444%;width:100%;height:5.555555555555555%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-078.png" alt="" style="width:100%;height:1800%;left:0%;top:-1475%"></div><div class="pdf-piece" style="left:0%;top:87.5%;width:100%;height:12.5%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-078.png" alt="" style="width:100%;height:800%;left:0%;top:-700%"></div></div></div></section>
 <section class="leaf problem-page pdf-page" data-pdf-page="79" aria-label="PDF 79페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-079.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:11.481481481481481%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:100%;height:870.9677419354839%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:11.481481481481481%;width:100%;height:9.166666666666666%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:100%;height:1090.909090909091%;left:0%;top:-125.25252525252526%"></div><div class="pdf-piece" style="left:0%;top:20.64814814814815%;width:100%;height:6.666666666666667%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:100%;height:1500%;left:0%;top:-309.72222222222223%"></div><div class="pdf-piece" style="left:0%;top:27.314814814814813%;width:35.67708333333333%;height:58.611111111111114%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:280.29197080291976%;height:170.61611374407582%;left:0%;top:-46.603475513428116%"></div><div class="pdf-piece" style="left:35.67708333333333%;top:27.314814814814813%;width:29.531249999999996%;height:58.611111111111114%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:338.6243386243387%;height:170.61611374407582%;left:-120.81128747795414%;top:-46.603475513428116%"></div><div class="pdf-piece" style="left:65.20833333333333%;top:27.314814814814813%;width:34.791666666666664%;height:20.833333333333336%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:287.4251497005988%;height:479.99999999999994%;left:-187.4251497005988%;top:-131.1111111111111%"></div><div class="pdf-piece" style="left:65.20833333333333%;top:48.148148148148145%;width:34.791666666666664%;height:37.77777777777778%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:287.4251497005988%;height:264.70588235294116%;left:-187.4251497005988%;top:-127.45098039215685%"></div><div class="pdf-piece" style="left:0%;top:85.92592592592592%;width:100%;height:14.074074074074074%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-079.png" alt="" style="width:100%;height:710.5263157894736%;left:0%;top:-610.5263157894736%"></div></div></div></section>
 <section class="leaf problem-page pdf-page" data-pdf-page="80" aria-label="PDF 80페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-080.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:7.685185185185185%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:7.685185185185185%;width:100%;height:4.444444444444445%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:100%;height:2250%;left:0%;top:-172.91666666666666%"></div><div class="pdf-piece" style="left:0%;top:12.12962962962963%;width:100%;height:11.851851851851853%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:100%;height:843.7499999999999%;left:0%;top:-102.34375%"></div><div class="pdf-piece" style="left:0%;top:23.98148148148148%;width:50%;height:33.14814814814815%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:200%;height:301.67597765363126%;left:0%;top:-72.34636871508378%"></div><div class="pdf-piece" style="left:50%;top:23.98148148148148%;width:50%;height:33.14814814814815%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:200%;height:301.67597765363126%;left:-100%;top:-72.34636871508378%"></div><div class="pdf-piece" style="left:0%;top:57.12962962962963%;width:47.91666666666667%;height:32.407407407407405%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:208.69565217391303%;height:308.5714285714286%;left:0%;top:-176.2857142857143%"></div><div class="pdf-piece" style="left:47.91666666666667%;top:57.12962962962963%;width:52.083333333333336%;height:32.407407407407405%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:192%;height:308.5714285714286%;left:-92%;top:-176.2857142857143%"></div><div class="pdf-piece" style="left:0%;top:89.53703703703704%;width:100%;height:10.462962962962962%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-080.png" alt="" style="width:100%;height:955.7522123893806%;left:0%;top:-855.7522123893806%"></div></div></div></section>
@@ -5899,7 +5940,7 @@ function exhibitionLabel(work) {
   return material;
 }
 
-var Jh=[],Wn=!1,sr=null,Wg=7200;
+var Jh=[],Wn=!1,sr=null,Wg=10200;
 let galleryReady = false, startTourWhenReady = false;
 function Ui(){Wn=!1,document.body.classList.remove("opening"),qn()}function $h(){we&&(ro(),pn=Xn=Te=En=0,sr=null,Wn=!0,document.body.classList.add("opening"),qn())}at("#skip").onclick=Ui;at("#replay").onclick=$h;addEventListener("keydown", event => {
   if (!document.body.classList.contains("opening") ||
@@ -5921,13 +5962,73 @@ function Ui(){Wn=!1,document.body.classList.remove("opening"),qn()}function $h()
   }
 }, true);
 
+/* Baked wall lighting works with the existing unlit gallery materials. */
+function buildGalleryWall(){
+ const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;
+ const ctx=canvas.getContext('2d');
+ const ambient=ctx.createLinearGradient(0,0,0,512);
+ ambient.addColorStop(0,'#bfb4a0');ambient.addColorStop(.4,'#cec3af');ambient.addColorStop(1,'#b9ac96');
+ ctx.fillStyle=ambient;ctx.fillRect(0,0,512,512);
+ // A tall, soft pool of light above each artwork, without a hard beam edge.
+ ctx.save();ctx.translate(256,128);ctx.scale(1.08,1.55);
+ const spot=ctx.createRadialGradient(0,-28,8,0,22,220);
+ spot.addColorStop(0,'#fffffa');spot.addColorStop(.2,'#fffef7');
+ spot.addColorStop(.5,'#fff9e7ce');spot.addColorStop(.78,'#fff7e34d');spot.addColorStop(1,'#fff7e300');
+ ctx.fillStyle=spot;ctx.fillRect(-360,-300,720,650);ctx.restore();
+ // Fine, deterministic plaster grain; no image download or moving noise.
+ let seed=1847;
+ for(let i=0;i<16000;i++){
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;const x=(seed>>>16)&511;
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;const y=(seed>>>16)&511;
+  ctx.fillStyle=i%2?'#ffffff0a':'#685b4807';ctx.fillRect(x,y,1,1);
+ }
+ // The lower edge reads as a recessed warm strip, with a gradual upward spill.
+ const cove=ctx.createLinearGradient(0,474,0,512);
+ cove.addColorStop(0,'#ffe6b000');cove.addColorStop(.55,'#ffe6b05c');
+ cove.addColorStop(.85,'#ffe5aadb');cove.addColorStop(1,'#fff9e8');
+ ctx.fillStyle=cove;ctx.fillRect(0,474,512,38);
+ ctx.fillStyle='#fff6df';ctx.fillRect(0,509,512,2);
+ ctx.fillStyle='#b2a58b';ctx.fillRect(0,511,512,1);
+ return canvas;
+}
+
+/* The mirrored artwork fades and blurs into the polished floor. */
+function buildGalleryReflection(artwork){
+ const canvas=document.createElement('canvas');canvas.width=384;canvas.height=432;
+ const ctx=canvas.getContext('2d');
+ ctx.filter='blur(5px)';ctx.drawImage(artwork,0,0,384,432);ctx.filter='none';
+ const fade=ctx.createLinearGradient(0,0,0,432);
+ fade.addColorStop(0,'#ffffff00');fade.addColorStop(.35,'#ffffff26');
+ fade.addColorStop(.7,'#ffffff9c');fade.addColorStop(1,'#ffffffd9');
+ ctx.globalCompositeOperation='destination-in';ctx.fillStyle=fade;ctx.fillRect(0,0,384,432);
+ return canvas;
+}
+
+/* A recessed ceiling light: luminous glazing, fine mullions and a rounded rim. */
+function buildGallerySkylight(){
+ const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=1024;
+ const ctx=canvas.getContext('2d');
+ const halo=ctx.createRadialGradient(512,512,412,512,512,508);
+ halo.addColorStop(0,'#fff8eabc');halo.addColorStop(.55,'#fff8ea52');halo.addColorStop(1,'#fff8ea00');
+ ctx.fillStyle=halo;ctx.fillRect(0,0,1024,1024);
+ const rim=ctx.createRadialGradient(500,500,364,512,512,458);
+ rim.addColorStop(0,'#ffffff');rim.addColorStop(.27,'#f8f7f1');rim.addColorStop(.65,'#dddcd5');rim.addColorStop(1,'#efeee7');
+ ctx.fillStyle=rim;ctx.beginPath();ctx.arc(512,512,458,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#ffffffb0';ctx.lineWidth=3;ctx.beginPath();ctx.arc(512,512,453,0,Math.PI*2);ctx.stroke();
+ ctx.save();ctx.beginPath();ctx.arc(512,512,370,0,Math.PI*2);ctx.clip();
+ const glass=ctx.createRadialGradient(470,460,24,512,512,400);
+ glass.addColorStop(0,'#ffffff');glass.addColorStop(.7,'#f2f7fa');glass.addColorStop(1,'#d9e3e9');
+ ctx.fillStyle=glass;ctx.fillRect(130,130,764,764);
+ ctx.strokeStyle='#8b99a24d';ctx.lineWidth=2;
+ for(let p=152;p<900;p+=72){ctx.beginPath();ctx.moveTo(p,130);ctx.lineTo(p,894);ctx.stroke();ctx.beginPath();ctx.moveTo(130,p);ctx.lineTo(894,p);ctx.stroke()}
+ ctx.restore();
+ ctx.strokeStyle='#8b98a559';ctx.lineWidth=3;ctx.beginPath();ctx.arc(512,512,370,0,Math.PI*2);ctx.stroke();
+ ctx.strokeStyle='#ffffffa0';ctx.lineWidth=10;ctx.beginPath();ctx.arc(512,512,382,0,Math.PI*2);ctx.stroke();
+ return canvas;
+}
+
 function Xg(brandImage) {
-  const wall = fs(Ii(512, 512, ctx => {
-    ctx.fillStyle = "#F7F6EE";
-    ctx.fillRect(0, 0, 512, 512);
-    ctx.fillStyle = "#E8D9C6";
-    ctx.fillRect(0, 501, 512, 11);
-  }));
+  const wall = fs(buildGalleryWall());
   const innerWall = wall.clone();
   innerWall.transparent = true;
   const brand = fs(Ii(1200, 1320, ctx => {
@@ -5985,8 +6086,14 @@ function Xg(brandImage) {
   const bevel = new On({color: 0xe8d9c6, side: Ze});
   const frameGeometry = new si(2.46, 2.76, .11);
 
-  const spotlight = new On({color: 0xffefd5});
-  const spotlightGeometry = new Gs(.09, .09, .015, 24);
+  // Slim black ceiling track and white adjustable spotlight housings.
+  const trackMaterial = new On({color: 0x242522});
+  const housingMaterial = new On({color: 0xf0efe8});
+  const lensMaterial = new On({color: 0xfff3d4, fog: false});
+  const trackGeometry = new si(2 * 21.4 * Math.tan(eo / 2) + .01, .045, .055);
+  const stemGeometry = new Gs(.019, .019, .13, 12);
+  const housingGeometry = new Gs(.072, .08, .26, 24);
+  const lensGeometry = new Gs(.064, .064, .007, 24);
   const plaqueHitArea = new On({colorWrite: false, depthWrite: false, side: Ze});
 
   for (let bay = -5; bay < galleryOrder.length + 8; bay++) {
@@ -5994,8 +6101,21 @@ function Xg(brandImage) {
     for (const radius of [Ci, 18.25]) {
       ir(2 * radius * Math.tan(eo / 2) + .008, Qa, radius === Ci ? wall : innerWall, radius, angle, Qa / 2);
     }
-    const fixture = new ke(spotlightGeometry, spotlight);
-    fixture.position.copy(rr(21.4, angle, Qa - .02));
+    const track = new ke(trackGeometry, trackMaterial);
+    track.rotation.y = angle - Math.PI / 2;
+    track.position.copy(rr(21.4, angle, Qa - .035));
+    Pi.add(track);
+    const stem = new ke(stemGeometry, housingMaterial);
+    stem.position.copy(rr(21.4, angle, Qa - .12));
+    Pi.add(stem);
+    const fixture = new ke(housingGeometry, housingMaterial);
+    fixture.rotation.order = 'YXZ';
+    fixture.rotation.y = angle;
+    fixture.rotation.z = .65;
+    fixture.position.copy(rr(21.4, angle, Qa - .28));
+    const lens = new ke(lensGeometry, lensMaterial);
+    lens.position.y = -.132;
+    fixture.add(lens);
     Pi.add(fixture);
     const work = galleryOrder[bay];
     if (work === undefined) continue;
@@ -6007,6 +6127,17 @@ function Xg(brandImage) {
     Pi.add(mount);
     ir(2.43, 2.73, bevel, Ci - .122, angle, Pl);
     const poster = ir(2.4, 2.7, fs(to[work]), Ci - .124, angle, Pl);
+    const reflectionMaterial = fs(buildGalleryReflection(to[work]));
+    reflectionMaterial.transparent = true;
+    reflectionMaterial.depthWrite = false;
+    reflectionMaterial.fog = false;
+    reflectionMaterial.side = Ze;
+    const reflection = poster.clone();
+    reflection.material = reflectionMaterial;
+    reflection.position.y = -Pl;
+    reflection.scale.y = -1;
+    reflection.renderOrder = 1;
+    Pi.add(reflection);
     const plaque = ir(.79, .36, plaqueHitArea, Ci - .03, angle, 1.24, -1.82);
     ir(1.12, 1.12 * 350 / 768, exhibitionLabel(work), Ci - .034, angle, 1.19, 1.87);
     Zh[work] = poster;
@@ -6016,16 +6147,28 @@ function Xg(brandImage) {
     }
   }
 
-  const floor = new On({color: 0x657784, side: Ze});
-  const ceiling = new On({color: 0x29465d, side: Ze});
+  const skylightMaterial = fs(buildGallerySkylight());
+  skylightMaterial.transparent = true;
+  skylightMaterial.depthWrite = false;
+  skylightMaterial.fog = false;
+  skylightMaterial.side = Ze;
+  const skylight = new ke(new ri(10.88, 7.31), skylightMaterial);
+  skylight.rotation.x = -Math.PI / 2;
+  skylight.rotation.z = .48 - Math.PI / 2;
+  skylight.position.copy(rr(16, .48, Qa - .025));
+  Pi.add(skylight);
+
+  const floor = new On({color: 0x575955, side: Ze, fog: false, transparent: true, opacity: .80, depthWrite: false});
+  const ceiling = new On({color: 0x29465d, side: Ze, fog: false});
   for (const [height, material] of [[0, floor], [Qa, ceiling]]) {
     const surface = new ke(new ri(110, 110), material);
     surface.rotation.x = -Math.PI / 2;
     surface.position.y = height;
+    if (height === 0) surface.renderOrder = 2;
     Pi.add(surface);
   }
 }
-var pn=0,Xn=0,Qt=null,Te=0,En=0,ja=!1,Vn=!1,Nl=i=>Math.max(0,Math.min(galleryOrder.length-1,i));function Ul(){let i=Qt??galleryOrder[Math.round(pn)],position=galleryPosition(i);at("#caption-progress").textContent=gs(i)+" / "+String(galleryOrder.length).padStart(2,"0"),at("#caption-title").textContent=ce[i][0],at("#prev").disabled=position<=0,at("#next").disabled=position===galleryOrder.length-1,Yt.hidden&&(at("#route").style.width=100*(pn+1)/galleryOrder.length+"%")}function qn(){if(!we||ja)return;ja=!0;let i=performance.now();function t(e){let n=ui.matches?1:1-Math.exp(-Math.min(.05,Math.max(.001,(e-i)/1e3))*8);i=e;let s=(p,_)=>Math.abs(p-_)<.001?_:p+(_-p)*n,r=Qt===null?0:1;Te=s(Te,r),pn=s(pn,Xn),En=s(En,Qt===null?En:galleryPosition(Qt));let a=innerWidth/innerHeight,o=a<=1,l=pn*eo-(a>=1.55?.2:.17),c=En*eo,h=fn.lerp(l,c,Te);fe.position.copy(rr(fn.lerp(19.45,Ci-3.94,Te),h,1.68+.55*Te)),fe.rotation.order="YXZ",fe.rotation.y=h-fn.lerp(o?.68:a>=1.55?.23:.38,Math.PI/2,Te),fe.rotation.x=.055*(1-Te),fe.aspect=a,fe.fov=fn.lerp(o?Math.max(68,2*Math.atan(.31/a)*180/Math.PI):52,Math.max(52,2*Math.atan(.39/a)*180/Math.PI),Te);let u=1-fn.smoothstep(Te,0,.25);if(Wn){let p=sr===null?0:Math.min(1,(e-sr)/Wg),_=fn.smootherstep,y=1-(1-p)**3,m=_(p,0,.94),d=fn.lerp(7.8,19.45,m),S=fn.lerp(.77,l,y);fe.position.copy(rr(d,S,2.23-.55*m)),fe.rotation.y=S-fn.lerp(1.53,l-fe.rotation.y,m),fe.rotation.x=.055*m,fe.fov+=10*(1-m),u=_(d,18.58,19.4),p===1&&Ui()}for(let p of Jh)p.opacity=u,p.visible=u>.001;fe.updateProjectionMatrix(),fe.projectionMatrix.elements[8]=0,fe.projectionMatrix.elements[9]=-.045*Te,fe.projectionMatrixInverse.copy(fe.projectionMatrix).invert(),Dl.forEach((p,_)=>{_%2===0&&(p.visible=Te<.65)}),we.render(Pi,fe),at("#inspect").hidden=Qt===null||Te<.96||Math.abs(En-galleryPosition(Qt))>.025,Ul(),Wn&&sr===null&&(sr=performance.now()),ja=Wn||pn!==Xn||Te!==r||Qt!==null&&En!==galleryPosition(Qt),at("#again").hidden=at("#inspect").hidden||!di[Qt],mn&&Te>.995&&Math.abs(En-galleryPosition(Qt))<.005&&jh(),ja&&requestAnimationFrame(t)}requestAnimationFrame(t)}var qg=["#ffa781","#adc7ff","#ffda7e","#a6bdff","#bbe4cb","#f3b9da","#ffe098","#ffe3a0"],Yg=[["\uC0C1\uD488 \uAE30\uD68D|\uBB38\uAD6C \uAC80\uC218|\uCD9C\uC2DC","\uC0C1\uD488\uAE30\uD68D|\uC57D\uAD00 \uAC80\uC218|\uC18C\uBE44\uC790\uBCF4\uD638"],["\uBB38\uC11C \uB4F1\uB85D|\uC7C1\uC810 \uAC80\uC0C9|\uC0AC\uB78C\uC774 \uC2B9\uC778","\uC624\uB2F5 \uD655\uC778|\uBB38\uAD6C \uC218\uC815|\uAC19\uC740 \uC870\uAC74 \uC7AC\uAC80\uC99D"],["487\uAC74 \uAC80\uC0C9|\uAD00\uB828 \uBD84\uC7C1|\uC785\uC6D0 \uD55C\uB3C4","\uC0C1\uD488 \uBB38\uC11C|\uC9C0\uAE09 \uC870\uAC74|120\uC77C"],["","\uAC00\uC0C1 \uD504\uB85C\uD544|\uC77D\uAE30 \uC2B5\uAD00|\uACE0\uC815 \uD328\uB110"],["\uBB38\uC7A5 \uC120\uD0DD|\uC6A9\uC5B4 \uAC00\uB9BC|\uBA54\uBAA8","\uBB38\uC11C \uB2EB\uAE30|\uBCF4\uAE30 \uC120\uD0DD|\uCF54\uB4DC \uCC44\uC810"],["\uC0C1\uD488\uBCC4 \uC22B\uC790|\uC138 \uAC00\uC9C0 \uBCF4\uAE30|\uBA54\uBAA8\uB85C \uB2F5\uBCC0","\uAC19\uC740 \uACE0\uAC1D|\uAC19\uC740 \uC9C8\uBB38|\uB2E4\uB978 \uC124\uBA85\uC11C"],[],["\uBC31\uC5D4\uB4DC 3\uBA85|\uD504\uB860\uD2B8 2\uBA85|\uACF5\uD1B5 \uBA85\uC138","\uCF54\uB4DC \uB9AC\uBDF0|\uC790\uB3D9 \uAC80\uC0AC|\uD1B5\uD569 \uAC80\uC99D"]],no=new IntersectionObserver(i=>{for(let t of i)t.isIntersecting&&(t.target.classList.add("shown"),no.unobserve(t.target))},{root:Yt,rootMargin:"0px 0px -12% 0px"});function Zg(i,t){return i===6?(t?[58.1,75]:[38.9,74.7]).map((e,n)=>'<div class="measure '+(n?"":"original")+'"><span>'+(n?"\uC218\uC815\uBCF8":"\uC6D0\uBCF8")+'</span><div><i style="width:'+e+'%"></i></div>'+e.toFixed(1)+"%</div>").join(""):i===3&&!t?'<div class="dots" aria-label="\uAC00\uC0C1 \uACE0\uAC1D 81\uBA85">'+Array.from({length:81},(e,n)=>'<i style="--delay:'+n*12+'ms"></i>').join("")+"</div>":'<div class="diagram">'+Yg[i][t].split("|").map((e,n)=>'<span style="--delay:'+n*170+'ms">'+e+"</span>").join("")+"</div>"}var Jg=[];function Hh(i){return Jg[i]??=to[i].toDataURL("image/jpeg",.94)}function Yn(i){ce[i]&&(Qt===null&&(Xn=pn),Te<.01&&(En=galleryPosition(i)),at("#inspect").hidden=!0,Qt=i,mn=we&&De<0&&di[i]?[i,0]:null,document.body.classList.add("focus"),at("#back").hidden=!we,at("#inspect").textContent=ce[i][0]+"\u3000\xB7\u3000\uC790\uC138\uD788 \uBCF4\uAE30 \u2197",!we&&De<0&&Fi(),Ul(),qn())}function Fi(){mn=null;let i=Qt;if(i===null||!Yt.hidden)return;
+var pn=0,Xn=0,Qt=null,Te=0,En=0,ja=!1,Vn=!1,Nl=i=>Math.max(0,Math.min(galleryOrder.length-1,i));function Ul(){let i=Qt??galleryOrder[Math.round(pn)],position=galleryPosition(i);at("#caption-progress").textContent=gs(i)+" / "+String(galleryOrder.length).padStart(2,"0"),at("#caption-title").textContent=ce[i][0],at("#prev").disabled=position<=0,at("#next").disabled=position===galleryOrder.length-1,Yt.hidden&&(at("#route").style.width=100*(pn+1)/galleryOrder.length+"%")}function qn(){if(!we||ja)return;ja=!0;let i=performance.now();function t(e){let n=ui.matches?1:1-Math.exp(-Math.min(.05,Math.max(.001,(e-i)/1e3))*8);i=e;let s=(p,_)=>Math.abs(p-_)<.001?_:p+(_-p)*n,r=Qt===null?0:1;Te=s(Te,r),pn=s(pn,Xn),En=s(En,Qt===null?En:galleryPosition(Qt));let a=innerWidth/innerHeight,o=a<=1,l=pn*eo-(a>=1.55?.2:.17),c=En*eo,h=fn.lerp(l,c,Te);fe.position.copy(rr(fn.lerp(19.45,Ci-3.94,Te),h,1.68+.55*Te)),fe.rotation.order="YXZ",fe.rotation.y=h-fn.lerp(o?.68:a>=1.55?.23:.38,Math.PI/2,Te),fe.rotation.x=.055*(1-Te),fe.aspect=a,fe.fov=fn.lerp(o?Math.max(68,2*Math.atan(.31/a)*180/Math.PI):52,Math.max(52,2*Math.atan(.39/a)*180/Math.PI),Te);let u=1-fn.smoothstep(Te,0,.25);if(Wn){let p=ui.matches?1:sr===null?0:Math.min(1,(e-sr)/Wg),_=fn.smootherstep,y=_(p,.23,.89),m=_(p,.23,.89),d=fn.lerp(11.8,19.45,m),S=fn.lerp(.58,l,y);fe.position.copy(rr(d,S,1.9-.22*m)),fe.rotation.y=S-fn.lerp(1.53,l-fe.rotation.y,m),fe.rotation.x=fn.lerp(.018,.055,m),fe.fov+=6*(1-m),u=_(d,18.58,19.4),document.body.style.setProperty('--intro-visibility',1-_(p,.18,.34)),p===1&&Ui()}for(let p of Jh)p.opacity=u,p.visible=u>.001;fe.updateProjectionMatrix(),fe.projectionMatrix.elements[8]=0,fe.projectionMatrix.elements[9]=-.045*Te,fe.projectionMatrixInverse.copy(fe.projectionMatrix).invert(),Dl.forEach((p,_)=>{_%2===0&&(p.visible=Te<.65)}),we.render(Pi,fe),at("#inspect").hidden=Qt===null||Te<.96||Math.abs(En-galleryPosition(Qt))>.025,Ul(),Wn&&sr===null&&(sr=performance.now()),ja=Wn||pn!==Xn||Te!==r||Qt!==null&&En!==galleryPosition(Qt),at("#again").hidden=at("#inspect").hidden||!di[Qt],mn&&Te>.995&&Math.abs(En-galleryPosition(Qt))<.005&&jh(),ja&&requestAnimationFrame(t)}requestAnimationFrame(t)}var qg=["#ffa781","#adc7ff","#ffda7e","#a6bdff","#bbe4cb","#f3b9da","#ffe098","#ffe3a0"],Yg=[["\uC0C1\uD488 \uAE30\uD68D|\uBB38\uAD6C \uAC80\uC218|\uCD9C\uC2DC","\uC0C1\uD488\uAE30\uD68D|\uC57D\uAD00 \uAC80\uC218|\uC18C\uBE44\uC790\uBCF4\uD638"],["\uBB38\uC11C \uB4F1\uB85D|\uC7C1\uC810 \uAC80\uC0C9|\uC0AC\uB78C\uC774 \uC2B9\uC778","\uC624\uB2F5 \uD655\uC778|\uBB38\uAD6C \uC218\uC815|\uAC19\uC740 \uC870\uAC74 \uC7AC\uAC80\uC99D"],["487\uAC74 \uAC80\uC0C9|\uAD00\uB828 \uBD84\uC7C1|\uC785\uC6D0 \uD55C\uB3C4","\uC0C1\uD488 \uBB38\uC11C|\uC9C0\uAE09 \uC870\uAC74|120\uC77C"],["","\uAC00\uC0C1 \uD504\uB85C\uD544|\uC77D\uAE30 \uC2B5\uAD00|\uACE0\uC815 \uD328\uB110"],["\uBB38\uC7A5 \uC120\uD0DD|\uC6A9\uC5B4 \uAC00\uB9BC|\uBA54\uBAA8","\uBB38\uC11C \uB2EB\uAE30|\uBCF4\uAE30 \uC120\uD0DD|\uCF54\uB4DC \uCC44\uC810"],["\uC0C1\uD488\uBCC4 \uC22B\uC790|\uC138 \uAC00\uC9C0 \uBCF4\uAE30|\uBA54\uBAA8\uB85C \uB2F5\uBCC0","\uAC19\uC740 \uACE0\uAC1D|\uAC19\uC740 \uC9C8\uBB38|\uB2E4\uB978 \uC124\uBA85\uC11C"],[],["\uBC31\uC5D4\uB4DC 3\uBA85|\uD504\uB860\uD2B8 2\uBA85|\uACF5\uD1B5 \uBA85\uC138","\uCF54\uB4DC \uB9AC\uBDF0|\uC790\uB3D9 \uAC80\uC0AC|\uD1B5\uD569 \uAC80\uC99D"]],no=new IntersectionObserver(i=>{for(let t of i)t.isIntersecting&&(t.target.classList.add("shown"),no.unobserve(t.target))},{root:Yt,rootMargin:"0px 0px -12% 0px"});function Zg(i,t){return i===6?(t?[58.1,75]:[38.9,74.7]).map((e,n)=>'<div class="measure '+(n?"":"original")+'"><span>'+(n?"\uC218\uC815\uBCF8":"\uC6D0\uBCF8")+'</span><div><i style="width:'+e+'%"></i></div>'+e.toFixed(1)+"%</div>").join(""):i===3&&!t?'<div class="dots" aria-label="\uAC00\uC0C1 \uACE0\uAC1D 81\uBA85">'+Array.from({length:81},(e,n)=>'<i style="--delay:'+n*12+'ms"></i>').join("")+"</div>":'<div class="diagram">'+Yg[i][t].split("|").map((e,n)=>'<span style="--delay:'+n*170+'ms">'+e+"</span>").join("")+"</div>"}var Jg=[];function Hh(i){return Jg[i]??=to[i].toDataURL("image/jpeg",.94)}function Yn(i){ce[i]&&(Qt===null&&(Xn=pn),Te<.01&&(En=galleryPosition(i)),at("#inspect").hidden=!0,Qt=i,mn=we&&De<0&&di[i]?[i,0]:null,document.body.classList.add("focus"),at("#back").hidden=!we,at("#inspect").textContent=ce[i][0]+"\u3000\xB7\u3000\uC790\uC138\uD788 \uBCF4\uAE30 \u2197",!we&&De<0&&Fi(),Ul(),qn())}function Fi(){mn=null;let i=Qt;if(i===null||!Yt.hidden)return;
 if(document.body.classList.add("reading"),document.body.style.setProperty("--accent",qg[i]),at("#edit").hidden=!1,at("#return").hidden=!we,[0,1,2,3,5,6,7,8].includes(i)){document.body.style.setProperty("--accent","#92d5ff"),Yt.hidden=!1,Yt.scrollTop=0,t0(),Yt.focus({preventScroll:!0}),Yt.onscroll(),ui.matches||xe.animate([{opacity:.65},{opacity:1}],{duration:300});return}at("#flat").src=Hh(i),at("#flat").alt=ce[i][0];let t=at("article");t.replaceChildren(),no.disconnect();for(let[n,s]of[[0,1,2],[3,4],[5,6,7]].entries()){let r=document.createElement("div");r.className="chapter";for(let a of s){let o=document.createElement(["b","h1","p","h2","p","h2","p","small"][a]);o.textContent=a?ce[i][a]:gs(i)+" / 08\u3000 "+ce[i][0],a&&(o.contentEditable=Vn?"plaintext-only":"false",o.oninput=()=>{ce[i][a]=o.innerText,at("#save").hidden=!1}),r.append(o),(a===4||a===6)&&r.insertAdjacentHTML("beforeend",Zg(i,n-1))}if(!n){let a=document.createElement("button");a.textContent="\uC544\uB798\uB85C \uC77D\uAE30\u3000\u2193",a.onclick=()=>r.nextElementSibling.scrollIntoView({behavior:ui.matches?"instant":"smooth"}),r.append(a)}t.append(r),no.observe(r)}let e=at(".related div");e.replaceChildren();for(let n=1;n<=3;n++){let s=galleryOrder[(galleryPosition(i)+n)%galleryOrder.length],r=document.createElement("button"),a=document.createElement("img");a.src=Hh(s),a.alt="",r.append(a,gs(s)+"\u3000"+ce[s][0]+" \u2197"),r.onclick=()=>{fi(),Yn(s)},e.append(r)}if(Yt.hidden=!1,Yt.scrollTop=0,Yt.focus({preventScroll:!0}),Yt.onscroll(),we&&!ui.matches){let n=at("#flat").getBoundingClientRect(),s=Zh[i],r=s.localToWorld(new z(0,1.35,0)).project(fe),a=s.localToWorld(new z(0,-1.35,0)).project(fe),o=(r.y-a.y)*innerHeight/2/n.height,l=(1+r.x)*innerWidth/2-n.left-n.width/2,c=(1-(r.y+a.y)/2)*innerHeight/2-n.top-n.height/2,h={duration:680,easing:"cubic-bezier(.22,.65,.2,1)"};at("#flat").animate([{transform:"translate("+l+"px,"+c+"px) scale("+o+")"},{transform:"none"}],h),Yt.animate([{backgroundColor:"transparent"},{backgroundColor:"#101316"}],{duration:240})}}Yt.onscroll=()=>{Qh(),Yt.hidden||(at("#route").style.width=100*Yt.scrollTop/Math.max(1,Yt.scrollHeight-Yt.clientHeight)+"%")};function fi(){xe?.remove(),xe=null,document.body.classList.remove("essay"),no.disconnect(),Yt.classList.remove("team-detail"),Yt.hidden=!0,document.body.classList.remove("reading"),at("#return").hidden=at("#edit").hidden=!0,Vn=!1,at("#edit").textContent="\uD3B8\uC9D1",at("#inspect").focus({preventScroll:!0}),Ul()}at("#return").onclick=fi;at("#inspect").onclick=Fi;function ro(){we&&(mn=null,Qt=null,at("#inspect").hidden=!0,Yt.hidden=!0,at("#back").hidden=at("#edit").hidden=!0,document.body.classList.remove("focus"),qn())}function io(i){Qt!==null?Yn(galleryOrder[galleryPosition(Qt)+i]):(Xn=Nl(Math.round(Xn)+i),qn())}var Wh=new Ws;function Kh(i){if(!(Wn||!Yt.hidden||(Qt===null?Te>.02:at("#inspect").hidden)))return Wh.setFromCamera(new Xt(i.clientX/innerWidth*2-1,1-i.clientY/innerHeight*2),fe),Wh.intersectObjects(Dl)[0]?.object.userData.index}var Hn;Di.onpointerdown=i=>{if(Wn){Ui();return}Hn={y:i.clientY,x:i.clientX,start:pn},Di.setPointerCapture(i.pointerId)};Di.onpointermove=i=>{Hn&&Qt===null?(Xn=Nl(Hn.start+(Hn.y-i.clientY)/(innerHeight*.48)),qn()):Di.style.cursor=Kh(i)===void 0?"default":"pointer"};Di.onpointerup=i=>{if(Hn&&Math.hypot(i.clientY-Hn.y,i.clientX-Hn.x)<8){let t=Kh(i);t!==void 0&&(t===Qt?Fi():Yn(t))}Hn=null};Di.onpointercancel=()=>Hn=null;addEventListener("wheel",i=>{Qt!==null||Ni.open||i.ctrlKey||(i.preventDefault(),Wn&&Ui(),Xn=Nl(Xn+i.deltaY*(i.deltaMode===1?16:i.deltaMode===2?500:1)/510),qn())},{passive:!1});at("#caption").onclick=()=>Yn(galleryOrder[Math.round(pn)]);at("#back").onclick=ro;at("#prev").onclick=()=>io(-1);at("#next").onclick=()=>io(1);at("#menu").onclick=()=>Ni.showModal();at("#closeMenu").onclick=()=>Ni.close();galleryOrder.forEach(t=>{let i=ce[t],e=document.createElement("button");e.textContent=gs(t)+"\u3000"+i[0],e.onclick=()=>{Ni.close(),Yn(t)},Ni.append(e)});at("#full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();addEventListener("keydown",i=>{if(!(Ni.open||i.target.isContentEditable)){if(!Yt.hidden){i.key==="Escape"&&we&&fi();return}if(i.key==="Enter"&&Qt!==null&&i.target.tagName!=="BUTTON"&&!at("#inspect").hidden){i.preventDefault(),Fi();return}i.key==="Escape"&&ro(),i.key==="Enter"&&Qt===null&&i.target.tagName!=="BUTTON"&&Yn(galleryOrder[Math.round(pn)]),(i.key==="ArrowRight"||Qt===null&&i.key==="ArrowDown")&&io(1),(i.key==="ArrowLeft"||Qt===null&&i.key==="ArrowUp")&&io(-1)}});at("#edit").onclick=()=>{Vn=!Vn,at("#edit").textContent=Vn?"\uD3B8\uC9D1 \uC885\uB8CC":"\uD3B8\uC9D1",(xe||at("article")).querySelectorAll("[contenteditable]").forEach(i=>i.contentEditable=Vn?"plaintext-only":"false")};at("#save").onclick=()=>{let i=document.documentElement.cloneNode(!0);i.querySelector("#data").textContent=JSON.stringify(ce).replaceAll("<","\\u003c"),i.querySelector("body").className="opening",i.querySelectorAll("dialog button:not(:first-child)").forEach(e=>e.remove()),i.querySelector("#essay")?.remove(),i.querySelector("#detail").classList.remove("team-detail"),i.querySelector("#detail").hidden=!0,i.querySelector("article").replaceChildren(),i.querySelector(".scene").replaceChildren(),i.querySelector("#cinema").removeAttribute("style");for(let e of["pilot","cinema","again"])i.querySelector("#"+e).hidden=!0;i.querySelector(".related div").replaceChildren(),i.querySelector("#flat").removeAttribute("src"),i.querySelector("#edit").textContent="\uD3B8\uC9D1";for(let e of["edit","save","back","detail","inspect","return"])i.querySelector("#"+e).hidden=!0;let t=document.createElement("a");t.href=URL.createObjectURL(new Blob(["<!doctype html>",i.outerHTML],{type:"text/html;charset=utf-8"})),t.download="SONA-opening.html",t.click(),setTimeout(()=>URL.revokeObjectURL(t.href),3e4)};var He=at("#cinema"),$g=at("#pilot"),di={4:4},Kg=galleryOrder.slice(1),Qg=[[[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,0],[0,0],[1,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,1],[0,0],[1,1],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[0,1],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[1,1],[1,1],[0,0],[1,1],[1,1],[0,0],[0,0],[1,1],[0,0],[0,1],[1,0],[1,0],[1,1],[1,1],[1,1],[1,0],[1,0],[0,0],[1,1],[1,1],[1,1],[1,1],[1,1],[0,0],[1,1],[0,0],[0,0],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,0],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,0],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,1],[1,1],[1,1],[1,1],[0,1],[0,0],[1,1],[1,1],[1,1],[1,1],[0,0],[1,1],[1,1],[0,0],[0,0],[0,0]]],problemPageCount=at("#problem-section-content").content.querySelectorAll(".problem-page").length,servicePageCount=at("#service-section-content").content.querySelectorAll(".problem-page").length,featuresPageCount=at("#features-section-content").content.querySelectorAll(".problem-page").length,techPageCount=at("#tech-section-content").content.querySelectorAll(".problem-page").length,qaPageCount=at("#qa-section-content").content.querySelectorAll(".problem-page").length,collabPageCount=at("#collab-section-content").content.querySelectorAll(".problem-page").length,finalePageCount=at("#finale-section-content").content.querySelectorAll(".problem-page").length,so=[...Array.from({length:1},(_,i)=>[teamWork,i]),...Kg.flatMap(i=>Array.from({length:(di[i]||0)+(i===0?problemPageCount:i===1?servicePageCount:i===2?featuresPageCount:i===3?techPageCount:i===5?qaPageCount:i===6?finalePageCount:i===7?collabPageCount:3)},(t,e)=>[i,e]))],_s=so,De=-1,Li=0,mn=null,Fl,ao=!1,oo=JSON.parse(at("#images").textContent), activeProblemPage = -1, xe, lastProblemWheel = -Infinity;
 
 function or(index, immediate = false) {
@@ -6342,7 +6485,7 @@ THE SOFTWARE.
         140,
         476,
         405,
-        100
+        118
       ],
       "value": 62937,
       "size": 94,
@@ -6350,7 +6493,8 @@ THE SOFTWARE.
       "color": "#415f7a",
       "suffix": "건",
       "comma": true,
-      "background": "rgb(212,221,227)"
+      "background": "rgb(212,221,227)",
+      "textY": 81
     },
     {
       "type": "count",
@@ -7698,7 +7842,7 @@ THE SOFTWARE.
    if(e.type==='count'){
     const svg=svgElement('svg',{viewBox:`0 0 ${w} ${h}`,preserveAspectRatio:'none'});
     svg.append(svgElement('rect',{width:w,height:h,fill:e.background}));
-    const text=svgElement('text',{x:0,y:h*.81,fill:e.color,'font-size':e.size,'font-weight':e.weight||700,'font-family':'P, sans-serif'});
+    const text=svgElement('text',{x:0,y:e.textY??h*.81,fill:e.color,'font-size':e.size,'font-weight':e.weight||700,'font-family':'P, sans-serif'});
     if(e.fitWidth){text.setAttribute('textLength',w-2);text.setAttribute('lengthAdjust','spacingAndGlyphs')}
     text.textContent=format(e,waitsForArrival(page)?(e.from||0):e.value);svg.append(text);node.append(svg);node._counter={text,e};
    }else if(e.type==='bar'){
@@ -7872,6 +8016,38 @@ THE SOFTWARE.
  }
  new MutationObserver(sync).observe(detail,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
  reduced.addEventListener('change',restart);document.addEventListener('visibilitychange',restart);sync();
+})();
+
+</script><script>
+/* Keep the original portraits intact until the page entrance and scroll finish. */
+(()=>{
+ const detail=document.querySelector('#detail'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ let active=null,raf=0,lastScroll=performance.now();
+ detail.addEventListener('scroll',()=>{lastScroll=performance.now()},{passive:true});
+ function start(){
+  cancelAnimationFrame(raf);raf=0;
+  if(!active)return;
+  active.classList.remove('characters-running');
+  if(reduced.matches||document.hidden)return;
+  const page=active,entered=performance.now();
+  function wait(now){
+   if(active!==page||!page.isConnected)return;
+   const image=page.querySelector('.pdf-original');
+   if(now-entered>=1250&&now-lastScroll>=150&&image?.complete&&image.naturalWidth){
+    page.classList.add('characters-running');raf=0;return;
+   }
+   raf=requestAnimationFrame(wait);
+  }
+  raf=requestAnimationFrame(wait);
+ }
+ function sync(){
+  const page=detail.hidden?null:detail.querySelector('.pdf-page[data-pdf-page="11"].current');
+  if(page===active)return;
+  if(active)active.classList.remove('characters-running');
+  active=page;start();
+ }
+ new MutationObserver(sync).observe(detail,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
+ reduced.addEventListener('change',start);document.addEventListener('visibilitychange',start);sync();
 })();
 
 </script></html>
