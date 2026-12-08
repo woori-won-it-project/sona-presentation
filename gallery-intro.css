@@ -1,5 +1,5 @@
 /* A quiet exhibition title gives way to the room on the camera timeline. */
-#exhibition-intro{display:none;position:fixed;inset:0;z-index:4;pointer-events:none;color:#29465d;opacity:var(--intro-visibility,1);background:#f5f3ed}
+#exhibition-intro{display:none;position:fixed;inset:0;z-index:4;pointer-events:none;color:#29465d;opacity:var(--intro-visibility,1);background:#f7fcfe}
 .opening #exhibition-intro{display:block}
 .exhibition-heading{position:absolute;left:6vw;right:6vw;top:48%;transform:translateY(-50%);text-align:center}
 .exhibition-kicker{font-size:clamp(10px,.8vw,13px);letter-spacing:.3em;font-weight:500}

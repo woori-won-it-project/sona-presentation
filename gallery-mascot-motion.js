@@ -5,23 +5,25 @@
  const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
  const pulse=(t,a,b)=>t<=a||t>=b?0:Math.sin(Math.PI*(t-a)/(b-a))**2;
  function pose(x,y,t){
-  const phase=t%9;
-  const breath=Math.sin(t*Math.PI*2/4.5);
+  const phase=(t%7.2)/7.2*9;
+  const breath=Math.sin(t*Math.PI*2/3.6);
   let px=x,py=y;
   function joint(cx,cy,angle,weight){
+   angle*=0.8;
    const dx=x-cx,dy=y-cy,c=Math.cos(angle),s=Math.sin(angle);
    px+=(dx*c-dy*s-dx)*weight;py+=(dx*s+dy*c-dy)*weight;
   }
-  const head=(1-smooth(300,354,y))*smooth(180,232,x)*(1-smooth(544,580,x));
+  const head=(1-smooth(290,380,y))*smooth(130,240,x)*(1-smooth(540,680,x));
   const nod=pulse(phase,1.2,2.5)+.7*pulse(phase,2.65,3.65);
-  joint(390,332,(nod*2.8+Math.sin(t*Math.PI*2/9)*.7)*Math.PI/180,head);
-  py+=head*nod*2.5;
-  const right=smooth(426,510,x)*smooth(286,330,y);
-  joint(450,396,(-5*pulse(phase,3.4,7.8)+Math.sin(t*Math.PI*2/4.5)*.7)*Math.PI/180,right);
-  const left=(1-smooth(250,310,x))*smooth(316,348,y);
-  joint(286,380,(2.2*pulse(phase,0,3.3)-1.2*pulse(phase,4.2,8.6))*Math.PI/180,left);
+  joint(390,332,(nod*4.8+Math.sin(t*Math.PI*2/7.2)*1.1)*Math.PI/180,head);
+  py+=head*nod*4;
+  const right=smooth(410,560,x)*smooth(260,350,y);
+  joint(450,396,(-12*pulse(phase,3.4,6.2)+4*pulse(phase,6,8.3)+Math.sin(t*Math.PI*2/3.6)*1.2)*Math.PI/180,right);
+  const left=(1-smooth(200,340,x))*smooth(290,365,y);
+  joint(286,380,(5.5*pulse(phase,0,3.3)-3.5*pulse(phase,4.2,8.6))*Math.PI/180,left);
   const upper=1-smooth(440,500,y);
-  return [px+upper*Math.sin(t*Math.PI*2/9)*1.2,py-upper*breath*1.1];
+  const turn=Math.sin(t*Math.PI*2/7.2)*1.2*Math.PI/180,c=Math.cos(turn),s=Math.sin(turn),dx=px-380,dy=py-478;
+  return [px+(dx*c-dy*s-dx)*upper+upper*Math.sin(t*Math.PI*2/7.2)*2.2,py+(dx*s+dy*c-dy)*upper-upper*breath*2.4];
  }
  function mount(page){
   if(page._mascotRig)return page._mascotRig;

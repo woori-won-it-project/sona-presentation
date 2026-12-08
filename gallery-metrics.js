@@ -21,8 +21,8 @@
    if(e.type==='count'){
     const svg=svgElement('svg',{viewBox:`0 0 ${w} ${h}`,preserveAspectRatio:'none'});
     svg.append(svgElement('rect',{width:w,height:h,fill:e.background}));
-    const text=svgElement('text',{x:0,y:e.textY??h*.81,fill:e.color,'font-size':e.size,'font-weight':e.weight||700,'font-family':'P, sans-serif'});
-    if(e.fitWidth){text.setAttribute('textLength',w-2);text.setAttribute('lengthAdjust','spacingAndGlyphs')}
+    const text=svgElement('text',{x:e.textX||0,y:e.textY??h*.81,fill:e.color,'font-size':e.size,'font-weight':e.weight||700,'font-family':'P, sans-serif'});
+    if(e.fitWidth){text.setAttribute('textLength',w-2-(e.textX||0));text.setAttribute('lengthAdjust','spacingAndGlyphs')}
     text.textContent=format(e,waitsForArrival(page)?(e.from||0):e.value);svg.append(text);node.append(svg);node._counter={text,e};
    }else if(e.type==='bar'){
     const crop=document.createElement('div');crop.className='pdf-data-bar-crop';const img=new Image();img.src=src;img.alt='';
