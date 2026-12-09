@@ -1,0 +1,213 @@
+﻿.features-section .feature-explainer {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  container-type: inline-size;
+  color: #29465d;
+  font-family: P, sans-serif;
+  text-align: left;
+}
+
+.feature-explainer-backdrop,
+.feature-explainer-card {
+  position: absolute;
+  inset: 0;
+}
+
+.feature-explainer-backdrop {
+  background-color: rgba(24, 39, 55, .10);
+  backdrop-filter: blur(.17cqw);
+}
+
+.feature-explainer-source {
+  position: absolute;
+  top: 35.185185%;
+  width: 10.416667%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.feature-explainer-source svg {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+.feature-explainer-card {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1.4cqw;
+  width: 58.4%;
+  height: 44.8%;
+  margin: auto;
+  padding: 2.05cqw 2.55cqw;
+  background: #fff;
+  border-radius: .82cqw;
+}
+
+#essay .feature-explainer-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  margin: 0;
+  color: inherit;
+  font-size: 2.58cqw;
+  font-weight: 690;
+  line-height: 1.15;
+}
+
+.feature-explainer-number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 4.5cqw;
+  height: 2.55cqw;
+  border-radius: 999px;
+  background: #557a99;
+  color: #fff;
+  font-size: 1.61cqw;
+  font-weight: 680;
+}
+
+.feature-explainer-body {
+  display: grid;
+  grid-template-columns: 10.55cqw minmax(0, 1fr);
+  align-items: center;
+  gap: 1.7cqw;
+}
+
+.feature-explainer-icon {
+  width: 9.1cqw;
+  margin-inline: auto;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.feature-explainer-icon svg {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+#essay .feature-explainer-card ul {
+  display: grid;
+  align-items: stretch;
+  gap: .65cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.61cqw;
+  font-weight: 550;
+  line-height: 1.28;
+}
+
+#essay .feature-explainer-card li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 3.25cqw;
+  padding: .55cqw .95cqw;
+  border-radius: .45cqw;
+  color: inherit;
+  text-align: center;
+  text-wrap: balance;
+}
+
+#essay .feature-explainer-card ul[data-feature="02"] {
+  grid-template-columns: 1.25fr 1fr;
+}
+
+#essay .feature-explainer-card [data-feature="02"] li:first-child {
+  grid-column: 1 / -1;
+  min-height: 4.6cqw;
+  background: #e7eff4;
+  font-size: 1.83cqw;
+  font-weight: 650;
+}
+
+#essay .feature-explainer-card [data-feature="02"] li:nth-child(2) { background: #f3f6f8; }
+#essay .feature-explainer-card [data-feature="02"] li:nth-child(3) { background: #f2eee6; }
+
+#essay .feature-explainer-card [data-feature="03"] li:first-child {
+  padding: .38cqw;
+  background: #f7f5ef;
+}
+
+.feature-explainer-card [data-feature="03"] svg {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+#essay .feature-explainer-card [data-feature="03"] li:not(:first-child) {
+  min-height: 0;
+  padding-block: .35cqw;
+}
+
+#essay .feature-explainer-card [data-feature="03"] li:nth-child(2) {
+  background: #e7eff4;
+  font-weight: 650;
+}
+
+#essay .feature-explainer-card ul[data-feature="04"] {
+  grid-template-columns: 1.15fr 1fr;
+}
+
+#essay .feature-explainer-card [data-feature="04"] li:not(:last-child) {
+  grid-column: 1;
+  background: #f0f5f8;
+}
+
+#essay .feature-explainer-card [data-feature="04"] li:last-child {
+  grid-area: 1 / 2 / 3;
+  background: #efebe1;
+  font-size: 1.77cqw;
+  font-weight: 690;
+}
+
+#essay .feature-explainer-card ul[data-feature="05"] {
+  gap: 0;
+  font-size: 1.55cqw;
+}
+
+#essay .feature-explainer-card [data-feature="05"] li:is(:first-child, :last-child) {
+  font-weight: 650;
+}
+
+#essay .feature-explainer-card [data-feature="05"] li:first-child {
+  min-height: 0;
+  margin-bottom: .55cqw;
+  padding: .28cqw .9cqw;
+}
+
+#essay .feature-explainer-card [data-feature="05"] li:nth-child(2) {
+  min-height: 0;
+  padding: .5cqw .9cqw .15cqw;
+  border-radius: .45cqw .45cqw 0 0;
+  background: #f2eee6;
+  font-size: 1.26cqw;
+  font-weight: 680;
+}
+
+#essay .feature-explainer-card [data-feature="05"] li:nth-child(3) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .36cqw;
+  padding: .18cqw .55cqw .5cqw;
+  border-radius: 0 0 .45cqw .45cqw;
+  background: #f2eee6;
+  font-size: 1.43cqw;
+  font-weight: 620;
+  text-wrap: nowrap;
+}
+
+#essay .feature-explainer-card [data-feature="05"] li:last-child {
+  display: grid;
+  gap: .16cqw;
+  margin-top: .55cqw;
+  background: #e7eff4;
+  font-size: 1.58cqw;
+}

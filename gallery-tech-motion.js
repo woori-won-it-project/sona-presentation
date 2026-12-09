@@ -23,7 +23,7 @@
   ];
   const sessionCards = [[95, 426, 413, 439], [534, 426, 413, 439],
     [973, 426, 413, 439], [1412, 426, 413, 439]];
-  const focusSteps = {"37": researchRows.length, "40": sessionCards.length, "41": 2, "43": 3};
+  const focusSteps = {"40": sessionCards.length, "41": 2, "43": 3};
   let activePage = null;
   let profilePage = null;
   let profileLens = null;
@@ -210,9 +210,10 @@
       groups.forEach((bounds, index) => enterGroup(bounds, 65 + index * 195));
     },
     38({reveal, downloadLens}) {
+      // Mask the arrow tip beneath the lens rim until the full arrow fades in.
+      if (!reducedMotion.matches) reveal([1016, 608, 126, 107], 760, 420);
       downloadLens();
       if (reducedMotion.matches) return;
-      reveal([1016, 613, 126, 102], 760, 420);
       reveal([1230, 304, 563, 670], 1310, 590);
     },
     39({progressLens}) {
@@ -268,7 +269,7 @@
       renderRecovery(focusOverlay, frame.querySelector(".pdf-original").src, focusStep);
       return;
     }
-    if (slide === "37" || slide === "40") {
+    if (slide === "40") {
       if (reducedMotion.matches) {
         focusOverlay.remove();
         focusOverlay = null;
@@ -276,12 +277,9 @@
       }
       const overlay = focusOverlay;
       const source = frame.querySelector(".pdf-original").src;
-      const animation = slide === "37"
-        ? pulseCrop(overlay, source, ...researchRows[focusStep - 1], {
-          scale: 1.009, duration: 680, easing: "cubic-bezier(.45,0,.55,1)", peakAt: .5
-        })
-        : pulseCrop(overlay, source, sessionCards[focusStep - 1], paper, {scale: 1.06, lift: 8});
-      animation
+      pulseCrop(overlay, source, sessionCards[focusStep - 1], paper, {
+        scale: 1.028, lift: 2, duration: 720, easing: "ease-in-out", peakAt: .5
+      })
         .finished.then(() => overlay.remove(), () => {});
       return;
     }
@@ -351,7 +349,7 @@
     const frame = page.querySelector(".pdf-frame");
     const source = frame.querySelector(".pdf-original");
     const number = page.dataset.techMotion;
-    if (number !== "35" && !sequences[number]) return;
+    if (number !== "35" && number !== "37" && !sequences[number]) return;
     const overlay = overlayFor(null, "tech-entrance", persistentLens);
     let cancelled = false;
     let animations = [];
@@ -360,11 +358,23 @@
       animations.forEach(animation => animation.cancel());
       overlay.remove();
     };
-    source.decode().then(() => {
+    source.decode().then(async () => {
       if (cancelled) return;
       frame.append(overlay);
       if (number === "35") {
         animations = [pulseCrop(overlay, source.src, [1400, 369, 284, 91], paper, {scale: 1.12})];
+      } else if (number === "37") {
+        for (const row of researchRows) {
+          if (cancelled) return;
+          overlay.replaceChildren();
+          const pulse = pulseCrop(overlay, source.src, ...row, {
+            scale: 1.009, duration: 680, easing: "cubic-bezier(.45,0,.55,1)", peakAt: .5
+          });
+          animations = [pulse];
+          await pulse.finished.catch(() => {});
+        }
+        overlay.remove();
+        return;
       } else {
         const motion = buildMotion(overlay, source.src);
         animations = motion.animations;
