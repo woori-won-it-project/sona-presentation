@@ -1812,22 +1812,6 @@ body.reading>header nav button{padding:.3em .5em}
 #presentation-motion[hidden] { display: none; }
 #presentation-motion:focus-visible { outline: 2px solid #88b9ef; outline-offset: 2px; }
 </style>
-<style>
-.pdf-research-overview, .pdf-research-detail { transition: opacity .38s ease; }
-.pdf-research-detail { opacity: 0; }
-.pdf-research-graph {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: translate(-662px, 45px) scale(.20, .11);
-  transition: transform .48s cubic-bezier(.22,.65,.25,1);
-}
-.pdf-research-page[data-research-expanded] .pdf-research-overview { opacity: 0; }
-.pdf-research-page[data-research-expanded] .pdf-research-detail { opacity: 1; }
-.pdf-research-page[data-research-expanded] .pdf-research-graph { transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  .pdf-research-overview, .pdf-research-detail, .pdf-research-graph { transition: none; }
-}
-</style>
 <script src="gallery-motion-preference.js"></script><style>
 /* Match the original SONA slide header and paper background. */
 #essay .demo-video-frame{background:#faf9f6;container-type:inline-size}
@@ -1902,13 +1886,14 @@ body.reading>header nav button{padding:.3em .5em}
   <div class="problem-frame pdf-frame" style="background:rgb(250,249,246)">
     <svg class="pdf-original" viewBox="0 0 1920 1080" role="img" aria-labelledby="team-roles-title team-roles-description">
       <title id="team-roles-title">팀 구성 및 역할</title>
-      <desc id="team-roles-description">김동하 BE · AI, 페르소나 시뮬레이션, 채점·위험도 분석. 김예지 BE · API, 핵심 API 개발, 비동기·실패 복구. 선예린 서비스 기획 · FE, 요구사항 정의, 화면 설계·개발. 엄지인 프로젝트 관리 · FE, 일정·산출물 관리, FE 개발·시각화. 이승태 팀 운영 · Infra · AI, AWS·CI/CD 구축, 분쟁사례 기반 RAG.</desc>
+      <desc id="team-roles-description">김동하 BE · AI, 페르소나 시뮬레이션, 채점·위험도 분석. 김예지 BE · API, 핵심 API 개발, 비동기·실패 복구. 선예린 서비스 기획 · FE, 요구사항 정의, 화면 설계·개발. 엄지인 프로젝트 관리 · FE, 일정·산출물 관리, FE 개발·시각화. 이승태 팀 운영 · Infra, AWS·CI/CD 구축, 분쟁사례 기반 RAG.</desc>
       <defs>
         <image id="team-roles-source" href="assets/slides/page-004.png" width="1920" height="1080"/>
         <clipPath id="team-roles-chrome">
-          <rect width="1920" height="320"/>
+          <rect width="1920" height="180"/>
           <rect x="1800" y="985" width="120" height="95"/>
         </clipPath>
+        <clipPath id="team-roles-heading"><rect x="680" y="190" width="560" height="110"/></clipPath>
         <clipPath id="team-role-member-1"><rect x="162" y="398" width="192" height="218"/></clipPath>
         <clipPath id="team-role-member-2"><rect x="513" y="398" width="192" height="218"/></clipPath>
         <clipPath id="team-role-member-3"><rect x="864" y="398" width="192" height="218"/></clipPath>
@@ -1916,36 +1901,37 @@ body.reading>header nav button{padding:.3em .5em}
         <clipPath id="team-role-member-5"><rect x="1566" y="398" width="192" height="218"/></clipPath>
       </defs>
       <use href="#team-roles-source" clip-path="url(#team-roles-chrome)"/>
+      <use href="#team-roles-source" clip-path="url(#team-roles-heading)" transform="translate(960 240) scale(1.08) translate(-960 -240)"/>
       <g font-family="P, sans-serif" text-anchor="middle">
         <g class="pdf-team-member" style="--team-member-delay:0ms" aria-label="김동하">
-          <use href="#team-roles-source" clip-path="url(#team-role-member-1)" transform="translate(0 -26)"/>
-          <rect x="93" y="616" width="330" height="62" rx="31" fill="#577a9e"/>
-          <text x="258" y="659" font-size="33" font-weight="590" fill="#fff">BE · AI</text>
-          <text x="258" y="736" font-size="35" font-weight="500" fill="#454b50">페르소나 시뮬레이션<tspan x="258" dy="54">채점·위험도 분석</tspan></text>
+          <use href="#team-roles-source" clip-path="url(#team-role-member-1)" transform="translate(272 478) scale(1.14) translate(-258 -500)"/>
+          <rect x="106" y="622" width="332" height="68" rx="34" fill="#577a9e"/>
+          <text x="272" y="668" font-size="36" font-weight="590" fill="#fff">BE · AI</text>
+          <text x="272" y="747" font-size="39" font-weight="500" fill="#454b50">페르소나 시뮬레이션<tspan x="272" dy="55">채점·위험도 분석</tspan></text>
         </g>
         <g class="pdf-team-member" style="--team-member-delay:85ms" aria-label="김예지">
-          <use href="#team-roles-source" clip-path="url(#team-role-member-2)" transform="translate(0 -26)"/>
-          <rect x="444" y="616" width="330" height="62" rx="31" fill="#577a9e"/>
-          <text x="609" y="659" font-size="33" font-weight="590" fill="#fff">BE · API</text>
-          <text x="609" y="736" font-size="35" font-weight="500" fill="#454b50">핵심 API 개발<tspan x="609" dy="54">비동기·실패 복구</tspan></text>
+          <use href="#team-roles-source" clip-path="url(#team-role-member-2)" transform="translate(616 478) scale(1.14) translate(-609 -500)"/>
+          <rect x="450" y="622" width="332" height="68" rx="34" fill="#577a9e"/>
+          <text x="616" y="668" font-size="36" font-weight="590" fill="#fff">BE · API</text>
+          <text x="616" y="747" font-size="39" font-weight="500" fill="#454b50">핵심 API 개발<tspan x="616" dy="55">비동기·실패 복구</tspan></text>
         </g>
         <g class="pdf-team-member" style="--team-member-delay:170ms" aria-label="선예린">
-          <use href="#team-roles-source" clip-path="url(#team-role-member-3)" transform="translate(0 -26)"/>
-          <rect x="795" y="616" width="330" height="62" rx="31" fill="#577a9e"/>
-          <text x="960" y="659" font-size="33" font-weight="590" fill="#fff">서비스 기획 · FE</text>
-          <text x="960" y="736" font-size="35" font-weight="500" fill="#454b50">요구사항 정의<tspan x="960" dy="54">화면 설계·개발</tspan></text>
+          <use href="#team-roles-source" clip-path="url(#team-role-member-3)" transform="translate(960 478) scale(1.14) translate(-960 -500)"/>
+          <rect x="794" y="622" width="332" height="68" rx="34" fill="#577a9e"/>
+          <text x="960" y="668" font-size="36" font-weight="590" fill="#fff">서비스 기획 · FE</text>
+          <text x="960" y="747" font-size="39" font-weight="500" fill="#454b50">요구사항 정의<tspan x="960" dy="55">화면 설계·개발</tspan></text>
         </g>
         <g class="pdf-team-member" style="--team-member-delay:255ms" aria-label="엄지인">
-          <use href="#team-roles-source" clip-path="url(#team-role-member-4)" transform="translate(0 -26)"/>
-          <rect x="1146" y="616" width="330" height="62" rx="31" fill="#577a9e"/>
-          <text x="1311" y="659" font-size="33" font-weight="590" fill="#fff">프로젝트 관리 · FE</text>
-          <text x="1311" y="736" font-size="35" font-weight="500" fill="#454b50">일정·산출물 관리<tspan x="1311" dy="54">FE 개발·시각화</tspan></text>
+          <use href="#team-roles-source" clip-path="url(#team-role-member-4)" transform="translate(1304 478) scale(1.14) translate(-1311 -500)"/>
+          <rect x="1138" y="622" width="332" height="68" rx="34" fill="#577a9e"/>
+          <text x="1304" y="668" font-size="36" font-weight="590" fill="#fff">프로젝트 관리 · FE</text>
+          <text x="1304" y="747" font-size="39" font-weight="500" fill="#454b50">일정·산출물 관리<tspan x="1304" dy="55">FE 개발·시각화</tspan></text>
         </g>
         <g class="pdf-team-member" style="--team-member-delay:340ms" aria-label="이승태">
-          <use href="#team-roles-source" clip-path="url(#team-role-member-5)" transform="translate(0 -26)"/>
-          <rect x="1497" y="616" width="330" height="62" rx="31" fill="#577a9e"/>
-          <text x="1662" y="659" font-size="33" font-weight="590" fill="#fff">팀 운영 · Infra · AI</text>
-          <text x="1662" y="736" font-size="35" font-weight="500" fill="#454b50">AWS·CI/CD 구축<tspan x="1662" dy="54">분쟁사례 기반 RAG</tspan></text>
+          <use href="#team-roles-source" clip-path="url(#team-role-member-5)" transform="translate(1648 478) scale(1.14) translate(-1662 -500)"/>
+          <rect x="1482" y="622" width="332" height="68" rx="34" fill="#577a9e"/>
+          <text x="1648" y="668" font-size="36" font-weight="590" fill="#fff">팀 운영 · Infra</text>
+          <text x="1648" y="747" font-size="39" font-weight="500" fill="#454b50">AWS·CI/CD 구축<tspan x="1648" dy="55">분쟁사례 기반 RAG</tspan></text>
         </g>
       </g>
     </svg>
@@ -2203,36 +2189,36 @@ body.reading>header nav button{padding:.3em .5em}
       <use href="#persona-steps-source" clip-path="url(#persona-steps-chrome)"/>
       <g font-family="P, sans-serif" text-anchor="middle" fill="#29465d">
         <g class="pdf-persona-step" style="--persona-step-delay:65ms">
-          <text x="297" y="419" font-size="38" font-weight="630">01 서버</text>
+          <text x="297" y="410" font-size="46" font-weight="630">01 서버</text>
           <use href="#persona-steps-source" clip-path="url(#persona-step-icon-1)"
-            transform="translate(297 549) scale(1.14) translate(-297 -505)"/>
-          <text x="297" y="714" font-size="49" font-weight="650">읽기</text>
-          <rect x="113" y="762" width="368" height="120" rx="18" fill="#e8eff4"/>
-          <text x="297" y="812" font-size="35" font-weight="560" fill="#384a56">개인 특성에 따른<tspan x="297" dy="46">문장 선별·마스킹</tspan></text>
+            transform="translate(297 542) scale(1.254) translate(-297 -505)"/>
+          <text x="297" y="721" font-size="56" font-weight="650">읽기</text>
+          <rect x="102" y="770" width="390" height="136" rx="18" fill="#e8eff4"/>
+          <text x="297" y="825" font-size="41" font-weight="560" fill="#384a56">개인 특성에 따른<tspan x="297" dy="50">문장 선별·마스킹</tspan></text>
         </g>
         <g class="pdf-persona-step" style="--persona-step-delay:260ms">
-          <text x="739" y="419" font-size="38" font-weight="630">02 GPT</text>
+          <text x="739" y="410" font-size="46" font-weight="630">02 GPT</text>
           <use href="#persona-steps-source" clip-path="url(#persona-step-icon-2)"
-            transform="translate(739 549) scale(1.14) translate(-739 -505)"/>
-          <text x="739" y="714" font-size="49" font-weight="650">메모 작성</text>
-          <rect x="555" y="762" width="368" height="120" rx="18" fill="#f2eee6"/>
-          <text x="739" y="812" font-size="35" font-weight="560" fill="#384a56">메모 습관과<tspan x="739" dy="46">글자 수 한도 반영</tspan></text>
+            transform="translate(739 542) scale(1.254) translate(-739 -505)"/>
+          <text x="739" y="721" font-size="56" font-weight="650">메모 작성</text>
+          <rect x="544" y="770" width="390" height="136" rx="18" fill="#f2eee6"/>
+          <text x="739" y="825" font-size="41" font-weight="560" fill="#384a56">메모 습관과<tspan x="739" dy="50">글자 수 한도 반영</tspan></text>
         </g>
         <g class="pdf-persona-step" style="--persona-step-delay:455ms">
-          <text x="1181" y="419" font-size="38" font-weight="630">03 GPT</text>
+          <text x="1181" y="410" font-size="46" font-weight="630">03 GPT</text>
           <use href="#persona-steps-source" clip-path="url(#persona-step-icon-3)"
-            transform="translate(1181 549) scale(1.14) translate(-1181 -505)"/>
-          <text x="1181" y="714" font-size="49" font-weight="650">문제 풀이</text>
-          <rect x="997" y="762" width="368" height="120" rx="18" fill="#e8eff4"/>
-          <text x="1181" y="812" font-size="35" font-weight="560" fill="#384a56">메모 기반 답안 선택<tspan x="1181" dy="46">및 근거 기록</tspan></text>
+            transform="translate(1181 542) scale(1.254) translate(-1181 -505)"/>
+          <text x="1181" y="721" font-size="56" font-weight="650">문제 풀이</text>
+          <rect x="986" y="770" width="390" height="136" rx="18" fill="#e8eff4"/>
+          <text x="1181" y="825" font-size="41" font-weight="560" fill="#384a56">메모 기반 답안 선택<tspan x="1181" dy="50">및 근거 기록</tspan></text>
         </g>
         <g class="pdf-persona-step" style="--persona-step-delay:650ms">
-          <text x="1622" y="419" font-size="38" font-weight="630">04 서버</text>
+          <text x="1623" y="410" font-size="46" font-weight="630">04 서버</text>
           <use href="#persona-steps-source" clip-path="url(#persona-step-icon-4)"
-            transform="translate(1622 549) scale(1.14) translate(-1622 -505)"/>
-          <text x="1622" y="714" font-size="49" font-weight="650">채점</text>
-          <rect x="1438" y="762" width="368" height="120" rx="18" fill="#f2eee6"/>
-          <text x="1622" y="835" font-size="35" font-weight="560" fill="#384a56">선택 답안과 정답 비교</text>
+            transform="translate(1623 542) scale(1.254) translate(-1622 -505)"/>
+          <text x="1623" y="721" font-size="56" font-weight="650">채점</text>
+          <rect x="1428" y="770" width="390" height="136" rx="18" fill="#f2eee6"/>
+          <text x="1623" y="850" font-size="41" font-weight="560" fill="#384a56">선택 답안과 정답 비교</text>
         </g>
       </g>
     </svg>
@@ -2248,12 +2234,7 @@ body.reading>header nav button{padding:.3em .5em}
           <rect x="1800" y="985" width="120" height="95"/>
         </clipPath>
       </defs>
-      <g class="pdf-research-overview">
-        <image href="assets/slides/page-044.png" width="1920" height="1080"/>
-        <rect x="187" y="449" width="222" height="44" fill="#e8eff4"/>
-        <text x="298" y="484" text-anchor="middle" font-family="P, sans-serif" font-size="38" font-weight="680" fill="#203a53">꼼꼼히 읽는 정도</text>
-      </g>
-      <g class="pdf-research-detail" aria-hidden="true">
+      <g class="pdf-research-detail">
         <image href="assets/slides/page-044.png" width="1920" height="1080" clip-path="url(#research-slide-chrome)"/>
         <rect y="304" width="1920" height="681" fill="#faf9f6"/>
         <g font-family="P, sans-serif" fill="#29465d">
@@ -7326,7 +7307,6 @@ function Qh() {
   const index = pages.findLastIndex(page => page.offsetTop <= Yt.scrollTop + Yt.clientHeight * .46);
   if (index < 0 || index === activeProblemPage) return;
   const previousPage = pages[activeProblemPage];
-  if (previousPage?.hasAttribute("data-research-expanded")) setResearchExpanded(previousPage, false);
   previousPage?.querySelector(".dispute-collection-result")?.setAttribute("hidden", "");
   if (previousPage?.hasAttribute("data-outcome-step")) {
     delete previousPage.dataset.outcomeStep;
@@ -7357,21 +7337,6 @@ function Qh() {
   const isLastPage = index === pages.length - 1;
   next.textContent = isLastPage ? (nextSection ?? "발표 종료") + " →" : "다음 →";
   next.disabled = isLastPage && !nextSection && !we;
-}
-
-function setResearchExpanded(page, expanded) {
-  page.toggleAttribute("data-research-expanded", expanded);
-  page.querySelector(".pdf-research-overview").setAttribute("aria-hidden", String(expanded));
-  page.querySelector(".pdf-research-detail").setAttribute("aria-hidden", String(!expanded));
-}
-
-function stepResearch(direction) {
-  const page = !Yt.hidden && xe?.querySelector(".pdf-research-page.current");
-  if (!page) return false;
-  const expanded = direction > 0;
-  if (page.hasAttribute("data-research-expanded") === expanded) return false;
-  setResearchExpanded(page, expanded);
-  return true;
 }
 
 function stepProjectResults(direction) {
@@ -7436,7 +7401,7 @@ function stepProblem(direction, immediate = false) {
   if(direction>0&&document.querySelector(".persona-compare-screen,.memory-memo-screen,.report-focus-screen,.tech-vector-example"))immediate=true;
   if (window.sonaMemoryMemoStep?.(direction)) return;
   if (window.sonaPersonaCompareStep?.(direction)) return;
-  if (window.sonaTechFocusStep?.(direction) || window.sonaMetricsStep?.(direction) || stepResearch(direction) || stepProjectResults(direction) || stepOutcomeFocus(direction)) return;
+  if (window.sonaTechFocusStep?.(direction) || window.sonaMetricsStep?.(direction) || stepProjectResults(direction) || stepOutcomeFocus(direction)) return;
   if (direction < 0 && activeProblemPage === 0) {
     if (we) fi();
   } else if (direction > 0 && activeProblemPage === xe.querySelectorAll(".problem-page").length - 1) {
@@ -7476,7 +7441,7 @@ addEventListener("wheel", event => {
   event.preventDefault();
   const now = performance.now();
   const direction = Math.sign(event.deltaY);
-  if (now - lastProblemWheel > 220 && !stepResearch(direction) && !stepOutcomeFocus(direction)) or(activeProblemPage + direction);
+  if (now - lastProblemWheel > 220 && !stepOutcomeFocus(direction)) or(activeProblemPage + direction);
   lastProblemWheel = now;
 }, { passive: false });
 
@@ -7542,7 +7507,7 @@ function e0(i,t){let e=["0","50%","100%"],n=i?["\uD55C\uB3C4\uB97C \uCCAB \uC904
   co();
   if (Yt.hidden) Fi();
   r0(scene - filmScenes);
-}function zl(i){if(i<0)return;if(i>=_s.length){kl();return}De=i;let[t,e]=_s[i];Qt!==t&&(co(),Yt.hidden||fi(),Yn(t)),mn=[t,e],Bl(),!we||Te>.995&&Math.abs(En-galleryPosition(t))<.005?jh():qn()}function kl(){let i=De>=0;at("#tour-cover").hidden=true;mn=null,De=-1,document.body.classList.remove("touring"),co(),i&&we?(Yt.hidden||fi(),ro()):!we&&Yt.hidden&&Fi()}function ho(i){if(window.sonaFeatureExplanationDirection?.(i)===0||window.sonaTechFocusStep?.(i)||window.sonaMetricsStep?.(i)||stepResearch(i)||stepProjectResults(i)||stepOutcomeFocus(i))return;if(clearTimeout(Fl),ao=!1,De>=0){zl(De+i);return}Li+i>=di[Qt]?(co(),Fi()):Li+i>=0&&lo(Li+i)}at("#quick").onclick=()=>{Ui();Yt.hidden||fi();Yn(teamWork)};at("#tour").onclick=()=>tu(!1);function tu(problemOnly, startSection = problemOnly ? 0 : teamWork) {
+}function zl(i){if(i<0)return;if(i>=_s.length){kl();return}De=i;let[t,e]=_s[i];Qt!==t&&(co(),Yt.hidden||fi(),Yn(t)),mn=[t,e],Bl(),!we||Te>.995&&Math.abs(En-galleryPosition(t))<.005?jh():qn()}function kl(){let i=De>=0;at("#tour-cover").hidden=true;mn=null,De=-1,document.body.classList.remove("touring"),co(),i&&we?(Yt.hidden||fi(),ro()):!we&&Yt.hidden&&Fi()}function ho(i){if(window.sonaFeatureExplanationDirection?.(i)===0||window.sonaTechFocusStep?.(i)||window.sonaMetricsStep?.(i)||stepProjectResults(i)||stepOutcomeFocus(i))return;if(clearTimeout(Fl),ao=!1,De>=0){zl(De+i);return}Li+i>=di[Qt]?(co(),Fi()):Li+i>=0&&lo(Li+i)}at("#quick").onclick=()=>{Ui();Yt.hidden||fi();Yn(teamWork)};at("#tour").onclick=()=>tu(!1);function tu(problemOnly, startSection = problemOnly ? 0 : teamWork) {
   const slides = problemOnly ? so.filter(([section]) => section === 0) : so;
   _s = [];
   for (const [section, slide] of slides) {
