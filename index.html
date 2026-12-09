@@ -2581,39 +2581,57 @@ body.reading>header nav button{padding:.3em .5em}
 </div></div></section>
 <section class="leaf problem-page pdf-page pdf-direction-page" data-pdf-page="81" aria-label="PDF 81페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><svg class="pdf-original" viewBox="0 0 1920 1080" role="img" aria-label="향후 발전 방향">
   <defs>
-    <clipPath id="pdf-direction-artwork">
-      <rect width="1920" height="520"/>
-      <rect y="770" width="1920" height="310"/>
-    </clipPath>
-    <g id="pdf-direction-source">
-      <image href="assets/slides/page-081.png" width="1920" height="1080" clip-path="url(#pdf-direction-artwork)"/>
-      <g font-family="P, sans-serif">
-        <text transform="translate(380 573.79) scale(1.0297 1.0513)" text-anchor="middle" font-size="44" font-weight="600" fill="#293f56">금융상품 적용 범위 확대</text>
-        <text transform="translate(113.95 644.43) scale(1.0477 1.0811)" font-size="38" font-weight="500" fill="#4b5967">금융회사 내부 민원, 분쟁 데이터로</text>
-        <text transform="translate(131.96 695.91) scale(1.0429 1.0294)" font-size="38" font-weight="500" fill="#4b5967">카드와 대출 등 상품별 오해 반영</text>
-        <text transform="translate(223.00 757.10) scale(1.0095 0.9677)" font-size="34" font-weight="600" fill="#577a9e">금융회사와 데이터 협력</text>
-        <text transform="translate(794.00 573.79) scale(1.0243 1.0513)" font-size="44" font-weight="600" fill="#293f56">실제 소비자와 비교</text>
-        <text transform="translate(716.96 643.82) scale(1.0448 1.0606)" font-size="38" font-weight="500" fill="#4b5967">동일한 설명서와 질문 응답 비교</text>
-        <text transform="translate(773.96 695.91) scale(1.0448 1.0294)" font-size="38" font-weight="500" fill="#4b5967">정답률과 오해 패턴 확인</text>
-        <text transform="translate(795.00 757.10) scale(1.0102 0.9677)" font-size="34" font-weight="600" fill="#577a9e">실험 결과 활용 범위 판단</text>
-        <text transform="translate(1388.00 573.90) scale(1.0251 1.0250)" font-size="44" font-weight="600" fill="#293f56">실무 적용 후 검증</text>
-        <text transform="translate(1292.96 643.91) scale(1.0429 1.0294)" font-size="38" font-weight="500" fill="#4b5967">기존 검수 절차와 필요 정보 확인</text>
-        <text transform="translate(1269.96 695.91) scale(1.0445 1.0294)" font-size="38" font-weight="500" fill="#4b5967">적용 후 검수 시간과 민원 감소 측정</text>
-        <text transform="translate(1364.00 758.00) scale(1.0122 1.0000)" font-size="34" font-weight="600" fill="#577a9e">보험사 담당자의 실무 검증</text>
-      </g>
-    </g>
-    <clipPath id="pdf-direction-static">
+    <clipPath id="pdf-direction-chrome">
       <rect width="1920" height="400"/>
-      <rect y="775" width="1920" height="305"/>
+      <rect y="985" width="1920" height="95"/>
     </clipPath>
-    <clipPath id="pdf-direction-first"><rect x="96" y="400" width="570" height="375"/></clipPath>
-    <clipPath id="pdf-direction-second"><rect x="690" y="400" width="541" height="375"/></clipPath>
-    <clipPath id="pdf-direction-third"><rect x="1245" y="400" width="586" height="375"/></clipPath>
+    <clipPath id="pdf-direction-badges">
+      <rect y="421" width="1920" height="72"/>
+    </clipPath>
+    <image id="pdf-direction-artwork" href="assets/slides/page-081.png" width="1920" height="1080"/>
+    <clipPath id="pdf-direction-first"><rect x="96" y="400" width="570" height="105"/></clipPath>
+    <clipPath id="pdf-direction-second"><rect x="690" y="400" width="541" height="105"/></clipPath>
+    <clipPath id="pdf-direction-third"><rect x="1245" y="400" width="586" height="105"/></clipPath>
   </defs>
-  <use href="#pdf-direction-source" clip-path="url(#pdf-direction-static)"/>
-  <use class="pdf-direction-item" href="#pdf-direction-source" clip-path="url(#pdf-direction-first)" style="--pdf-delay:0ms"/>
-  <use class="pdf-direction-item" href="#pdf-direction-source" clip-path="url(#pdf-direction-second)" style="--pdf-delay:165ms"/>
-  <use class="pdf-direction-item" href="#pdf-direction-source" clip-path="url(#pdf-direction-third)" style="--pdf-delay:330ms"/>
+  <use href="#pdf-direction-artwork" clip-path="url(#pdf-direction-chrome)"/>
+  <g fill="#547697" aria-hidden="true">
+    <path d="M155 658H1765" stroke="#547697" stroke-width="4"/>
+    <circle cx="380" cy="658" r="9"/>
+    <circle cx="960" cy="658" r="9"/>
+    <circle cx="1540" cy="658" r="9"/>
+  </g>
+  <g font-family="P, sans-serif" text-anchor="middle" fill="#293f56">
+    <g class="pdf-direction-item" style="--pdf-delay:0ms">
+      <g clip-path="url(#pdf-direction-first)"><use href="#pdf-direction-artwork" clip-path="url(#pdf-direction-badges)"/></g>
+      <text x="380" y="575" font-size="48" font-weight="700">금융상품 적용 범위 확대</text>
+      <g fill="#d3dfe6">
+        <rect x="126" y="708" width="200" height="70" rx="14"/>
+        <rect x="346" y="708" width="288" height="70" rx="14"/>
+      </g>
+      <text x="226" y="755" font-size="36" font-weight="600">카드·대출</text>
+      <text x="490" y="755" font-size="36" font-weight="600">민원·분쟁 데이터</text>
+    </g>
+    <g class="pdf-direction-item" style="--pdf-delay:165ms">
+      <g clip-path="url(#pdf-direction-second)"><use href="#pdf-direction-artwork" clip-path="url(#pdf-direction-badges)"/></g>
+      <text x="960" y="575" font-size="48" font-weight="700">실제 소비자와 비교</text>
+      <g fill="#d3dfe6">
+        <rect x="745" y="708" width="194" height="70" rx="14"/>
+        <rect x="959" y="708" width="216" height="70" rx="14"/>
+      </g>
+      <text x="842" y="755" font-size="36" font-weight="600">정답률</text>
+      <text x="1067" y="755" font-size="36" font-weight="600">오해 패턴</text>
+    </g>
+    <g class="pdf-direction-item" style="--pdf-delay:330ms">
+      <g clip-path="url(#pdf-direction-third)"><use href="#pdf-direction-artwork" clip-path="url(#pdf-direction-badges)"/></g>
+      <text x="1540" y="575" font-size="48" font-weight="700">실무 적용 후 검증</text>
+      <g fill="#d3dfe6">
+        <rect x="1312" y="708" width="218" height="70" rx="14"/>
+        <rect x="1550" y="708" width="218" height="70" rx="14"/>
+      </g>
+      <text x="1421" y="755" font-size="36" font-weight="600">검수 시간</text>
+      <text x="1659" y="755" font-size="36" font-weight="600">민원 감소</text>
+    </g>
+  </g>
 </svg></div></section>
 <section class="leaf problem-page pdf-page pdf-closing-page" data-pdf-page="82" aria-label="PDF 82페이지">
   <div class="problem-frame pdf-frame" style="background:rgb(250,249,246)">
