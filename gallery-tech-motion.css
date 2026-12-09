@@ -20,6 +20,21 @@
   pointer-events: none;
 }
 
+#essay .pdf-page[data-tech-motion="34"] .tech-vector-example {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  background: rgba(34, 53, 69, .16);
+  backdrop-filter: blur(4px) saturate(.7);
+  pointer-events: none;
+}
+
+#essay .pdf-page[data-tech-motion="34"] .tech-vector-example svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 #essay.tech-section .pdf-frame .tech-lens-repair {
   position: absolute;
   display: block;

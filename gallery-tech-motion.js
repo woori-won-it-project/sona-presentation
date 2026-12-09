@@ -23,7 +23,7 @@
   ];
   const sessionCards = [[95, 426, 413, 439], [534, 426, 413, 439],
     [973, 426, 413, 439], [1412, 426, 413, 439]];
-  const focusSteps = {"41": 2, "43": 3};
+  const focusSteps = {"34": 2, "41": 2};
   let activePage = null;
   let profilePage = null;
   let profileLens = null;
@@ -259,46 +259,76 @@
     });
   }
 
+  function showVectorExample(frame) {
+    const overlay = document.createElement("div");
+    overlay.className = "tech-vector-example";
+    overlay.innerHTML = `
+      <svg viewBox="0 0 1920 1080" role="img" aria-labelledby="tech-vector-example-title"
+           font-family="P, sans-serif" text-anchor="middle">
+        <title id="tech-vector-example-title">벡터 검색 예시</title>
+        <rect x="260" y="194" width="1400" height="692" rx="28" fill="#fff"/>
+        <g fill="#edf2f5">
+          <rect x="335" y="273" width="520" height="220" rx="20"/>
+          <rect x="1065" y="273" width="520" height="220" rx="20"/>
+        </g>
+        <g fill="#4b6274" font-size="38" font-weight="600">
+          <text x="595" y="346">검색어</text>
+          <text x="1325" y="346">실제 고객 표현 예시</text>
+        </g>
+        <g fill="#29465d" font-size="54" font-weight="700">
+          <text x="595" y="435">감액</text>
+          <text x="1325" y="435">보험금을 반만 받았다</text>
+        </g>
+        <path d="M921 383h76m-27-23 27 23-27 23" fill="none" stroke="#557a99"
+              stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="335" y="547" width="520" height="260" rx="20" fill="#e7e7e7"/>
+        <rect x="1065" y="547" width="520" height="260" rx="20" fill="#ddeccf"/>
+        <g font-size="52" font-weight="700">
+          <text x="595" y="626" fill="#505458">키워드 검색</text>
+          <text x="1325" y="626" fill="#30492a">벡터 검색</text>
+        </g>
+        <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m580 655 30 30m0-30-30 30" stroke="#62666a"/>
+          <path d="m1309 673 11 11 21-28" stroke="#3d5a31"/>
+        </g>
+        <g font-size="39" font-weight="600">
+          <text x="595" y="757" fill="#505458">일치하는 단어 없음</text>
+          <text x="1325" y="757" fill="#30492a">유사한 의미 탐색</text>
+        </g>
+      </svg>`;
+    frame.append(overlay);
+    if (!reducedMotion.matches) {
+      overlay.animate([{opacity: 0}, {opacity: 1}], {duration: 240, easing: contentEase});
+    }
+    return overlay;
+  }
+
   function renderFocus() {
+    const vectorExample = focusPage?.dataset.techMotion === "34";
+    if (vectorExample && focusStep !== 1 && focusOverlay?.classList.contains("tech-vector-example") && !reducedMotion.matches) {
+      const overlay = focusOverlay;
+      const opacity = getComputedStyle(overlay).opacity;
+      overlay.getAnimations().forEach(animation => animation.cancel());
+      const exit = overlay.animate([{opacity}, {opacity: 0}], {duration: 180, easing: contentEase, fill: "forwards"});
+      exit.finished.then(() => {
+        overlay.remove();
+        if (focusOverlay === overlay) focusOverlay = null;
+      }, () => {});
+      return;
+    }
     focusOverlay?.getAnimations({subtree: true}).forEach(animation => animation.cancel());
     focusOverlay?.remove();
     focusOverlay = null;
     if (!focusPage) return;
-    const slide = focusPage.dataset.techMotion;
-    if (!focusStep && slide !== "41") return;
-
     const frame = focusPage.querySelector(".pdf-frame");
+    if (vectorExample) {
+      if (focusStep === 1) focusOverlay = showVectorExample(frame);
+      return;
+    }
     focusOverlay = node("svg", {
       class: "tech-slide-motion tech-slide-focus", viewBox: "0 0 1920 1080", "aria-hidden": "true", focusable: "false"
     }, frame);
-    if (slide === "41") {
-      renderRecovery(focusOverlay, frame.querySelector(".pdf-original").src, focusStep);
-      return;
-    }
-    if (focusStep === 2) {
-      const badge = [1017, 834, 330, 74];
-      if (reducedMotion.matches) {
-        rectangle(focusOverlay, badge, {rx: 12, fill: "none", stroke: blue, "stroke-width": 3});
-        return;
-      }
-      const clip = node("clipPath", {id: "tech-quality-badge"}, focusOverlay);
-      rectangle(clip, badge, {rx: 12});
-      const artwork = node("g", {"clip-path": "url(#tech-quality-badge)"}, focusOverlay);
-      artwork.style.transformOrigin = "1182px 871px";
-      node("image", {href: frame.querySelector(".pdf-original").src, width: 1920, height: 1080}, artwork);
-      artwork.animate([
-        {transform: "scale(1)", easing: settle},
-        {transform: "scale(1.055)", offset: .4, easing: settle},
-        {transform: "scale(1)"}
-      ], {duration: 540}).finished.then(() => artwork.remove(), () => {});
-      return;
-    }
-
-    const bounds = focusStep === 1 ? [553, 390, 370, 544] : [1485, 696, 283, 94];
-    const highlight = rectangle(focusOverlay, bounds, {rx: 18, fill: blue, opacity: .10});
-    if (!reducedMotion.matches) {
-      highlight.animate([{opacity: 0}, {opacity: .10}], {duration: 330, easing: settle});
-    }
+    renderRecovery(focusOverlay, frame.querySelector(".pdf-original").src, focusStep);
   }
 
   window.sonaTechFocusStep = direction => {
