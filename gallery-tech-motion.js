@@ -225,11 +225,6 @@
       sessionCards.forEach((bounds, index) => {
         revealGroup(bounds, index * 120, "translateX(-18px)", 400, contentEase, true);
       });
-    },
-    42({revealGroup}) {
-      // Include the incoming arrow in the same crop as the next column.
-      const groups = [[155, 397, 511, 535], [670, 397, 544, 535], [1220, 397, 554, 535]];
-      groups.forEach((bounds, index) => revealGroup(bounds, 140 + index * 360, "translateX(-14px)", 640, settle));
     }
   };
 
