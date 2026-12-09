@@ -1,0 +1,14 @@
+.memory-memo-screen{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:6px;box-sizing:border-box;background:#faf9f6;outline:0}
+.memory-memo-screen img{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;object-fit:contain;margin:0}
+.memory-memo-screen.memory-memo-intro,.memory-memo-screen.memory-memo-comparison{background:rgba(34,53,69,.16);backdrop-filter:blur(4px) saturate(.7);padding:2vh 2vw}
+.memory-memo-window{width:min(92vw,calc(84dvh * 1.7777778));aspect-ratio:16/9;max-width:100%;max-height:100%;overflow:hidden;border:1px solid rgba(255,255,255,.9);border-radius:28px;background:rgba(255,255,255,.84);box-shadow:0 24px 80px #18304426;backdrop-filter:blur(12px);box-sizing:border-box}
+.memory-memo-comparison-window{display:grid;grid-template-rows:clamp(28px,4vh,46px) minmax(0,1fr);gap:4px;padding:clamp(8px,.8vw,16px);width:min(96vw,calc(92dvh * 1.7777778))}
+.memo-comparison-branch{width:100%;height:100%;min-height:0}
+.memo-comparison-branch svg{display:block;width:100%;height:100%}
+.memo-comparison-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;width:100%;height:100%;min-height:0}
+.memo-comparison-card{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;min-width:0;min-height:0;margin:0;padding:0}
+.memo-comparison-card h2{margin:0;text-align:center;font-family:P,'Malgun Gothic',sans-serif;font-size:clamp(24px,2.3vw,44px);font-weight:700;line-height:1.2;color:#29465d}
+.memory-memo-comparison .memo-comparison-card img{object-position:center top;align-self:start}
+.memo-comparison-heading{display:flex;align-items:center;justify-content:center;gap:clamp(8px,.8vw,14px);min-width:0}
+.memory-memo-comparison .memo-comparison-card .memo-persona-character{width:clamp(44px,4vw,64px);height:clamp(44px,5.5vh,64px);flex:none;align-self:center;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 4px #29465d12)}
+.memory-memo-comparison .memo-comparison-card>img[src$="memo-financial-knowledge-low.png"]{width:90%;justify-self:center}
