@@ -3,7 +3,6 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const namespace = "http://www.w3.org/2000/svg";
   const paper = "#faf9f6";
-  const blue = "#547697";
   const settle = "cubic-bezier(.25,.1,.25,1)";
   const contentEase = "cubic-bezier(.2,.65,.25,1)";
   const contentDuration = 550;
@@ -18,7 +17,7 @@
   };
   const sessionCards = [[95, 426, 413, 439], [534, 426, 413, 439],
     [973, 426, 413, 439], [1412, 426, 413, 439]];
-  const focusSteps = {"34": 2, "38": 3, "41": 2};
+  const focusSteps = {"34": 1, "38": 3, "41": 2};
   let activePage = null;
   let profilePage = null;
   let profileLens = null;
@@ -155,19 +154,6 @@
       ], {delay, duration, fill: "both"});
     }
 
-    function send(x, y, endX, delay, {duration = 410, color = blue, length = 30, width = 4} = {}) {
-      const signal = node("line", {
-        x1: x, x2: x + length, y1: y, y2: y, stroke: color,
-        "stroke-width": width, "stroke-linecap": "round", opacity: 0
-      }, svg);
-      play(signal, [
-        {opacity: 0, transform: "translateX(0px)"},
-        {opacity: .84, offset: .22},
-        {opacity: .84, offset: .72},
-        {opacity: 0, transform: `translateX(${endX - x - length}px)`}
-      ], {delay, duration, easing: settle});
-    }
-
     function downloadLens(delay = 0) {
       collaborationLens(svg, 38, source);
       if (delay && !reducedMotion.matches) {
@@ -203,19 +189,11 @@
       playBar();
     }
 
-    return {animations, reveal, revealGroup, send, downloadLens, progressLens};
+    return {animations, reveal, revealGroup, downloadLens, progressLens};
   }
 
   // These keys use the printed slide numbers. Slides without a sequence stay static.
   const sequences = {
-    33({reveal}) {
-      const boxes = [[198, 384, 490, 592], [790, 453, 937, 158], [790, 612, 937, 170], [790, 782, 937, 169]];
-      boxes.forEach((bounds, index) => reveal(bounds, 65 + index * 195, contentDuration, contentEase));
-    },
-    34({reveal, send}) {
-      [[380, 678], [811, 1107], [1243, 1539]].forEach(([start, end], index) => send(start, 471, end, 510 + index * 570));
-      reveal([300, 838, 1291, 130], 2180, contentDuration, contentEase);
-    },
     39({progressLens}) {
       progressLens();
     },
@@ -253,7 +231,7 @@
     });
   }
 
-  function showVectorExample(frame) {
+  function showVectorExample() {
     const overlay = document.createElement("div");
     overlay.className = "tech-vector-example";
     overlay.innerHTML = `
@@ -274,40 +252,29 @@
         <rect x="335" y="482" width="565" height="338" rx="20" fill="#e7e7e7"/>
         <rect x="1020" y="482" width="565" height="338" rx="20" fill="#d6e5ef"/>
         <g font-size="47" style="font-variation-settings:'wght' 610">
-          <text x="617.5" y="548" fill="#505458">키워드 검색</text>
-          <text x="1302.5" y="548" fill="#29465d">벡터 검색</text>
+          <text x="617.5" y="557" fill="#505458">키워드 검색</text>
+          <text x="1302.5" y="557" fill="#29465d">벡터 검색</text>
         </g>
         <g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
           <g stroke="#62666a">
-            <circle cx="500" cy="612" r="18"/>
-            <path d="m494 606 12 12m0-12-12 12"/>
-            <path d="M398 671h18l10 10v22a3 3 0 0 1-3 3h-25a3 3 0 0 1-3-3v-29a3 3 0 0 1 3-3Zm18 0v10h10m-24 8h17m-17 8h12"/>
+            <path d="M398 635h18l10 10v22a3 3 0 0 1-3 3h-25a3 3 0 0 1-3-3v-29a3 3 0 0 1 3-3Zm18 0v10h10m-24 8h17m-17 8h12"/>
           </g>
           <g stroke="#29465d">
-            <circle cx="1185" cy="612" r="18"/>
-            <path d="m1176 612 6 6 12-13"/>
-            <path d="M1083 671h18l10 10v22a3 3 0 0 1-3 3h-25a3 3 0 0 1-3-3v-29a3 3 0 0 1 3-3Zm18 0v10h10m-24 8h17m-17 8h12"/>
+            <path d="M1083 635h18l10 10v22a3 3 0 0 1-3 3h-25a3 3 0 0 1-3-3v-29a3 3 0 0 1 3-3Zm18 0v10h10m-24 8h17m-17 8h12"/>
           </g>
         </g>
-        <g font-size="36" style="font-variation-settings:'wght' 620">
-          <text x="640" y="627" fill="#505458">검색 결과 없음</text>
-          <text x="1325" y="627" fill="#29465d">유사 사례 발견</text>
-        </g>
         <g style="font-variation-settings:'wght' 540">
-          <text x="632.5" y="703" fill="#505458" font-size="39">‘감액’이라는 단어가 없음</text>
-          <text x="1317.5" y="703" fill="#29465d" font-size="46">보험금을 <tspan fill="#203f59" style="font-variation-settings:'wght' 700">반만 받았다</tspan></text>
+          <text x="632.5" y="667" fill="#505458" font-size="42">‘감액’이라는 단어가 없음</text>
+          <text x="1317.5" y="667" fill="#29465d" font-size="42">보험금을 <tspan fill="#203f59" style="font-variation-settings:'wght' 700">반만 받았다</tspan></text>
         </g>
-        <path d="M390 737h455m230 0h455" fill="none" stroke="#557a99" stroke-opacity=".3" stroke-width="2"/>
+        <path d="M390 713h455m230 0h455" fill="none" stroke="#557a99" stroke-opacity=".3" stroke-width="2"/>
         <g font-size="34" style="font-variation-settings:'wght' 580">
-          <text x="617.5" y="783" fill="#505458">단어 일치 기반</text>
-          <text x="1302.5" y="783" fill="#365c77">의미 유사성 기반</text>
+          <text x="617.5" y="770" fill="#505458">단어 일치 기반</text>
+          <text x="1302.5" y="770" fill="#365c77">의미 유사성 기반</text>
         </g>
         </g>
       </svg>`;
     document.body.append(overlay);
-    if (!reducedMotion.matches) {
-      overlay.animate([{opacity: 0}, {opacity: 1}], {duration: 240, easing: contentEase});
-    }
     return overlay;
   }
 
@@ -354,7 +321,7 @@
     }
     const frame = focusPage.querySelector(".pdf-frame");
     if (vectorExample) {
-      if (focusStep === 1) focusOverlay = showVectorExample(frame);
+      if (focusStep === 1) focusOverlay = showVectorExample();
       return;
     }
     focusOverlay = node("svg", {
