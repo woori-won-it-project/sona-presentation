@@ -1,0 +1,3 @@
+.persona-compare-screen{position:fixed;inset:0;z-index:2147483646;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px;box-sizing:border-box;background:#faf9f6;outline:0}
+.persona-compare-screen img{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;object-fit:contain;margin:0}
+.persona-compare-screen::after{content:"";position:absolute;left:50%;top:5%;bottom:5%;width:1px;transform:translateX(-50%);background:#b7c6d2;pointer-events:none}

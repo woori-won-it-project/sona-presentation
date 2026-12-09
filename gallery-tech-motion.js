@@ -13,8 +13,8 @@
     38: {center: [1069.94, 481.94], radius: 131.08, source: [865, 416], sourceRadius: 48,
       sourceRepair: ["page-046-lens-clean.png", 852, 350, 373, 263],
       artwork: ["pdf-download-lens-button.png", 955.94, 447.284, 228, 69.312], fill: "#f7fafd"},
-    39: {center: [1562.5, 518], radius: 295.5 * .85, source: [932, 520],
-      artwork: ["analysis-progress-lens.png", 1340, 316, 444, 444], fill: "#f3f7fa"}
+    39: {center: [1500, 660], radius: 361.692, source: [932, 520],
+      artwork: ["analysis-progress-lens.svg", 1179.6, 369.12, 639.36, 639.36], fill: "#f6fbff"}
   };
   const researchRows = [
     [[125, 440, 1654, 107], "#f8f7f3"],
@@ -184,19 +184,20 @@
 
     function progressLens() {
       const {lens, content, defs} = collaborationLens(svg, 39);
-      const track = [1399, 634, 385, 8];
-      rectangle(content, [1398, 632, 387, 11], {fill: "white"});
-      rectangle(node("clipPath", {id: "tech-progress-track"}, defs), track, {rx: 5});
-      const bar = node("g", {"clip-path": "url(#tech-progress-track)"}, content);
+      const {artwork: [, x, y, width]} = lensDesigns[39];
+      const progress = node("g", {transform: `translate(${x} ${y}) scale(${width / 382})`}, content);
+      const track = [52, 277, 270, 6];
+      rectangle(node("clipPath", {id: "tech-progress-track"}, defs), track, {rx: 3});
+      const bar = node("g", {"clip-path": "url(#tech-progress-track)"}, progress);
       rectangle(bar, track, {fill: "#e8eff6"});
-      const fill = rectangle(bar, [1534, 634, 189, 8], {fill: "#577a9e", rx: 4});
+      const fill = rectangle(bar, [146, 277, 132, 6], {fill: "#577a9e", rx: 3});
       if (reducedMotion.matches) return;
 
       const playBar = () => {
-        fill.setAttribute("x", 1399);
+        fill.setAttribute("x", 52);
         play(fill, [
-          {transform: "translateX(-189px)"},
-          {transform: "translateX(385px)"}
+          {transform: "translateX(-132px)"},
+          {transform: "translateX(270px)"}
         ], {duration: 2200, iterations: Infinity, easing: "cubic-bezier(.4,0,.6,1)"});
       };
       play(lens, [
@@ -280,6 +281,7 @@
       <svg viewBox="0 0 1920 1080" role="img" aria-labelledby="tech-vector-example-title"
            font-family="P, sans-serif" text-anchor="middle" style="font-synthesis:none">
         <title id="tech-vector-example-title">‘감액’을 검색한다면?</title>
+        <g class="tech-vector-example-content" transform="translate(960 540) scale(1.2) translate(-960 -540)">
         <rect x="232" y="180" width="1456" height="720" rx="28" fill="#fff"/>
         <text x="960" y="269" fill="#29465d" font-size="51" style="font-variation-settings:'wght' 630">‘감액’을 검색한다면?</text>
         <rect x="650" y="306" width="620" height="80" rx="18" fill="#f1f5f8" stroke="#b0c3d1" stroke-width="3"/>
@@ -320,6 +322,7 @@
         <g font-size="34" style="font-variation-settings:'wght' 580">
           <text x="617.5" y="783" fill="#505458">단어 일치 기반</text>
           <text x="1302.5" y="783" fill="#365c77">의미 유사성 기반</text>
+        </g>
         </g>
       </svg>`;
     frame.append(overlay);
@@ -367,7 +370,7 @@
   };
 
   function syncProfile(current) {
-    const page = current?.dataset.techMotion === "35" && current.classList.contains("profile-expanded") ? current : null;
+    const page = current?.dataset.techMotion === "35" && !current.hasAttribute("data-persona-compare-only") && current.classList.contains("profile-expanded") ? current : null;
     if (page === profilePage) return;
     profileLens?.remove();
     profilePage = page;
@@ -416,7 +419,7 @@
       if (number === "40") overlay.replaceChildren();
       else frame.append(overlay);
       if (number === "35") {
-        animations = [pulseCrop(overlay, source.src, [1400, 369, 284, 91], paper, {scale: 1.12})];
+        animations = [pulseCrop(overlay, source.src, [1298, 345, 535, 125], paper, {scale: 1.12})];
       } else if (number === "37") {
         for (const row of researchRows) {
           if (cancelled) return;

@@ -2,7 +2,7 @@
 (()=>{
  const detail=document.querySelector('#detail');let active=null;
  function sync(){
-  const page=detail.hidden?null:detail.querySelector('.pdf-page[data-pdf-page="42"].current');
+  const page=detail.hidden?null:detail.querySelector('.pdf-page[data-pdf-page="42"]:not([data-persona-compare-only]).current');
   if(page===active)return;
   active?.classList.remove('profile-expanded');active=page;
   active?.classList.remove('profile-expanded');
