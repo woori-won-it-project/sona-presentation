@@ -150,7 +150,7 @@ body.reading>header nav button{padding:.3em .5em}
 #essay .problem-counter{min-width:2.8em}
 
 /* Hide detail controls while the document is in fullscreen presentation mode. */
-:fullscreen body.reading>header,:fullscreen #essay .problem-nav{display:none!important}
+:fullscreen body.reading>header,:fullscreen #essay .problem-nav,:fullscreen #pilot{display:none!important}
 :fullscreen #essay .pdf-page{--pdf-top:.5svh;--pdf-bottom:.5svh;padding:.5svh .5vw}
 :fullscreen #essay .pdf-page .pdf-frame{width:min(100%,calc(99svh * 1.7777778));max-width:none;aspect-ratio:16/9;min-height:0}
 :fullscreen #detail{scrollbar-width:none}
