@@ -6,6 +6,17 @@
 <link rel="preload" as="image" href="assets/slides/page-040.png">
 <link rel="stylesheet" href="gallery-tech-motion.css">
 <style>
+@media (prefers-reduced-motion: no-preference) {
+  #essay .pdf-team-roles-page.current .pdf-team-member {
+    animation: pdf-team-member-enter 320ms ease-out var(--team-member-delay) both;
+  }
+  @keyframes pdf-team-member-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+</style>
+<style>
 #essay .pdf-search-ranking-page.current .pdf-original { animation: none; visibility: visible; }
 
 #essay .pdf-persona-steps-page.current .pdf-original { animation: none; visibility: visible; }
@@ -31,6 +42,14 @@
 #essay .closing-persona-content > g { mix-blend-mode: plus-lighter; }
 </style>
 <link rel="stylesheet" href="gallery-feature-explainer.css">
+<style>
+#essay .pdf-page.pdf-feature-overview.current .pdf-original { animation: none; visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  #essay .pdf-feature-overview.current .pdf-feature-overview-stage {
+    animation: pdf-content-enter 360ms cubic-bezier(.2,.65,.25,1) var(--feature-stage-delay) both;
+  }
+}
+</style>
 <style>
 .pdf-section-heading{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .pdf-section-heading-text{fill:#3b638d;font:600 34.667px P,sans-serif;font-variation-settings:"wght" 600;font-synthesis:none}
@@ -1793,6 +1812,22 @@ body.reading>header nav button{padding:.3em .5em}
 #presentation-motion[hidden] { display: none; }
 #presentation-motion:focus-visible { outline: 2px solid #88b9ef; outline-offset: 2px; }
 </style>
+<style>
+.pdf-research-overview, .pdf-research-detail { transition: opacity .38s ease; }
+.pdf-research-detail { opacity: 0; }
+.pdf-research-graph {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translate(-662px, 45px) scale(.20, .11);
+  transition: transform .48s cubic-bezier(.22,.65,.25,1);
+}
+.pdf-research-page[data-research-expanded] .pdf-research-overview { opacity: 0; }
+.pdf-research-page[data-research-expanded] .pdf-research-detail { opacity: 1; }
+.pdf-research-page[data-research-expanded] .pdf-research-graph { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pdf-research-overview, .pdf-research-detail, .pdf-research-graph { transition: none; }
+}
+</style>
 <script src="gallery-motion-preference.js"></script><style>
 /* Match the original SONA slide header and paper background. */
 #essay .demo-video-frame{background:#faf9f6;container-type:inline-size}
@@ -1808,23 +1843,18 @@ body.reading>header nav button{padding:.3em .5em}
 .architecture-zoom-screen{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:6px;box-sizing:border-box;background:#fff;outline:0}
 .architecture-zoom-screen svg{display:block;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}
 
-</style><style>
-.persona-compare-screen{position:fixed;inset:0;z-index:2147483646;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px;box-sizing:border-box;background:#faf9f6;outline:0}
-.persona-compare-screen img{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;object-fit:contain;margin:0}
-.persona-compare-screen::after{content:"";position:absolute;left:50%;top:5%;bottom:5%;width:1px;transform:translateX(-50%);background:#b7c6d2;pointer-events:none}
-
-</style><style>
+</style><link rel="stylesheet" href="gallery-persona-compare.css"><style>
 .memory-memo-screen{--presentation-dialog-width:min(90vw,calc(90dvh * 1.7777778));position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:6px;box-sizing:border-box;background:#faf9f6;outline:0}
 .memory-memo-screen img{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;object-fit:contain;margin:0}
 .memory-memo-screen.memory-memo-intro,.memory-memo-screen.memory-memo-comparison{background:var(--presentation-dialog-backdrop);backdrop-filter:var(--presentation-dialog-backdrop-filter);padding:.5vh .5vw}
 .memory-memo-window{width:var(--presentation-dialog-width);aspect-ratio:16/9;max-width:100%;max-height:100%;overflow:hidden;border:var(--presentation-dialog-border);border-radius:var(--presentation-dialog-radius);background:var(--presentation-dialog-background);box-shadow:var(--presentation-dialog-shadow);backdrop-filter:blur(12px);box-sizing:border-box}
-.memory-memo-comparison-window{display:grid;grid-template-rows:clamp(28px,4vh,46px) minmax(0,1fr);gap:4px;padding:clamp(8px,.8vw,16px)}
+.memory-memo-comparison-window{display:grid;grid-template-rows:clamp(28px,4vh,46px) minmax(0,1fr);gap:8px;padding:clamp(8px,.8vw,16px)}
 .memo-comparison-branch{width:100%;height:100%;min-height:0}
 .memo-comparison-branch svg{display:block;width:100%;height:100%}
 .memo-comparison-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;width:100%;height:100%;min-height:0}
-.memo-comparison-card{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;min-width:0;min-height:0;margin:0;padding:0}
-.memo-comparison-card h2{margin:0;text-align:center;font-family:P,'Malgun Gothic',sans-serif;font-size:clamp(24px,2.3vw,44px);font-weight:700;line-height:1.2;color:#29465d}
-.memory-memo-comparison .memo-comparison-card img{object-position:center top;align-self:start}
+.memo-comparison-card{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;container-type:inline-size;min-width:0;min-height:0;margin:0;padding:0}
+.memo-comparison-card h2{margin:0;text-align:center;font-family:P,'Malgun Gothic',sans-serif;font-size:min(clamp(30px,2.875vw,55px),13cqw);font-weight:700;line-height:1.2;color:#29465d;white-space:nowrap}
+.memory-memo-comparison .memo-comparison-card>img{object-position:center top;align-self:start;scale:.94;transform-origin:center top}
 .memo-comparison-heading{display:flex;align-items:center;justify-content:center;gap:clamp(8px,.8vw,14px);min-width:0}
 .memory-memo-comparison .memo-comparison-card .memo-persona-character{width:clamp(44px,4vw,64px);height:clamp(44px,5.5vh,64px);flex:none;align-self:center;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 4px #29465d12)}
 .memory-memo-comparison .memo-comparison-card>img[src$="memo-financial-knowledge-low.png"]{width:90%;justify-self:center}
@@ -1868,7 +1898,59 @@ body.reading>header nav button{padding:.3em .5em}
 <div id="cinema" hidden><div class="top"><b id="filmTitle"></b><button id="jump" hidden>입자 장면 ↗</button><span id="filmStep"></span></div><div class="scene"></div></div>
 <div id="pilot" hidden><button id="stopFilm">작품으로</button><button id="previous" aria-label="이전 장면">←</button><span id="counter"></span><button id="forward">다음 →</button></div>
 <dialog><button id="closeMenu">작품 목록 닫기　×</button></dialog>
-<template id="team-section-content"><section class="leaf problem-page pdf-page" data-pdf-page="4" aria-label="PDF 4페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-004.png" alt="" loading="lazy"></div></section><nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template><template id="problem-section-content"><section class="leaf problem-page pdf-page problem-magnifier-page" data-pdf-page="6" aria-label="PDF 6페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-006-keywords.svg" alt="" loading="lazy"><svg class="problem-magnifier-layer" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false">
+<template id="team-section-content"><section class="leaf problem-page pdf-page pdf-team-roles-page" data-pdf-page="4" aria-label="PDF 4페이지">
+  <div class="problem-frame pdf-frame" style="background:rgb(250,249,246)">
+    <svg class="pdf-original" viewBox="0 0 1920 1080" role="img" aria-labelledby="team-roles-title team-roles-description">
+      <title id="team-roles-title">팀 구성 및 역할</title>
+      <desc id="team-roles-description">김동하 BE · AI, 페르소나 시뮬레이션, 채점·위험도 분석. 김예지 BE · API, 핵심 API 개발, 비동기·실패 복구. 선예린 서비스 기획 · FE, 요구사항 정의, 화면 설계·개발. 엄지인 프로젝트 관리 · FE, 일정·산출물 관리, FE 개발·시각화. 이승태 팀 운영 · Infra · AI, AWS·CI/CD 구축, 분쟁사례 기반 RAG.</desc>
+      <defs>
+        <image id="team-roles-source" href="assets/slides/page-004.png" width="1920" height="1080"/>
+        <clipPath id="team-roles-chrome">
+          <rect width="1920" height="320"/>
+          <rect x="1800" y="985" width="120" height="95"/>
+        </clipPath>
+        <clipPath id="team-role-member-1"><rect x="162" y="398" width="192" height="218"/></clipPath>
+        <clipPath id="team-role-member-2"><rect x="513" y="398" width="192" height="218"/></clipPath>
+        <clipPath id="team-role-member-3"><rect x="864" y="398" width="192" height="218"/></clipPath>
+        <clipPath id="team-role-member-4"><rect x="1215" y="398" width="192" height="218"/></clipPath>
+        <clipPath id="team-role-member-5"><rect x="1566" y="398" width="192" height="218"/></clipPath>
+      </defs>
+      <use href="#team-roles-source" clip-path="url(#team-roles-chrome)"/>
+      <g font-family="P, sans-serif" text-anchor="middle">
+        <g class="pdf-team-member" style="--team-member-delay:0ms" aria-label="김동하">
+          <use href="#team-roles-source" clip-path="url(#team-role-member-1)" transform="translate(0 -26)"/>
+          <rect x="93" y="616" width="330" height="62" rx="31" fill="#577a9e"/>
+          <text x="258" y="659" font-size="33" font-weight="590" fill="#fff">BE · AI</text>
+          <text x="258" y="736" font-size="35" font-weight="500" fill="#454b50">페르소나 시뮬레이션<tspan x="258" dy="54">채점·위험도 분석</tspan></text>
+        </g>
+        <g class="pdf-team-member" style="--team-member-delay:85ms" aria-label="김예지">
+          <use href="#team-roles-source" clip-path="url(#team-role-member-2)" transform="translate(0 -26)"/>
+          <rect x="444" y="616" width="330" height="62" rx="31" fill="#577a9e"/>
+          <text x="609" y="659" font-size="33" font-weight="590" fill="#fff">BE · API</text>
+          <text x="609" y="736" font-size="35" font-weight="500" fill="#454b50">핵심 API 개발<tspan x="609" dy="54">비동기·실패 복구</tspan></text>
+        </g>
+        <g class="pdf-team-member" style="--team-member-delay:170ms" aria-label="선예린">
+          <use href="#team-roles-source" clip-path="url(#team-role-member-3)" transform="translate(0 -26)"/>
+          <rect x="795" y="616" width="330" height="62" rx="31" fill="#577a9e"/>
+          <text x="960" y="659" font-size="33" font-weight="590" fill="#fff">서비스 기획 · FE</text>
+          <text x="960" y="736" font-size="35" font-weight="500" fill="#454b50">요구사항 정의<tspan x="960" dy="54">화면 설계·개발</tspan></text>
+        </g>
+        <g class="pdf-team-member" style="--team-member-delay:255ms" aria-label="엄지인">
+          <use href="#team-roles-source" clip-path="url(#team-role-member-4)" transform="translate(0 -26)"/>
+          <rect x="1146" y="616" width="330" height="62" rx="31" fill="#577a9e"/>
+          <text x="1311" y="659" font-size="33" font-weight="590" fill="#fff">프로젝트 관리 · FE</text>
+          <text x="1311" y="736" font-size="35" font-weight="500" fill="#454b50">일정·산출물 관리<tspan x="1311" dy="54">FE 개발·시각화</tspan></text>
+        </g>
+        <g class="pdf-team-member" style="--team-member-delay:340ms" aria-label="이승태">
+          <use href="#team-roles-source" clip-path="url(#team-role-member-5)" transform="translate(0 -26)"/>
+          <rect x="1497" y="616" width="330" height="62" rx="31" fill="#577a9e"/>
+          <text x="1662" y="659" font-size="33" font-weight="590" fill="#fff">팀 운영 · Infra · AI</text>
+          <text x="1662" y="736" font-size="35" font-weight="500" fill="#454b50">AWS·CI/CD 구축<tspan x="1662" dy="54">분쟁사례 기반 RAG</tspan></text>
+        </g>
+      </g>
+    </svg>
+  </div>
+</section><nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template><template id="problem-section-content"><section class="leaf problem-page pdf-page problem-magnifier-page" data-pdf-page="6" aria-label="PDF 6페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-006-keywords.svg" alt="" loading="lazy"><svg class="problem-magnifier-layer" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false">
   <defs>
     <filter id="problem-magnifier-feather" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB">
       <feGaussianBlur stdDeviation="5"/>
@@ -1944,7 +2026,72 @@ body.reading>header nav button{padding:.3em .5em}
   </g>
   <use href="#consumer-composition-source" clip-path="url(#consumer-composition-result)" class="consumer-composition-result"/>
 </svg></div></section><nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template>
-<template id="features-section-content"><section class="leaf problem-page pdf-page" data-pdf-page="14" aria-label="PDF 14페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-014-overview-lowered.svg" alt="" loading="lazy"><svg class="pdf-section-heading pdf-section-heading-base" viewBox="0 0 1920 1080" aria-hidden="true"><use class="pdf-section-heading-text" href="#section-header-04"/></svg><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:7.685185185185185%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-014-overview-lowered.svg" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:0%"><svg class="pdf-section-heading" viewBox="0 0 1920 83" aria-hidden="true"><use class="pdf-section-heading-text" href="#section-header-04"/></svg></div><div class="pdf-piece" style="left:0%;top:7.685185185185185%;width:100%;height:4.2592592592592595%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-014-overview-lowered.svg" alt="" style="width:100%;height:2347.8260869565215%;left:0%;top:-180.43478260869563%"></div><div class="pdf-piece" style="left:0%;top:11.944444444444445%;width:100%;height:9.722222222222223%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-014-overview-lowered.svg" alt="" style="width:100%;height:1028.5714285714284%;left:0%;top:-122.85714285714285%"></div><div class="pdf-piece" style="left:0%;top:21.666666666666668%;width:100%;height:9.444444444444445%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-014-overview-lowered.svg" alt="" style="width:100%;height:1058.8235294117646%;left:0%;top:-229.41176470588238%"></div><div class="pdf-piece" style="left:0%;top:31.11111111111111%;width:22.65625%;height:12.962962962962962%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-014-overview-lowered.svg" alt="" style="width:441.37931034482756%;height:771.4285714285714%;left:0%;top:-240.00000000000003%"></div><div class="pdf-piece" style="left:22.65625%;top:31.11111111111111%;width:77.34375%;height:12.962962962962962%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-014-overview-lowered.svg" alt="" style="width:129.2929292929293%;height:771.4285714285714%;left:-29.292929292929294%;top:-240.00000000000003%"></div><div class="pdf-piece" style="left:0%;top:44.074074074074076%;width:77.08333333333334%;height:17.962962962962965%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-014-overview-lowered.svg" alt="" style="width:129.7297297297297%;height:556.701030927835%;left:0%;top:-245.36082474226802%"></div><div class="pdf-piece" style="left:77.08333333333334%;top:44.074074074074076%;width:22.916666666666664%;height:17.962962962962965%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-014-overview-lowered.svg" alt="" style="width:436.36363636363643%;height:556.701030927835%;left:-336.36363636363643%;top:-245.36082474226802%"></div><div class="pdf-piece" style="left:0%;top:62.03703703703704%;width:100%;height:10.833333333333334%;--pdf-delay:520ms"><img loading="lazy" src="assets/slides/page-014-overview-lowered.svg" alt="" style="width:100%;height:923.076923076923%;left:0%;top:-572.6495726495726%"></div><div class="pdf-piece" style="left:0%;top:72.87037037037038%;width:100%;height:14.907407407407408%;--pdf-delay:585ms"><img loading="lazy" src="assets/slides/page-014-overview-lowered.svg" alt="" style="width:100%;height:670.807453416149%;left:0%;top:-488.8198757763975%"></div><div class="pdf-piece" style="left:0%;top:87.77777777777777%;width:100%;height:12.222222222222221%;--pdf-delay:650ms"><img loading="lazy" src="assets/slides/page-014-overview-lowered.svg" alt="" style="width:100%;height:818.1818181818182%;left:0%;top:-718.1818181818181%"></div></div></div></section>
+<template id="features-section-content"><section class="leaf problem-page pdf-page pdf-feature-overview" data-pdf-page="14" aria-label="PDF 14페이지">
+  <div class="problem-frame pdf-frame" style="background:rgb(250,249,246)">
+    <svg class="pdf-original" viewBox="0 0 1920 1080" role="img" aria-labelledby="feature-overview-title">
+      <title id="feature-overview-title">문서 등록부터 수정 전후 비교까지 — 보험사 담당자의 상품설명서 검수 5단계</title>
+      <defs>
+        <image id="feature-overview-source" href="assets/slides/page-014-overview.png" width="1920" height="1080"/>
+        <clipPath id="feature-overview-chrome">
+          <rect width="1920" height="320"/>
+          <rect x="1800" y="985" width="120" height="95"/>
+        </clipPath>
+        <clipPath id="feature-overview-badge-1"><rect x="199" y="386" width="122" height="69"/></clipPath>
+        <clipPath id="feature-overview-icon-1"><rect x="167" y="473" width="186" height="186"/></clipPath>
+        <clipPath id="feature-overview-label-1"><rect x="99" y="694" width="322" height="76"/></clipPath>
+        <clipPath id="feature-overview-badge-2"><rect x="549" y="386" width="122" height="69"/></clipPath>
+        <clipPath id="feature-overview-icon-2"><rect x="517" y="473" width="186" height="186"/></clipPath>
+        <clipPath id="feature-overview-label-2"><rect x="449" y="694" width="322" height="76"/></clipPath>
+        <clipPath id="feature-overview-badge-3"><rect x="899" y="386" width="122" height="69"/></clipPath>
+        <clipPath id="feature-overview-icon-3"><rect x="867" y="473" width="186" height="186"/></clipPath>
+        <clipPath id="feature-overview-label-3"><rect x="799" y="694" width="322" height="76"/></clipPath>
+        <clipPath id="feature-overview-badge-4"><rect x="1249" y="386" width="122" height="69"/></clipPath>
+        <clipPath id="feature-overview-icon-4"><rect x="1217" y="473" width="186" height="186"/></clipPath>
+        <clipPath id="feature-overview-label-4"><rect x="1149" y="694" width="322" height="76"/></clipPath>
+        <clipPath id="feature-overview-badge-5"><rect x="1599" y="386" width="122" height="69"/></clipPath>
+        <clipPath id="feature-overview-icon-5"><rect x="1567" y="473" width="186" height="186"/></clipPath>
+        <clipPath id="feature-overview-label-5"><rect x="1499" y="694" width="322" height="76"/></clipPath>
+      </defs>
+      <use href="#feature-overview-source" clip-path="url(#feature-overview-chrome)"/>
+      <use class="pdf-section-heading-text" href="#section-header-04"/>
+      <g class="pdf-feature-overview-stage" style="--feature-stage-delay:0ms" aria-label="문서 등록">
+        <g id="feature-overview-step-1">
+          <use href="#feature-overview-source" clip-path="url(#feature-overview-badge-1)" transform="translate(0 24)"/>
+          <use href="#feature-overview-source" clip-path="url(#feature-overview-icon-1)" transform="translate(0 72)"/>
+          <use href="#feature-overview-source" clip-path="url(#feature-overview-label-1)" transform="translate(0 113)"/>
+        </g>
+      </g>
+      <g class="pdf-feature-overview-stage" style="--feature-stage-delay:85ms" aria-label="질문 생성">
+        <g id="feature-overview-step-2">
+          <use href="#feature-overview-source" clip-path="url(#feature-overview-badge-2)" transform="translate(0 24)"/>
+          <use href="#feature-overview-source" clip-path="url(#feature-overview-icon-2)" transform="translate(0 72)"/>
+          <use href="#feature-overview-source" clip-path="url(#feature-overview-label-2)" transform="translate(0 113)"/>
+        </g>
+      </g>
+      <g class="pdf-feature-overview-stage" style="--feature-stage-delay:170ms" aria-label="페르소나 실험">
+        <g id="feature-overview-step-3">
+          <use href="#feature-overview-source" clip-path="url(#feature-overview-badge-3)" transform="translate(0 24)"/>
+          <use href="#feature-overview-source" clip-path="url(#feature-overview-icon-3)" transform="translate(0 72)"/>
+          <use href="#feature-overview-source" clip-path="url(#feature-overview-label-3)" transform="translate(0 113)"/>
+        </g>
+      </g>
+      <g class="pdf-feature-overview-stage" style="--feature-stage-delay:255ms" aria-label="분석 리포트">
+        <g id="feature-overview-step-4">
+          <use href="#feature-overview-source" clip-path="url(#feature-overview-badge-4)" transform="translate(0 24)"/>
+          <use href="#feature-overview-source" clip-path="url(#feature-overview-icon-4)" transform="translate(0 72)"/>
+          <use href="#feature-overview-source" clip-path="url(#feature-overview-label-4)" transform="translate(0 113)"/>
+        </g>
+      </g>
+      <g class="pdf-feature-overview-stage" style="--feature-stage-delay:340ms" aria-label="수정 제안·재실험">
+        <g id="feature-overview-step-5">
+          <use href="#feature-overview-source" clip-path="url(#feature-overview-badge-5)" transform="translate(0 24)"/>
+          <use href="#feature-overview-source" clip-path="url(#feature-overview-icon-5)" transform="translate(0 72)"/>
+          <use href="#feature-overview-source" clip-path="url(#feature-overview-label-5)" transform="translate(0 113)"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</section>
 <section class="leaf problem-page pdf-page demo-video-page" data-demo-video="service" aria-label="SONA 서비스 시연 영상">
  <div class="problem-frame pdf-frame demo-video-frame">
   <svg class="demo-video-header" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false"><defs><clipPath id="demo-slide-header"><rect width="1920" height="145"/></clipPath></defs><image href="assets/slides/page-014.png" width="1920" height="1080" clip-path="url(#demo-slide-header)"/><use class="pdf-section-heading-text" href="#section-header-04"/></svg>
@@ -2101,59 +2248,67 @@ body.reading>header nav button{padding:.3em .5em}
           <rect x="1800" y="985" width="120" height="95"/>
         </clipPath>
       </defs>
-      <image href="assets/slides/page-044.png" width="1920" height="1080" clip-path="url(#research-slide-chrome)"/>
-      <g font-family="P, sans-serif" fill="#29465d">
-        <g class="pdf-research-panel">
-          <rect x="132" y="322" width="1656" height="490" rx="24" fill="#edf3f7"/>
-          <text x="164" y="400" font-size="66" font-weight="670">꼼꼼함과 읽기<tspan dx="29" font-size="41" font-weight="500" fill="#4d6274">보험연구원 2019</tspan></text>
+      <g class="pdf-research-overview">
+        <image href="assets/slides/page-044.png" width="1920" height="1080"/>
+        <rect x="187" y="449" width="222" height="44" fill="#e8eff4"/>
+        <text x="298" y="484" text-anchor="middle" font-family="P, sans-serif" font-size="38" font-weight="680" fill="#203a53">꼼꼼히 읽는 정도</text>
+      </g>
+      <g class="pdf-research-detail" aria-hidden="true">
+        <image href="assets/slides/page-044.png" width="1920" height="1080" clip-path="url(#research-slide-chrome)"/>
+        <rect y="304" width="1920" height="681" fill="#faf9f6"/>
+        <g font-family="P, sans-serif" fill="#29465d">
+          <g class="pdf-research-graph">
+            <rect x="132" y="322" width="1656" height="490" rx="24" fill="#edf3f7"/>
+            <text x="164" y="400" font-size="66" font-weight="670">연령과 메모 한도<tspan dx="29" font-size="41" font-weight="500" fill="#4d6274">· 보험연구원 2019</tspan></text>
 
-          <g transform="translate(164 -10)">
-            <text y="494" font-size="44" font-weight="650">조사 수치</text>
-            <text y="545" font-size="37" font-weight="510">가입 전 납입·보장기간 확인 비율</text>
-            <g font-size="38" font-weight="560">
-              <text y="640">20대</text><text x="752" y="640" text-anchor="end" fill="#203f59">46.9%</text>
-              <text y="710">40대</text><text x="752" y="710" text-anchor="end" fill="#203f59">59.3%</text>
-              <text y="780">60대+</text><text x="752" y="780" text-anchor="end" fill="#203f59">45.6%</text>
+            <g transform="translate(164 -10)">
+              <text y="494" font-size="44" font-weight="650">조사 수치</text>
+              <text y="545" font-size="37" font-weight="510">보험 보장 내용 인지 응답률</text>
+              <g font-size="38" font-weight="560">
+                <text y="640">20대</text><text x="752" y="640" text-anchor="end" fill="#203f59">47.7%</text>
+                <text y="710">40대</text><text x="752" y="710" text-anchor="end" fill="#203f59">66.9%</text>
+                <text y="780">60대+</text><text x="752" y="780" text-anchor="end" fill="#203f59">37.4%</text>
+              </g>
+              <g fill="#DCE5EB">
+                <rect x="118" y="609" width="505" height="37" rx="6"/>
+                <rect x="118" y="679" width="505" height="37" rx="6"/>
+                <rect x="118" y="749" width="505" height="37" rx="6"/>
+              </g>
+              <g fill="#648EAF">
+                <rect x="118" y="609" width="240.885" height="37" rx="6"/>
+                <rect x="118" y="679" width="337.845" height="37" rx="6" fill="#365D7D"/>
+                <rect x="118" y="749" width="188.87" height="37" rx="6"/>
+              </g>
             </g>
-            <g fill="#DCE5EB">
-              <rect x="118" y="609" width="505" height="37" rx="6"/>
-              <rect x="118" y="679" width="505" height="37" rx="6"/>
-              <rect x="118" y="749" width="505" height="37" rx="6"/>
-            </g>
-            <g fill="#648EAF">
-              <rect x="118" y="609" width="236.845" height="37" rx="6"/>
-              <rect x="118" y="679" width="299.465" height="37" rx="6" fill="#365D7D"/>
-              <rect x="118" y="749" width="230.28" height="37" rx="6"/>
+            <g transform="translate(1004 -10)">
+              <text y="494" font-size="44" font-weight="650">적용 방식</text>
+              <text y="545" font-size="37" font-weight="510">40대를 1.00으로 정규화</text>
+              <g font-size="38" font-weight="560">
+                <text y="640">20대</text><text x="752" y="640" text-anchor="end" fill="#203f59">0.71배</text>
+                <text y="710">40대</text><text x="752" y="710" text-anchor="end" fill="#203f59">1.00배</text>
+                <text y="780">60대+</text><text x="752" y="780" text-anchor="end" fill="#203f59">0.56배</text>
+              </g>
+              <g fill="#DCE5EB">
+                <rect x="118" y="609" width="505" height="37" rx="6"/>
+                <rect x="118" y="679" width="505" height="37" rx="6"/>
+                <rect x="118" y="749" width="505" height="37" rx="6"/>
+              </g>
+              <g fill="#648EAF">
+                <rect x="118" y="609" width="358.55" height="37" rx="6"/>
+                <rect x="118" y="679" width="505" height="37" rx="6" fill="#365D7D"/>
+                <rect x="118" y="749" width="282.8" height="37" rx="6"/>
+              </g>
             </g>
           </g>
-          <g transform="translate(1004 -10)">
-            <text y="494" font-size="44" font-weight="650">적용 방식</text>
-            <text y="545" font-size="37" font-weight="510">전체 54.5%를 기준으로 환산</text>
-            <g font-size="38" font-weight="560">
-              <text y="640">20대</text><text x="752" y="640" text-anchor="end" fill="#203f59">0.473</text>
-              <text y="710">40대</text><text x="752" y="710" text-anchor="end" fill="#203f59">0.598</text>
-              <text y="780">60대+</text><text x="752" y="780" text-anchor="end" fill="#203f59">0.460</text>
-            </g>
-            <g fill="#DCE5EB">
-              <rect x="118" y="609" width="505" height="37" rx="6"/>
-              <rect x="118" y="679" width="505" height="37" rx="6"/>
-              <rect x="118" y="749" width="505" height="37" rx="6"/>
-            </g>
-            <g fill="#648EAF">
-              <rect x="118" y="609" width="238.865" height="37" rx="6"/>
-              <rect x="118" y="679" width="301.99" height="37" rx="6" fill="#365D7D"/>
-              <rect x="118" y="749" width="232.3" height="37" rx="6"/>
-            </g>
-          </g>
-        </g>
 
-        <g class="pdf-research-panel" style="--research-delay:680ms" text-anchor="middle">
-          <rect x="184" y="844" width="760" height="124" rx="22" fill="#f0ede6"/>
-          <text x="564" y="922" font-size="47" font-weight="650">연령과 메모 한도<tspan dx="22" font-size="31" font-weight="500" fill="#4d6274">· 보험연구원 2019</tspan></text>
-        </g>
-        <g class="pdf-research-panel" style="--research-delay:1360ms" text-anchor="middle">
-          <rect x="976" y="844" width="760" height="124" rx="22" fill="#f0ede6"/>
-          <text x="1356" y="922" font-size="47" font-weight="650">개인 금융지식 점수<tspan dx="22" font-size="31" font-weight="500" fill="#4d6274">· 한국은행·금감원 2024</tspan></text>
+          <g class="pdf-research-panel" text-anchor="middle">
+            <rect x="184" y="844" width="760" height="124" rx="22" fill="#f0ede6"/>
+            <text x="564" y="922" font-size="47" font-weight="650">꼼꼼히 읽는 정도<tspan dx="22" font-size="31" font-weight="500" fill="#4d6274">· 보험연구원 2019</tspan></text>
+          </g>
+          <g class="pdf-research-panel" text-anchor="middle">
+            <rect x="976" y="844" width="760" height="124" rx="22" fill="#f0ede6"/>
+            <text x="1356" y="922" font-size="47" font-weight="650">개인 금융지식 점수<tspan dx="22" font-size="31" font-weight="500" fill="#4d6274">· 한국은행·금감원 2024</tspan></text>
+          </g>
         </g>
       </g>
     </svg>
@@ -7171,6 +7326,7 @@ function Qh() {
   const index = pages.findLastIndex(page => page.offsetTop <= Yt.scrollTop + Yt.clientHeight * .46);
   if (index < 0 || index === activeProblemPage) return;
   const previousPage = pages[activeProblemPage];
+  if (previousPage?.hasAttribute("data-research-expanded")) setResearchExpanded(previousPage, false);
   previousPage?.querySelector(".dispute-collection-result")?.setAttribute("hidden", "");
   if (previousPage?.hasAttribute("data-outcome-step")) {
     delete previousPage.dataset.outcomeStep;
@@ -7201,6 +7357,21 @@ function Qh() {
   const isLastPage = index === pages.length - 1;
   next.textContent = isLastPage ? (nextSection ?? "발표 종료") + " →" : "다음 →";
   next.disabled = isLastPage && !nextSection && !we;
+}
+
+function setResearchExpanded(page, expanded) {
+  page.toggleAttribute("data-research-expanded", expanded);
+  page.querySelector(".pdf-research-overview").setAttribute("aria-hidden", String(expanded));
+  page.querySelector(".pdf-research-detail").setAttribute("aria-hidden", String(!expanded));
+}
+
+function stepResearch(direction) {
+  const page = !Yt.hidden && xe?.querySelector(".pdf-research-page.current");
+  if (!page) return false;
+  const expanded = direction > 0;
+  if (page.hasAttribute("data-research-expanded") === expanded) return false;
+  setResearchExpanded(page, expanded);
+  return true;
 }
 
 function stepProjectResults(direction) {
@@ -7265,7 +7436,7 @@ function stepProblem(direction, immediate = false) {
   if(direction>0&&document.querySelector(".persona-compare-screen,.memory-memo-screen,.report-focus-screen,.tech-vector-example"))immediate=true;
   if (window.sonaMemoryMemoStep?.(direction)) return;
   if (window.sonaPersonaCompareStep?.(direction)) return;
-  if (window.sonaTechFocusStep?.(direction) || window.sonaMetricsStep?.(direction) || stepProjectResults(direction) || stepOutcomeFocus(direction)) return;
+  if (window.sonaTechFocusStep?.(direction) || window.sonaMetricsStep?.(direction) || stepResearch(direction) || stepProjectResults(direction) || stepOutcomeFocus(direction)) return;
   if (direction < 0 && activeProblemPage === 0) {
     if (we) fi();
   } else if (direction > 0 && activeProblemPage === xe.querySelectorAll(".problem-page").length - 1) {
@@ -7305,7 +7476,7 @@ addEventListener("wheel", event => {
   event.preventDefault();
   const now = performance.now();
   const direction = Math.sign(event.deltaY);
-  if (now - lastProblemWheel > 220 && !stepOutcomeFocus(direction)) or(activeProblemPage + direction);
+  if (now - lastProblemWheel > 220 && !stepResearch(direction) && !stepOutcomeFocus(direction)) or(activeProblemPage + direction);
   lastProblemWheel = now;
 }, { passive: false });
 
@@ -7371,7 +7542,7 @@ function e0(i,t){let e=["0","50%","100%"],n=i?["\uD55C\uB3C4\uB97C \uCCAB \uC904
   co();
   if (Yt.hidden) Fi();
   r0(scene - filmScenes);
-}function zl(i){if(i<0)return;if(i>=_s.length){kl();return}De=i;let[t,e]=_s[i];Qt!==t&&(co(),Yt.hidden||fi(),Yn(t)),mn=[t,e],Bl(),!we||Te>.995&&Math.abs(En-galleryPosition(t))<.005?jh():qn()}function kl(){let i=De>=0;at("#tour-cover").hidden=true;mn=null,De=-1,document.body.classList.remove("touring"),co(),i&&we?(Yt.hidden||fi(),ro()):!we&&Yt.hidden&&Fi()}function ho(i){if(window.sonaFeatureExplanationDirection?.(i)===0||window.sonaTechFocusStep?.(i)||window.sonaMetricsStep?.(i)||stepProjectResults(i)||stepOutcomeFocus(i))return;if(clearTimeout(Fl),ao=!1,De>=0){zl(De+i);return}Li+i>=di[Qt]?(co(),Fi()):Li+i>=0&&lo(Li+i)}at("#quick").onclick=()=>{Ui();Yt.hidden||fi();Yn(teamWork)};at("#tour").onclick=()=>tu(!1);function tu(problemOnly, startSection = problemOnly ? 0 : teamWork) {
+}function zl(i){if(i<0)return;if(i>=_s.length){kl();return}De=i;let[t,e]=_s[i];Qt!==t&&(co(),Yt.hidden||fi(),Yn(t)),mn=[t,e],Bl(),!we||Te>.995&&Math.abs(En-galleryPosition(t))<.005?jh():qn()}function kl(){let i=De>=0;at("#tour-cover").hidden=true;mn=null,De=-1,document.body.classList.remove("touring"),co(),i&&we?(Yt.hidden||fi(),ro()):!we&&Yt.hidden&&Fi()}function ho(i){if(window.sonaFeatureExplanationDirection?.(i)===0||window.sonaTechFocusStep?.(i)||window.sonaMetricsStep?.(i)||stepResearch(i)||stepProjectResults(i)||stepOutcomeFocus(i))return;if(clearTimeout(Fl),ao=!1,De>=0){zl(De+i);return}Li+i>=di[Qt]?(co(),Fi()):Li+i>=0&&lo(Li+i)}at("#quick").onclick=()=>{Ui();Yt.hidden||fi();Yn(teamWork)};at("#tour").onclick=()=>tu(!1);function tu(problemOnly, startSection = problemOnly ? 0 : teamWork) {
   const slides = problemOnly ? so.filter(([section]) => section === 0) : so;
   _s = [];
   for (const [section, slide] of slides) {
@@ -8892,57 +9063,7 @@ THE SOFTWARE.
 
 </script>
 
-<script>
-/* Show the two vector profiles directly, without a circular magnifier. */
-(() => {
- const detail=document.querySelector('#detail');
- const motion=window.sonaMotionPreference??matchMedia('(prefers-reduced-motion: reduce)');
- let active=null,overlay=null,previousFocus=null;
- function close(){
-  if(!overlay)return;
-  overlay.remove();overlay=null;previousFocus?.focus?.({preventScroll:true});previousFocus=null;
- }
- function sync(){
-  const page=detail.hidden?null:detail.querySelector('.pdf-page[data-pdf-page="42"].current');
-  if(page===active)return;
-  close();active=page;
- }
- function open(){
-  previousFocus=document.activeElement;
-  overlay=document.createElement('div');overlay.className='persona-compare-screen';overlay.tabIndex=-1;
-  overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','석주연과 김진수 프로필 확대');
-  for(const [file,name] of [['persona-profile-seokjuyeon.svg','석주연 상세 프로필'],['persona-profile-kimjinsu.svg','김진수 상세 프로필']]){
-   const image=document.createElement('img');image.src='assets/slides/'+file;image.alt=name;overlay.append(image);
-  }
-  document.body.append(overlay);overlay.focus({preventScroll:true});
-  if(!motion.matches)overlay.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});
- }
- window.sonaPersonaCompareStep=direction=>{
-  sync();
-  if(!active)return false;
-  if(overlay){if(direction<0){close();return true;}return false;}
-  if(direction>0){open();return true;}
-  return false;
- };
- window.sonaPersonaCompareKey=event=>{
-  sync();
-  if(!active||event.altKey||event.ctrlKey||event.metaKey||event.target?.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(event.target?.tagName))return false;
-  const back=['Escape','ArrowLeft','ArrowUp','PageUp'].includes(event.key);
-  const forward=['ArrowRight','ArrowDown','PageDown'].includes(event.key);
-  if(overlay){
-   if(forward&&!event.repeat)return false;
-   if(back||forward){event.preventDefault();event.stopImmediatePropagation();if(back&&!event.repeat)close();return true;}
-   return false;
-  }
-  if(event.key!=='ArrowRight')return false;
-  event.preventDefault();event.stopImmediatePropagation();if(!event.repeat)open();return true;
- };
- document.addEventListener('keydown',window.sonaPersonaCompareKey,true);
- new MutationObserver(sync).observe(detail,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
- sync();
-})();
-
-</script>
+<script src="gallery-persona-compare.js"></script>
 
 <script>
 /* Memory-to-memo explanation followed by two actual persona memos. */
