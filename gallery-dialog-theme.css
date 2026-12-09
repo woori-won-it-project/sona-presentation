@@ -1,0 +1,9 @@
+:root{
+ --presentation-dialog-width:min(90vw,calc(90dvh * 1.7777778));
+ --presentation-dialog-background:rgba(255,255,255,.84);
+ --presentation-dialog-backdrop:rgba(34,53,69,.16);
+ --presentation-dialog-backdrop-filter:blur(4px) saturate(.7);
+ --presentation-dialog-radius:28px;
+ --presentation-dialog-border:1px solid rgba(255,255,255,.9);
+ --presentation-dialog-shadow:0 24px 80px #18304426;
+}

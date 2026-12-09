@@ -33,6 +33,10 @@
    const missing=original.length-number.length;
    const shift=bounds[missing]-bounds[0];
    ctx.save();
+   if(e.visualScale){
+    const {scale,cx,cy}=e.visualScale;
+    ctx.translate(cx,cy);ctx.scale(scale,scale);ctx.translate(-cx,-cy);
+   }
    ctx.beginPath();
    ctx.rect(pageX,pageY,w,h);
    ctx.clip();

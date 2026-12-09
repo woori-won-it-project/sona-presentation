@@ -18,7 +18,7 @@
   };
   const sessionCards = [[95, 426, 413, 439], [534, 426, 413, 439],
     [973, 426, 413, 439], [1412, 426, 413, 439]];
-  const focusSteps = {"34": 2, "41": 2};
+  const focusSteps = {"34": 2, "38": 3, "41": 2};
   let activePage = null;
   let profilePage = null;
   let profileLens = null;
@@ -168,8 +168,13 @@
       ], {delay, duration, easing: settle});
     }
 
-    function downloadLens() {
+    function downloadLens(delay = 0) {
       collaborationLens(svg, 38, source);
+      if (delay && !reducedMotion.matches) {
+        svg.querySelector('.tech-lens-travel').style.animationDelay = `${delay}ms, ${delay}ms`;
+        svg.querySelector('.tech-lens-source').style.animationDelay = `${delay + 110}ms`;
+        svg.querySelector('.tech-lens-connect').style.animationDelay = `${delay + 370}ms`;
+      }
     }
 
     function progressLens() {
@@ -210,13 +215,6 @@
     34({reveal, send}) {
       [[380, 678], [811, 1107], [1243, 1539]].forEach(([start, end], index) => send(start, 471, end, 510 + index * 570));
       reveal([300, 838, 1291, 130], 2180, contentDuration, contentEase);
-    },
-    38({reveal, downloadLens}) {
-      // Mask the arrow tip beneath the lens rim until the full arrow fades in.
-      if (!reducedMotion.matches) reveal([1016, 608, 126, 107], 760, 420);
-      downloadLens();
-      if (reducedMotion.matches) return;
-      reveal([1230, 304, 563, 670], 1310, 590);
     },
     39({progressLens}) {
       progressLens();
@@ -262,8 +260,8 @@
       <svg viewBox="0 0 1920 1080" role="img" aria-labelledby="tech-vector-example-title"
            font-family="P, sans-serif" text-anchor="middle" style="font-synthesis:none">
         <title id="tech-vector-example-title">‘감액’을 검색한다면?</title>
-        <g class="tech-vector-example-content" transform="translate(960 540) scale(1.2) translate(-960 -540)">
-        <rect x="232" y="180" width="1456" height="720" rx="28" fill="#fff"/>
+        <g class="tech-vector-example-content" transform="translate(960 540) scale(1.35) translate(-960 -540)">
+
         <text x="960" y="269" fill="#29465d" font-size="51" style="font-variation-settings:'wght' 630">‘감액’을 검색한다면?</text>
         <rect x="650" y="306" width="620" height="80" rx="18" fill="#f1f5f8" stroke="#b0c3d1" stroke-width="3"/>
         <g fill="none" stroke="#456780" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
@@ -306,7 +304,7 @@
         </g>
         </g>
       </svg>`;
-    frame.append(overlay);
+    document.body.append(overlay);
     if (!reducedMotion.matches) {
       overlay.animate([{opacity: 0}, {opacity: 1}], {duration: 240, easing: contentEase});
     }
@@ -330,6 +328,30 @@
     focusOverlay?.remove();
     focusOverlay = null;
     if (!focusPage) return;
+    if (focusPage.dataset.techMotion === "38") {
+      if (!focusStep) return;
+      const items = [
+        ['report-dashboard.svg', '실험 버전별 분석 리포트'],
+        ['report-download.svg', 'PDF 다운로드'],
+        ['report-pdf-summary.svg', '다운로드한 PDF 요약 페이지']
+      ];
+      const [file, label] = items[focusStep - 1];
+      focusOverlay = document.createElement('div');
+      focusOverlay.className = 'report-focus-screen' + (focusStep === 2 ? ' report-focus-download' : '');
+      focusOverlay.setAttribute('role', 'dialog');
+      focusOverlay.setAttribute('aria-modal', 'true');
+      focusOverlay.setAttribute('aria-label', label);
+      const image = document.createElement('img');
+      image.src = 'assets/slides/' + file;
+      image.alt = label;
+      focusOverlay.append(image);
+      document.body.append(focusOverlay);
+      if (!reducedMotion.matches) image.animate([
+        {opacity: 0, transform: 'scale(.94)'},
+        {opacity: 1, transform: 'scale(1)'}
+      ], {duration: 260, easing: contentEase});
+      return;
+    }
     const frame = focusPage.querySelector(".pdf-frame");
     if (vectorExample) {
       if (focusStep === 1) focusOverlay = showVectorExample(frame);
@@ -369,7 +391,7 @@
       focusStep = 0;
       renderFocus();
     }
-    const persistentLens = ["38", "39"].includes(current?.dataset.techMotion);
+    const persistentLens = current?.dataset.techMotion === "39";
     const page = reducedMotion.matches && !persistentLens ? null : current;
     if (page === activePage) return;
 

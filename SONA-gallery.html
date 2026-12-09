@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SONA　설명서의 첫 독자들</title>
+<link rel="stylesheet" href="gallery-dialog-theme.css">
 <link rel="stylesheet" href="gallery-tech-motion.css">
 <style>
 #essay .pdf-search-ranking-page.current .pdf-original { animation: none; visibility: visible; }
@@ -15,7 +16,7 @@
 }
 #essay .pdf-persona-steps-page.current .pdf-original { animation: none; visibility: visible; }
 @media (prefers-reduced-motion: no-preference) {
-  #essay .pdf-page:is(.pdf-persona-steps-page, .pdf-research-page).current .pdf-frame {
+  #essay .pdf-page.pdf-persona-steps-page.current .pdf-frame {
     animation: process-page-enter .65s ease-out both;
   }
   #essay .pdf-persona-steps-page.current .pdf-persona-step {
@@ -27,17 +28,7 @@
   }
 }
 #essay .pdf-research-page.current .pdf-original { animation: none; visibility: visible; }
-@media (prefers-reduced-motion: no-preference) {
-  #essay .pdf-research-page.current .pdf-research-panel {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: pdf-research-pulse 680ms cubic-bezier(.45,0,.55,1) var(--research-delay, 0ms) both;
-  }
-  @keyframes pdf-research-pulse {
-    from, to { transform: scale(1); }
-    50% { transform: scale(1.009); }
-  }
-}
+
 </style>
 <script defer src="gallery-tech-motion.js"></script>
 <script defer src="gallery-closing-persona.js"></script>
@@ -1829,11 +1820,11 @@ body.reading>header nav button{padding:.3em .5em}
 .persona-compare-screen::after{content:"";position:absolute;left:50%;top:5%;bottom:5%;width:1px;transform:translateX(-50%);background:#b7c6d2;pointer-events:none}
 
 </style><style>
-.memory-memo-screen{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:6px;box-sizing:border-box;background:#faf9f6;outline:0}
+.memory-memo-screen{--presentation-dialog-width:min(90vw,calc(90dvh * 1.7777778));position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:6px;box-sizing:border-box;background:#faf9f6;outline:0}
 .memory-memo-screen img{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;object-fit:contain;margin:0}
-.memory-memo-screen.memory-memo-intro,.memory-memo-screen.memory-memo-comparison{background:rgba(34,53,69,.16);backdrop-filter:blur(4px) saturate(.7);padding:2vh 2vw}
-.memory-memo-window{width:min(92vw,calc(84dvh * 1.7777778));aspect-ratio:16/9;max-width:100%;max-height:100%;overflow:hidden;border:1px solid rgba(255,255,255,.9);border-radius:28px;background:rgba(255,255,255,.84);box-shadow:0 24px 80px #18304426;backdrop-filter:blur(12px);box-sizing:border-box}
-.memory-memo-comparison-window{display:grid;grid-template-rows:clamp(28px,4vh,46px) minmax(0,1fr);gap:4px;padding:clamp(8px,.8vw,16px);width:min(96vw,calc(92dvh * 1.7777778))}
+.memory-memo-screen.memory-memo-intro,.memory-memo-screen.memory-memo-comparison{background:var(--presentation-dialog-backdrop);backdrop-filter:var(--presentation-dialog-backdrop-filter);padding:.5vh .5vw}
+.memory-memo-window{width:var(--presentation-dialog-width);aspect-ratio:16/9;max-width:100%;max-height:100%;overflow:hidden;border:var(--presentation-dialog-border);border-radius:var(--presentation-dialog-radius);background:var(--presentation-dialog-background);box-shadow:var(--presentation-dialog-shadow);backdrop-filter:blur(12px);box-sizing:border-box}
+.memory-memo-comparison-window{display:grid;grid-template-rows:clamp(28px,4vh,46px) minmax(0,1fr);gap:4px;padding:clamp(8px,.8vw,16px)}
 .memo-comparison-branch{width:100%;height:100%;min-height:0}
 .memo-comparison-branch svg{display:block;width:100%;height:100%}
 .memo-comparison-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;width:100%;height:100%;min-height:0}
@@ -1846,6 +1837,16 @@ body.reading>header nav button{padding:.3em .5em}
 
 </style><link rel="preload" as="image" href="assets/slides/memo-financial-knowledge-high.png">
 <link rel="preload" as="image" href="assets/slides/memo-financial-knowledge-low.png">
+<style>
+/* Show the workflow immediately after the two-person comparison. */
+#essay .pdf-page.pdf-persona-steps-page.current :is(.pdf-original,.pdf-frame,.pdf-persona-step){animation:none;visibility:visible;opacity:1;transform:none}
+</style><style>
+/* Show the research slide immediately after the memo comparison. */
+#essay .pdf-page.pdf-research-page.current :is(.pdf-original,.pdf-frame,.pdf-research-panel){animation:none;visibility:visible;opacity:1;transform:none}
+</style>
+<link rel="preload" as="image" href="assets/slides/report-dashboard.svg">
+<link rel="preload" as="image" href="assets/slides/report-download.svg">
+<link rel="preload" as="image" href="assets/slides/report-pdf-summary.svg">
 <body class="opening">
 <div id="exhibition-intro" aria-hidden="true"><div class="exhibition-heading"><div class="exhibition-kicker">SONA EXHIBITION</div><h1>AI 페르소나 기반<br>보험 분쟁 예방 서비스</h1><p>한 문서, 81개의 시선</p></div></div>
 
@@ -1862,7 +1863,7 @@ body.reading>header nav button{padding:.3em .5em}
 <div id="cinema" hidden><div class="top"><b id="filmTitle"></b><button id="jump" hidden>입자 장면 ↗</button><span id="filmStep"></span></div><div class="scene"></div></div>
 <div id="pilot" hidden><button id="stopFilm">작품으로</button><button id="previous" aria-label="이전 장면">←</button><span id="counter"></span><button id="forward">다음 →</button></div>
 <dialog><button id="closeMenu">작품 목록 닫기　×</button></dialog>
-<template id="team-section-content"><section class="leaf problem-page pdf-page" data-pdf-page="4" aria-label="PDF 4페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-004.png" alt="" loading="lazy"></div></section><nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template><template id="problem-section-content"><section class="leaf problem-page pdf-page problem-magnifier-page" data-pdf-page="6" aria-label="PDF 6페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-006.png" alt="" loading="lazy"><svg class="problem-magnifier-layer" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false">
+<template id="team-section-content"><section class="leaf problem-page pdf-page" data-pdf-page="4" aria-label="PDF 4페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-004.png" alt="" loading="lazy"></div></section><nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template><template id="problem-section-content"><section class="leaf problem-page pdf-page problem-magnifier-page" data-pdf-page="6" aria-label="PDF 6페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-006-expanded.svg" alt="" loading="lazy"><svg class="problem-magnifier-layer" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false">
   <defs>
     <filter id="problem-magnifier-feather" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB">
       <feGaussianBlur stdDeviation="5"/>
@@ -1881,7 +1882,7 @@ body.reading>header nav button{padding:.3em .5em}
       <path d="M149 139 L159 148 Q166 147 173 156 L199 189 Q206 200 196 209 Q186 217 176 207 L148 172 Q143 166 147 160 L137 151 Z"/>
     </clipPath>
   </defs>
-  <g transform="translate(960 560)">
+  <g transform="translate(966.5 645.4) scale(1.2) translate(-966.5 -588.5)"><g transform="translate(960 560)">
     <g mask="url(#problem-magnifier-repair)">
       <image href="assets/slides/page-006-clean-plate.png" x="-16" y="3" width="258" height="237" preserveAspectRatio="none"/>
       <!-- Continue the front document's original lines beneath the lens. -->
@@ -1901,8 +1902,8 @@ body.reading>header nav button{padding:.3em .5em}
       <image href="assets/slides/page-006.png" x="-960" y="-560" width="1920" height="1080" clip-path="url(#problem-magnifier-cutout)"/>
     </g>
   </g>
-</svg></div></section>
-<section class="leaf problem-page pdf-page" data-pdf-page="7" aria-label="PDF 7페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-007.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:11.38888888888889%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-007.png" alt="" style="width:100%;height:878.0487804878048%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:11.38888888888889%;width:100%;height:9.62962962962963%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-007.png" alt="" style="width:100%;height:1038.4615384615383%;left:0%;top:-118.26923076923077%"></div><div class="pdf-piece" style="left:0%;top:21.01851851851852%;width:100%;height:6.944444444444445%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-007.png" alt="" style="width:100%;height:1440%;left:0%;top:-302.6666666666667%"></div><div class="pdf-piece" style="left:0%;top:27.962962962962962%;width:52.23958333333333%;height:57.592592592592595%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-007.png" alt="" style="width:191.4257228315055%;height:173.63344051446944%;left:0%;top:-48.55305466237942%"></div><div class="pdf-piece" style="left:52.23958333333333%;top:27.962962962962962%;width:47.760416666666664%;height:13.703703703703704%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-007.png" alt="" style="width:209.3784078516903%;height:729.7297297297297%;left:-109.37840785169028%;top:-204.05405405405403%"></div><div class="pdf-piece" style="left:52.23958333333333%;top:41.66666666666667%;width:47.760416666666664%;height:43.888888888888886%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-007.png" alt="" style="width:209.3784078516903%;height:227.8481012658228%;left:-109.37840785169028%;top:-94.93670886075951%"></div><div class="pdf-piece" style="left:0%;top:85.55555555555556%;width:52.23958333333333%;height:14.444444444444443%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-007.png" alt="" style="width:191.4257228315055%;height:692.3076923076924%;left:0%;top:-592.3076923076924%"></div><div class="pdf-piece" style="left:52.23958333333333%;top:85.55555555555556%;width:47.760416666666664%;height:14.444444444444443%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-007.png" alt="" style="width:209.3784078516903%;height:692.3076923076924%;left:-109.37840785169028%;top:-592.3076923076924%"></div></div></div></section>
+</g></svg></div></section>
+<section class="leaf problem-page pdf-page" data-pdf-page="7" aria-label="PDF 7페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-007-expanded-cards.svg" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:11.38888888888889%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-007-expanded-cards.svg" alt="" style="width:100%;height:878.0487804878048%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:11.38888888888889%;width:100%;height:9.62962962962963%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-007-expanded-cards.svg" alt="" style="width:100%;height:1038.4615384615383%;left:0%;top:-118.26923076923077%"></div><div class="pdf-piece" style="left:0%;top:21.01851851851852%;width:100%;height:6.944444444444445%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-007-expanded-cards.svg" alt="" style="width:100%;height:1440%;left:0%;top:-302.6666666666667%"></div><div class="pdf-piece" style="left:0%;top:27.962962962962962%;width:52.23958333333333%;height:57.592592592592595%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-007-expanded-cards.svg" alt="" style="width:191.4257228315055%;height:173.63344051446944%;left:0%;top:-48.55305466237942%"></div><div class="pdf-piece" style="left:52.23958333333333%;top:27.962962962962962%;width:47.760416666666664%;height:13.703703703703704%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-007-expanded-cards.svg" alt="" style="width:209.3784078516903%;height:729.7297297297297%;left:-109.37840785169028%;top:-204.05405405405403%"></div><div class="pdf-piece" style="left:52.23958333333333%;top:41.66666666666667%;width:47.760416666666664%;height:43.888888888888886%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-007-expanded-cards.svg" alt="" style="width:209.3784078516903%;height:227.8481012658228%;left:-109.37840785169028%;top:-94.93670886075951%"></div><div class="pdf-piece" style="left:0%;top:85.55555555555556%;width:52.23958333333333%;height:14.444444444444443%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-007-expanded-cards.svg" alt="" style="width:191.4257228315055%;height:692.3076923076924%;left:0%;top:-592.3076923076924%"></div><div class="pdf-piece" style="left:52.23958333333333%;top:85.55555555555556%;width:47.760416666666664%;height:14.444444444444443%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-007-expanded-cards.svg" alt="" style="width:209.3784078516903%;height:692.3076923076924%;left:-109.37840785169028%;top:-592.3076923076924%"></div></div></div></section>
 <section class="leaf problem-page pdf-page" data-pdf-page="8" aria-label="PDF 8페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-008.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:11.38888888888889%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-008.png" alt="" style="width:100%;height:878.0487804878048%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:11.38888888888889%;width:100%;height:9.62962962962963%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-008.png" alt="" style="width:100%;height:1038.4615384615383%;left:0%;top:-118.26923076923077%"></div><div class="pdf-piece" style="left:0%;top:21.01851851851852%;width:100%;height:6.296296296296296%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-008.png" alt="" style="width:100%;height:1588.235294117647%;left:0%;top:-333.8235294117647%"></div><div class="pdf-piece" style="left:0%;top:27.314814814814813%;width:100%;height:72.68518518518519%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-008.png" alt="" style="width:100%;height:137.5796178343949%;left:0%;top:-37.5796178343949%"></div></div><svg class="pdf-icon-motion" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false"><defs><clipPath id="question-icon-clip"><rect x="632" y="354" width="78" height="108" rx="10"/></clipPath><clipPath id="phone-icon-clip"><rect x="1405" y="395" width="145" height="148" rx="12"/></clipPath></defs><g clip-path="url(#question-icon-clip)"><image class="pdf-question-icon" href="assets/slides/page-008.png" width="1920" height="1080"/></g><g clip-path="url(#phone-icon-clip)"><image class="pdf-phone-icon" href="assets/slides/page-008.png" width="1920" height="1080"/></g></svg></div></section>
 <section class="leaf problem-page pdf-page" data-pdf-page="9" aria-label="PDF 9페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-009.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:11.38888888888889%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-009.png" alt="" style="width:100%;height:878.0487804878048%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:11.38888888888889%;width:100%;height:9.25925925925926%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-009.png" alt="" style="width:100%;height:1080%;left:0%;top:-123%"></div><div class="pdf-piece" style="left:0%;top:20.64814814814815%;width:100%;height:7.685185185185185%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-009.png" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:-268.67469879518075%"></div><div class="pdf-piece" style="left:0%;top:28.333333333333332%;width:100%;height:71.66666666666667%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-009.png" alt="" style="width:100%;height:139.53488372093022%;left:0%;top:-39.53488372093023%"></div></div></div></section><nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -2101,7 +2102,7 @@ body.reading>header nav button{padding:.3em .5em}
   </div>
 </section>
 <section class="leaf problem-page pdf-page" data-pdf-page="45" aria-label="PDF 45페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-045.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:100%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-045.png" alt="" style="width:100%;height:100%;left:0%;top:0%"></div></div></div></section>
-<section class="leaf problem-page pdf-page" data-pdf-page="46" data-tech-motion="38" aria-label="PDF 46페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-046.png" alt="" loading="lazy"><img class="tech-lens-repair" src="assets/slides/page-046-lens-clean.png" alt="" style="left:44.375%;top:32.407407407407405%;width:19.427083333333332%;height:24.35185185185185%"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:11.481481481481481%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-046.png" alt="" style="width:100%;height:870.9677419354839%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:11.481481481481481%;width:100%;height:9.351851851851851%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-046.png" alt="" style="width:100%;height:1069.3069306930695%;left:0%;top:-122.77227722772277%"></div><div class="pdf-piece" style="left:0%;top:20.833333333333336%;width:100%;height:6.944444444444445%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-046.png" alt="" style="width:100%;height:1440%;left:0%;top:-300.00000000000006%"></div><div class="pdf-piece" style="left:0%;top:27.77777777777778%;width:100%;height:72.22222222222221%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-046.png" alt="" style="width:100%;height:138.46153846153848%;left:0%;top:-38.46153846153847%"></div></div></section>
+<section class="leaf problem-page pdf-page" data-pdf-page="46" data-tech-motion="38" aria-label="PDF 46페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-046-vector.svg" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:11.481481481481481%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-046-vector.svg" alt="" style="width:100%;height:870.9677419354839%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:11.481481481481481%;width:100%;height:9.351851851851851%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-046-vector.svg" alt="" style="width:100%;height:1069.3069306930695%;left:0%;top:-122.77227722772277%"></div><div class="pdf-piece" style="left:0%;top:20.833333333333336%;width:100%;height:6.944444444444445%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-046-vector.svg" alt="" style="width:100%;height:1440%;left:0%;top:-300.00000000000006%"></div><div class="pdf-piece" style="left:0%;top:27.77777777777778%;width:100%;height:72.22222222222221%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-046-vector.svg" alt="" style="width:100%;height:138.46153846153848%;left:0%;top:-38.46153846153847%"></div></div></section>
 <section class="leaf problem-page pdf-page" data-pdf-page="47" data-tech-motion="39" aria-label="PDF 47페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-047.png" alt="" loading="lazy"><img class="tech-lens-repair" src="assets/slides/page-047-lens-clean.png" alt="" style="left:63.17708333333333%;top:20.64814814814815%;width:33.59375%;height:58.88888888888889%"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0.00000000%;top:0.00000000%;width:100.00000000%;height:10.74074074%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-047.png" alt="" style="width:100.00000000%;height:931.03448276%;left:0.00000000%;top:0.00000000%"></div><div class="pdf-piece" style="left:0.00000000%;top:10.74074074%;width:100.00000000%;height:9.62962963%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-047.png" alt="" style="width:100.00000000%;height:1038.46153846%;left:0.00000000%;top:-111.53846154%"></div><div class="pdf-piece" style="left:0.00000000%;top:20.37037037%;width:100.00000000%;height:79.62962963%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-047.png" alt="" style="width:100.00000000%;height:125.58139535%;left:0.00000000%;top:-25.58139535%"></div></div></div></section>
 <section class="leaf problem-page pdf-page" data-pdf-page="48" data-tech-motion="40" aria-label="PDF 48페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-048-auth-icons.png" alt="JWT·Redis 기반 인증과 세션 관리. JWT는 HttpOnly 쿠키로 인증 토큰을 전달합니다. CSRF는 상태 변경 요청을 검증합니다. Refresh Token은 갱신 시 기존 토큰을 교체합니다. Redis는 갱신 상태를 저장하고 TTL로 자동 만료합니다." loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:32.59259259259259%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-048-auth-icons.png" alt="" style="width:100%;height:306.81818181818187%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:32.59259259259259%;width:27.135416666666668%;height:55.37037037037037%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-048-auth-icons.png" alt="" style="width:368.52207293666027%;height:180.60200668896323%;left:0%;top:-58.8628762541806%"></div><div class="pdf-piece" style="left:27.135416666666668%;top:32.59259259259259%;width:22.864583333333336%;height:55.37037037037037%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-048-auth-icons.png" alt="" style="width:437.3576309794988%;height:180.60200668896323%;left:-118.67881548974944%;top:-58.8628762541806%"></div><div class="pdf-piece" style="left:50%;top:32.59259259259259%;width:22.864583333333336%;height:55.37037037037037%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-048-auth-icons.png" alt="" style="width:437.3576309794988%;height:180.60200668896323%;left:-218.67881548974938%;top:-58.8628762541806%"></div><div class="pdf-piece" style="left:72.86458333333334%;top:32.59259259259259%;width:27.135416666666668%;height:55.37037037037037%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-048-auth-icons.png" alt="" style="width:368.52207293666027%;height:180.60200668896323%;left:-268.52207293666027%;top:-58.8628762541806%"></div><div class="pdf-piece" style="left:0%;top:87.96296296296296%;width:100%;height:12.037037037037036%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-048-auth-icons.png" alt="" style="width:100%;height:830.7692307692308%;left:0%;top:-730.7692307692308%"></div></div></div></section>
 <section class="leaf problem-page pdf-page" data-pdf-page="49" data-tech-motion="41" aria-label="PDF 49페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-049.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:11.481481481481481%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-049.png" alt="" style="width:100%;height:870.9677419354839%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:11.481481481481481%;width:100%;height:9.351851851851851%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-049.png" alt="" style="width:100%;height:1069.3069306930695%;left:0%;top:-122.77227722772277%"></div><div class="pdf-piece" style="left:0%;top:20.833333333333336%;width:100%;height:7.314814814814814%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-049.png" alt="" style="width:100%;height:1367.0886075949368%;left:0%;top:-284.81012658227854%"></div><div class="pdf-piece" style="left:0%;top:28.14814814814815%;width:100%;height:7.777777777777778%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-049.png" alt="" style="width:100%;height:1285.7142857142858%;left:0%;top:-361.9047619047619%"></div><div class="pdf-piece" style="left:0%;top:35.92592592592593%;width:28.59375%;height:23.61111111111111%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-049.png" alt="" style="width:349.72677595628414%;height:423.5294117647059%;left:0%;top:-152.15686274509807%"></div><div class="pdf-piece" style="left:28.59375%;top:35.92592592592593%;width:71.40625%;height:23.61111111111111%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-049.png" alt="" style="width:140.04376367614879%;height:423.5294117647059%;left:-40.0437636761488%;top:-152.15686274509807%"></div><div class="pdf-piece" style="left:0%;top:59.53703703703703%;width:100%;height:9.722222222222223%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-049.png" alt="" style="width:100%;height:1028.5714285714284%;left:0%;top:-612.3809523809523%"></div><div class="pdf-piece" style="left:0%;top:69.25925925925925%;width:100%;height:5.185185185185185%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-049.png" alt="" style="width:100%;height:1928.5714285714287%;left:0%;top:-1335.7142857142856%"></div><div class="pdf-piece" style="left:0%;top:74.44444444444444%;width:100%;height:7.962962962962964%;--pdf-delay:520ms"><img loading="lazy" src="assets/slides/page-049.png" alt="" style="width:100%;height:1255.813953488372%;left:0%;top:-934.8837209302325%"></div><div class="pdf-piece" style="left:0%;top:82.4074074074074%;width:100%;height:8.055555555555555%;--pdf-delay:585ms"><img loading="lazy" src="assets/slides/page-049.png" alt="" style="width:100%;height:1241.3793103448277%;left:0%;top:-1022.9885057471265%"></div><div class="pdf-piece" style="left:0%;top:90.46296296296296%;width:100%;height:9.537037037037036%;--pdf-delay:650ms"><img loading="lazy" src="assets/slides/page-049.png" alt="" style="width:100%;height:1048.5436893203885%;left:0%;top:-948.5436893203885%"></div></div></div></section>
@@ -7095,7 +7096,7 @@ if(document.body.classList.add("reading"),document.body.style.setProperty("--acc
  if(next===Xn)return;
  if(Wn){startOpeningExit();return;}
  Xn=next;qn();
-},{passive:false});at("#caption").onclick=()=>Yn(galleryOrder[Math.round(pn)]);at("#back").onclick=ro;at("#prev").onclick=()=>io(-1);at("#next").onclick=()=>io(1);at("#menu").onclick=()=>Ni.showModal();at("#closeMenu").onclick=()=>Ni.close();galleryOrder.forEach(t=>{let i=ce[t],e=document.createElement("button");e.textContent=gs(t)+"\u3000"+i[0],e.onclick=()=>{Ni.close(),Yn(t)},Ni.append(e)});at("#full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();addEventListener("keydown",i=>{if(!(Ni.open||i.target.isContentEditable)){if(!Yt.hidden){i.key==="Escape"&&we&&fi();return}if(i.key==="Enter"&&Qt!==null&&i.target.tagName!=="BUTTON"&&!at("#inspect").hidden){i.preventDefault(),Fi();return}i.key==="Escape"&&ro(),i.key==="Enter"&&Qt===null&&i.target.tagName!=="BUTTON"&&Yn(galleryOrder[Math.round(pn)]),(i.key==="ArrowRight"||Qt===null&&i.key==="ArrowDown")&&io(1),(i.key==="ArrowLeft"||Qt===null&&i.key==="ArrowUp")&&io(-1)}});at("#edit").onclick=()=>{Vn=!Vn,at("#edit").textContent=Vn?"\uD3B8\uC9D1 \uC885\uB8CC":"\uD3B8\uC9D1",(xe||at("article")).querySelectorAll("[contenteditable]").forEach(i=>i.contentEditable=Vn?"plaintext-only":"false")};at("#save").onclick=()=>{let i=document.documentElement.cloneNode(!0);i.querySelector("#data").textContent=JSON.stringify(ce).replaceAll("<","\\u003c"),i.querySelector("body").className="opening",i.querySelectorAll("dialog button:not(:first-child)").forEach(e=>e.remove()),i.querySelector("#essay")?.remove(),i.querySelector("#detail").classList.remove("team-detail"),i.querySelector("#detail").hidden=!0,i.querySelector("article").replaceChildren(),i.querySelector(".scene").replaceChildren(),i.querySelector("#cinema").removeAttribute("style");for(let e of["pilot","cinema","again"])i.querySelector("#"+e).hidden=!0;i.querySelector(".related div").replaceChildren(),i.querySelector("#flat").removeAttribute("src"),i.querySelector("#edit").textContent="\uD3B8\uC9D1";for(let e of["edit","save","back","detail","inspect","return"])i.querySelector("#"+e).hidden=!0;let t=document.createElement("a");t.href=URL.createObjectURL(new Blob(["<!doctype html>",i.outerHTML],{type:"text/html;charset=utf-8"})),t.download="SONA-opening.html",t.click(),setTimeout(()=>URL.revokeObjectURL(t.href),3e4)};var He=at("#cinema"),$g=at("#pilot"),di={4:4},Kg=galleryOrder.slice(1),Qg=[[[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,0],[0,0],[1,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,1],[0,0],[1,1],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[0,1],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[1,1],[1,1],[0,0],[1,1],[1,1],[0,0],[0,0],[1,1],[0,0],[0,1],[1,0],[1,0],[1,1],[1,1],[1,1],[1,0],[1,0],[0,0],[1,1],[1,1],[1,1],[1,1],[1,1],[0,0],[1,1],[0,0],[0,0],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,0],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,0],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,1],[1,1],[1,1],[1,1],[0,1],[0,0],[1,1],[1,1],[1,1],[1,1],[0,0],[1,1],[1,1],[0,0],[0,0],[0,0]]],problemPageCount=at("#problem-section-content").content.querySelectorAll(".problem-page").length,servicePageCount=at("#service-section-content").content.querySelectorAll(".problem-page").length,featuresPageCount=at("#features-section-content").content.querySelectorAll(".problem-page").length,techPageCount=at("#tech-section-content").content.querySelectorAll(".problem-page").length,qaPageCount=at("#qa-section-content").content.querySelectorAll(".problem-page").length,collabPageCount=at("#collab-section-content").content.querySelectorAll(".problem-page").length,finalePageCount=at("#finale-section-content").content.querySelectorAll(".problem-page").length,so=[...Array.from({length:1},(_,i)=>[teamWork,i]),...Kg.flatMap(i=>Array.from({length:(di[i]||0)+(i===0?problemPageCount:i===1?servicePageCount:i===2?featuresPageCount:i===3?techPageCount:i===5?qaPageCount:i===6?finalePageCount:i===7?collabPageCount:3)},(t,e)=>[i,e]))],_s=so,De=-1,Li=0,mn=null,Fl,ao=!1,oo=JSON.parse(at("#images").textContent), activeProblemPage = -1, xe, lastProblemWheel = -Infinity;
+},{passive:false});at("#caption").onclick=()=>Yn(galleryOrder[Math.round(pn)]);at("#back").onclick=ro;at("#prev").onclick=()=>io(-1);at("#next").onclick=()=>io(1);at("#menu").onclick=()=>Ni.showModal();at("#closeMenu").onclick=()=>Ni.close();galleryOrder.forEach(t=>{let i=ce[t],e=document.createElement("button");e.textContent=gs(t)+"\u3000"+i[0],e.onclick=()=>{Ni.close(),Yn(t)},Ni.append(e)});at("#full").onclick=togglePresentationFullscreen;addEventListener("keydown",i=>{if(!(Ni.open||i.target.isContentEditable)){if(!Yt.hidden){i.key==="Escape"&&we&&fi();return}if(i.key==="Enter"&&Qt!==null&&i.target.tagName!=="BUTTON"&&!at("#inspect").hidden){i.preventDefault(),Fi();return}i.key==="Escape"&&ro(),i.key==="Enter"&&Qt===null&&i.target.tagName!=="BUTTON"&&Yn(galleryOrder[Math.round(pn)]),(i.key==="ArrowRight"||Qt===null&&i.key==="ArrowDown")&&io(1),(i.key==="ArrowLeft"||Qt===null&&i.key==="ArrowUp")&&io(-1)}});at("#edit").onclick=()=>{Vn=!Vn,at("#edit").textContent=Vn?"\uD3B8\uC9D1 \uC885\uB8CC":"\uD3B8\uC9D1",(xe||at("article")).querySelectorAll("[contenteditable]").forEach(i=>i.contentEditable=Vn?"plaintext-only":"false")};at("#save").onclick=()=>{let i=document.documentElement.cloneNode(!0);i.querySelector("#data").textContent=JSON.stringify(ce).replaceAll("<","\\u003c"),i.querySelector("body").className="opening",i.querySelectorAll("dialog button:not(:first-child)").forEach(e=>e.remove()),i.querySelector("#essay")?.remove(),i.querySelector("#detail").classList.remove("team-detail"),i.querySelector("#detail").hidden=!0,i.querySelector("article").replaceChildren(),i.querySelector(".scene").replaceChildren(),i.querySelector("#cinema").removeAttribute("style");for(let e of["pilot","cinema","again"])i.querySelector("#"+e).hidden=!0;i.querySelector(".related div").replaceChildren(),i.querySelector("#flat").removeAttribute("src"),i.querySelector("#edit").textContent="\uD3B8\uC9D1";for(let e of["edit","save","back","detail","inspect","return"])i.querySelector("#"+e).hidden=!0;let t=document.createElement("a");t.href=URL.createObjectURL(new Blob(["<!doctype html>",i.outerHTML],{type:"text/html;charset=utf-8"})),t.download="SONA-opening.html",t.click(),setTimeout(()=>URL.revokeObjectURL(t.href),3e4)};var He=at("#cinema"),$g=at("#pilot"),di={4:4},Kg=galleryOrder.slice(1),Qg=[[[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,0],[0,0],[1,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,1],[0,0],[1,1],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[0,1],[0,0],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],[[1,1],[1,1],[0,0],[1,1],[1,1],[0,0],[0,0],[1,1],[0,0],[0,1],[1,0],[1,0],[1,1],[1,1],[1,1],[1,0],[1,0],[0,0],[1,1],[1,1],[1,1],[1,1],[1,1],[0,0],[1,1],[0,0],[0,0],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,0],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,0],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[0,0],[0,0],[0,0],[1,1],[1,1],[1,1],[0,1],[1,1],[1,1],[1,1],[0,1],[0,0],[1,1],[1,1],[1,1],[1,1],[0,0],[1,1],[1,1],[0,0],[0,0],[0,0]]],problemPageCount=at("#problem-section-content").content.querySelectorAll(".problem-page").length,servicePageCount=at("#service-section-content").content.querySelectorAll(".problem-page").length,featuresPageCount=at("#features-section-content").content.querySelectorAll(".problem-page").length,techPageCount=at("#tech-section-content").content.querySelectorAll(".problem-page").length,qaPageCount=at("#qa-section-content").content.querySelectorAll(".problem-page").length,collabPageCount=at("#collab-section-content").content.querySelectorAll(".problem-page").length,finalePageCount=at("#finale-section-content").content.querySelectorAll(".problem-page").length,so=[...Array.from({length:1},(_,i)=>[teamWork,i]),...Kg.flatMap(i=>Array.from({length:(di[i]||0)+(i===0?problemPageCount:i===1?servicePageCount:i===2?featuresPageCount:i===3?techPageCount:i===5?qaPageCount:i===6?finalePageCount:i===7?collabPageCount:3)},(t,e)=>[i,e]))],_s=so,De=-1,Li=0,mn=null,Fl,ao=!1,oo=JSON.parse(at("#images").textContent), activeProblemPage = -1, xe, lastProblemWheel = -Infinity;
 
 function or(index, immediate = false) {
   const target = xe?.querySelectorAll(".problem-page")[index];
@@ -7163,8 +7164,44 @@ function stepOutcomeFocus(direction) {
   return true;
 }
 
+let presentationFullscreenAnchor = null;
+let presentationFullscreenPending = false;
+function alignPresentationFullscreen() {
+  const target = presentationFullscreenAnchor ?? xe?.querySelector('.problem-page.current');
+  requestAnimationFrame(() => {
+    if (target && xe?.contains(target)) {
+      const index = [...xe.querySelectorAll('.problem-page')].indexOf(target);
+      or(index, true);
+    }
+    presentationFullscreenAnchor = null;
+  });
+}
+async function togglePresentationFullscreen() {
+  if (presentationFullscreenPending) return;
+  presentationFullscreenPending = true;
+  presentationFullscreenAnchor = xe?.querySelector('.problem-page.current') ?? null;
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    presentationFullscreenAnchor = null;
+  } finally {
+    presentationFullscreenPending = false;
+  }
+}
+document.addEventListener('fullscreenchange', alignPresentationFullscreen);
+addEventListener('keydown', event => {
+  const f11 = event.key === 'F11' && !event.altKey && !event.ctrlKey && !event.metaKey;
+  const escape = event.key === 'Escape' && document.fullscreenElement === document.documentElement;
+  if (!f11 && !escape) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if (!event.repeat) togglePresentationFullscreen();
+}, true);
+
 function stepProblem(direction, immediate = false) {
   if (window.sonaFeatureExplanationDirection?.(direction) === 0) return;
+  if(direction>0&&document.querySelector(".persona-compare-screen,.memory-memo-screen,.report-focus-screen"))immediate=true;
   if (window.sonaMemoryMemoStep?.(direction)) return;
   if (window.sonaPersonaCompareStep?.(direction)) return;
   if (window.sonaTechFocusStep?.(direction) || window.sonaMetricsStep?.(direction) || stepProjectResults(direction) || stepOutcomeFocus(direction)) return;
@@ -7524,7 +7561,12 @@ THE SOFTWARE.
         83,
         96,
         127
-      ]
+      ],
+      "visualScale": {
+        "scale": 1.1,
+        "cx": 505.5,
+        "cy": 780
+      }
     },
     {
       "type": "count",
@@ -7554,7 +7596,12 @@ THE SOFTWARE.
         83,
         96,
         127
-      ]
+      ],
+      "visualScale": {
+        "scale": 1.1,
+        "cx": 505.5,
+        "cy": 780
+      }
     },
     {
       "type": "donut",
@@ -8401,6 +8448,10 @@ THE SOFTWARE.
    const missing=original.length-number.length;
    const shift=bounds[missing]-bounds[0];
    ctx.save();
+   if(e.visualScale){
+    const {scale,cx,cy}=e.visualScale;
+    ctx.translate(cx,cy);ctx.scale(scale,scale);ctx.translate(-cx,-cy);
+   }
    ctx.beginPath();
    ctx.rect(pageX,pageY,w,h);
    ctx.clip();
