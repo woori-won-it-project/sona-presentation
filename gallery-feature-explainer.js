@@ -82,9 +82,9 @@
   }
 
   function anchorFrame(feature) {
-    // In the 1920 × 1080 artwork, the pill and icon centers are at y=420 and y=566.
+    // In the 1920 × 1080 artwork, the overview group is shifted down 45px; source crops use original coordinates.
     const x = (feature.anchorX - 960) / 19.2;
-    const y = (493 - 540) / 19.2;
+    const y = (538 - 540) / 19.2;
     return {transform: `translate(${x}cqw, ${y}cqw) scale(.065)`, opacity: 0};
   }
 
