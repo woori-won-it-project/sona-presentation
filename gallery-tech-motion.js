@@ -23,7 +23,7 @@
   ];
   const sessionCards = [[95, 426, 413, 439], [534, 426, 413, 439],
     [973, 426, 413, 439], [1412, 426, 413, 439]];
-  const focusSteps = {"40": sessionCards.length, "41": 2, "43": 3};
+  const focusSteps = {"41": 2, "43": 3};
   let activePage = null;
   let profilePage = null;
   let profileLens = null;
@@ -132,15 +132,16 @@
       play(cover, [{opacity: 1}, {opacity: 0}], {delay, duration, easing, fill: "both"});
     }
 
-    function revealGroup(bounds, delay, from = "scale(.98)", duration = 460, easing = "cubic-bezier(.16,1,.3,1)") {
+    function revealGroup(bounds, delay, from = "scale(.98)", duration = 460, easing = "cubic-bezier(.16,1,.3,1)", moveCrop = false) {
       const [x, y, width, height] = bounds;
       rectangle(svg, bounds, {fill: paper});
       const clipId = `tech-group-${delay}`;
       rectangle(node("clipPath", {id: clipId}, definitions), bounds, {});
       const group = node("g", {"clip-path": `url(#${clipId})`}, svg);
       const artwork = node("image", {href: source, width: 1920, height: 1080}, group);
-      artwork.style.transformOrigin = `${x + width / 2}px ${y + height / 2}px`;
-      play(artwork, [
+      const target = moveCrop ? group : artwork;
+      target.style.transformOrigin = `${x + width / 2}px ${y + height / 2}px`;
+      play(target, [
         {opacity: 0, transform: from, easing},
         {opacity: 1, transform: "none"}
       ], {delay, duration, fill: "both"});
@@ -219,6 +220,11 @@
     39({progressLens}) {
       progressLens();
     },
+    40({revealGroup}) {
+      sessionCards.forEach((bounds, index) => {
+        revealGroup(bounds, index * 120, "translateX(-18px)", 400, contentEase, true);
+      });
+    },
     42({revealGroup}) {
       // Include the incoming arrow in the same crop as the next column.
       const groups = [[155, 397, 511, 535], [670, 397, 544, 535], [1220, 397, 554, 535]];
@@ -267,20 +273,6 @@
     }, frame);
     if (slide === "41") {
       renderRecovery(focusOverlay, frame.querySelector(".pdf-original").src, focusStep);
-      return;
-    }
-    if (slide === "40") {
-      if (reducedMotion.matches) {
-        focusOverlay.remove();
-        focusOverlay = null;
-        return;
-      }
-      const overlay = focusOverlay;
-      const source = frame.querySelector(".pdf-original").src;
-      pulseCrop(overlay, source, sessionCards[focusStep - 1], paper, {
-        scale: 1.028, lift: 2, duration: 720, easing: "ease-in-out", peakAt: .5
-      })
-        .finished.then(() => overlay.remove(), () => {});
       return;
     }
     if (focusStep === 2) {
@@ -351,6 +343,11 @@
     const number = page.dataset.techMotion;
     if (number !== "35" && number !== "37" && !sequences[number]) return;
     const overlay = overlayFor(null, "tech-entrance", persistentLens);
+    // Keep the original cards covered while Chrome decodes the animation source.
+    if (number === "40") {
+      sessionCards.forEach(bounds => rectangle(overlay, bounds, {fill: paper}));
+      frame.append(overlay);
+    }
     let cancelled = false;
     let animations = [];
     stopMotion = () => {
@@ -360,7 +357,8 @@
     };
     source.decode().then(async () => {
       if (cancelled) return;
-      frame.append(overlay);
+      if (number === "40") overlay.replaceChildren();
+      else frame.append(overlay);
       if (number === "35") {
         animations = [pulseCrop(overlay, source.src, [1400, 369, 284, 91], paper, {scale: 1.12})];
       } else if (number === "37") {
@@ -385,6 +383,7 @@
       }
     }, () => {
       // The original slide remains visible if an animation image is unavailable.
+      overlay.remove();
     });
   }
 
