@@ -8,8 +8,8 @@
   const contentEase = "cubic-bezier(.2,.65,.25,1)";
   const contentDuration = 550;
   const lensDesigns = {
-    35: {center: [1085, 535], radius: 235, source: [360, 837],
-      artwork: ["persona-lens-jinsu.png", 912.875, 391.45, 344.25, 287.1], fill: "#faf8f3"},
+    35: {center: [1070, 590], radius: 282, source: [735, 405],
+      artwork: ["persona-lens-jinsu.png", 863.45, 417.74, 413.1, 344.52], fill: "#faf8f3"},
     38: {center: [1093.94, 481.94], radius: 131.08, source: [865, 416],
       artwork: ["pdf-download-lens-button.png", 979.94, 447.284, 228, 69.312], fill: "#f7fafd"},
     39: {center: [1562.5, 518], radius: 295.5 * .85, source: [932, 520],
@@ -204,7 +204,7 @@
     },
     34({reveal, send}) {
       [[380, 678], [811, 1107], [1243, 1539]].forEach(([start, end], index) => send(start, 471, end, 510 + index * 570));
-      reveal([408, 849, 1075, 108], 2180, contentDuration, contentEase);
+      reveal([300, 838, 1291, 130], 2180, contentDuration, contentEase);
     },
     36({enterGroup}) {
       const groups = [[101, 360, 389, 591], [530, 360, 417, 591], [982, 360, 401, 591], [1428, 360, 388, 591]];

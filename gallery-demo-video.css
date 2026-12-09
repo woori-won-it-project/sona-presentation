@@ -1,7 +1,7 @@
 /* Match the original SONA slide header and paper background. */
 #essay .demo-video-frame{background:#faf9f6;container-type:inline-size}
 .demo-video-header{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.demo-video-player{position:absolute;left:8%;top:16%;width:84%;aspect-ratio:16/9;background:#172a3b;border-radius:.5cqw;overflow:hidden}
+.demo-video-player{position:absolute;inset:16% 8% 4%;width:auto;height:auto;aspect-ratio:auto;background:#172a3b;border-radius:.5cqw;overflow:hidden}
 .demo-video-player video{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;margin:0}
 .demo-video-player.demo-video-expanded,.demo-video-player:fullscreen{position:fixed;inset:0;width:100vw;height:100dvh;aspect-ratio:auto;border-radius:0;z-index:2147483647;background:#000}
 .demo-video-cue{position:absolute;inset:0;pointer-events:none;background:#000}
