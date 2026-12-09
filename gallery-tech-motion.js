@@ -206,7 +206,7 @@
 
   function renderRecovery(overlay, source, step) {
     const normal = [79, 321, 1761, 305];
-    const recovery = [79, 667, 1761, 311];
+    const recovery = [79, 667, 1761, 350];
     if (step === 0) rectangle(overlay, normal, {fill: paper});
     const recoveryCover = step < 2 ? rectangle(overlay, recovery, {fill: paper}) : null;
     if (step === 0 || reducedMotion.matches) return;
@@ -223,7 +223,7 @@
       revealGroup([164.8, 796.08, 212.8, 73.92], 81);
       revealGroup([859.2, 796.08, 201.6, 73.92], 321);
       revealGroup([1497.6, 796.08, 302.4, 73.92], 561);
-      revealGroup([386.56, 905.84, 1153.6, 85.12], 1021);
+      revealGroup([240, 930, 1440, 80], 1021);
     }
     Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
       if (recoveryCover) overlay.replaceChildren(recoveryCover);
