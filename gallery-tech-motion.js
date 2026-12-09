@@ -16,12 +16,6 @@
     39: {center: [1500, 660], radius: 361.692, source: [932, 520],
       artwork: ["analysis-progress-lens.svg", 1179.6, 369.12, 639.36, 639.36], fill: "#f6fbff"}
   };
-  const researchRows = [
-    [[125, 440, 1654, 107], "#f8f7f3"],
-    [[125, 580, 1654, 107], "#f8f7f3"],
-    [[125, 721, 1654, 107], "#f8f7f3"],
-    [[94, 868, 1732, 116], paper]
-  ];
   const sessionCards = [[95, 426, 413, 439], [534, 426, 413, 439],
     [973, 426, 413, 439], [1412, 426, 413, 439]];
   const focusSteps = {"34": 2, "41": 2};
@@ -161,10 +155,6 @@
       ], {delay, duration, fill: "both"});
     }
 
-    function enterGroup(bounds, delay) {
-      revealGroup(bounds, delay, "translateY(10px)", contentDuration, contentEase);
-    }
-
     function send(x, y, endX, delay, {duration = 410, color = blue, length = 30, width = 4} = {}) {
       const signal = node("line", {
         x1: x, x2: x + length, y1: y, y2: y, stroke: color,
@@ -208,7 +198,7 @@
       playBar();
     }
 
-    return {animations, reveal, revealGroup, enterGroup, send, downloadLens, progressLens};
+    return {animations, reveal, revealGroup, send, downloadLens, progressLens};
   }
 
   // These keys use the printed slide numbers. Slides without a sequence stay static.
@@ -220,10 +210,6 @@
     34({reveal, send}) {
       [[380, 678], [811, 1107], [1243, 1539]].forEach(([start, end], index) => send(start, 471, end, 510 + index * 570));
       reveal([300, 838, 1291, 130], 2180, contentDuration, contentEase);
-    },
-    36({enterGroup}) {
-      const groups = [[101, 360, 389, 591], [530, 360, 417, 591], [982, 360, 401, 591], [1428, 360, 388, 591]];
-      groups.forEach((bounds, index) => enterGroup(bounds, 65 + index * 195));
     },
     38({reveal, downloadLens}) {
       // Mask the arrow tip beneath the lens rim until the full arrow fades in.
@@ -400,7 +386,7 @@
     const frame = page.querySelector(".pdf-frame");
     const source = frame.querySelector(".pdf-original");
     const number = page.dataset.techMotion;
-    if (number !== "35" && number !== "37" && !sequences[number]) return;
+    if (number !== "35" && !sequences[number]) return;
     const overlay = overlayFor(null, "tech-entrance", persistentLens);
     // Keep the original cards covered while Chrome decodes the animation source.
     if (number === "40") {
@@ -414,24 +400,12 @@
       animations.forEach(animation => animation.cancel());
       overlay.remove();
     };
-    source.decode().then(async () => {
+    source.decode().then(() => {
       if (cancelled) return;
       if (number === "40") overlay.replaceChildren();
       else frame.append(overlay);
       if (number === "35") {
         animations = [pulseCrop(overlay, source.src, [1298, 345, 535, 125], paper, {scale: 1.12})];
-      } else if (number === "37") {
-        for (const row of researchRows) {
-          if (cancelled) return;
-          overlay.replaceChildren();
-          const pulse = pulseCrop(overlay, source.src, ...row, {
-            scale: 1.009, duration: 680, easing: "cubic-bezier(.45,0,.55,1)", peakAt: .5
-          });
-          animations = [pulse];
-          await pulse.finished.catch(() => {});
-        }
-        overlay.remove();
-        return;
       } else {
         const motion = buildMotion(overlay, source.src);
         animations = motion.animations;
