@@ -43,7 +43,7 @@
 </style>
 <link rel="stylesheet" href="gallery-feature-explainer.css">
 <style>
-#essay .pdf-feature-overview.current .pdf-original { animation: none; visibility: visible; }
+#essay .pdf-page.pdf-feature-overview.current .pdf-original { animation: none; visibility: visible; }
 @media (prefers-reduced-motion: no-preference) {
   #essay .pdf-feature-overview.current .pdf-feature-overview-stage {
     animation: pdf-content-enter 360ms cubic-bezier(.2,.65,.25,1) var(--feature-stage-delay) both;
@@ -1812,6 +1812,22 @@ body.reading>header nav button{padding:.3em .5em}
 #presentation-motion[hidden] { display: none; }
 #presentation-motion:focus-visible { outline: 2px solid #88b9ef; outline-offset: 2px; }
 </style>
+<style>
+.pdf-research-overview, .pdf-research-detail { transition: opacity .38s ease; }
+.pdf-research-detail { opacity: 0; }
+.pdf-research-graph {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translate(-662px, 45px) scale(.20, .11);
+  transition: transform .48s cubic-bezier(.22,.65,.25,1);
+}
+.pdf-research-page[data-research-expanded] .pdf-research-overview { opacity: 0; }
+.pdf-research-page[data-research-expanded] .pdf-research-detail { opacity: 1; }
+.pdf-research-page[data-research-expanded] .pdf-research-graph { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pdf-research-overview, .pdf-research-detail, .pdf-research-graph { transition: none; }
+}
+</style>
 <script src="gallery-motion-preference.js"></script><style>
 /* Match the original SONA slide header and paper background. */
 #essay .demo-video-frame{background:#faf9f6;container-type:inline-size}
@@ -2232,59 +2248,67 @@ body.reading>header nav button{padding:.3em .5em}
           <rect x="1800" y="985" width="120" height="95"/>
         </clipPath>
       </defs>
-      <image href="assets/slides/page-044.png" width="1920" height="1080" clip-path="url(#research-slide-chrome)"/>
-      <g font-family="P, sans-serif" fill="#29465d">
-        <g class="pdf-research-panel">
-          <rect x="132" y="322" width="1656" height="490" rx="24" fill="#edf3f7"/>
-          <text x="164" y="400" font-size="66" font-weight="670">꼼꼼함과 읽기<tspan dx="29" font-size="41" font-weight="500" fill="#4d6274">보험연구원 2019</tspan></text>
+      <g class="pdf-research-overview">
+        <image href="assets/slides/page-044.png" width="1920" height="1080"/>
+        <rect x="187" y="449" width="222" height="44" fill="#e8eff4"/>
+        <text x="298" y="484" text-anchor="middle" font-family="P, sans-serif" font-size="38" font-weight="680" fill="#203a53">꼼꼼히 읽는 정도</text>
+      </g>
+      <g class="pdf-research-detail" aria-hidden="true">
+        <image href="assets/slides/page-044.png" width="1920" height="1080" clip-path="url(#research-slide-chrome)"/>
+        <rect y="304" width="1920" height="681" fill="#faf9f6"/>
+        <g font-family="P, sans-serif" fill="#29465d">
+          <g class="pdf-research-graph">
+            <rect x="132" y="322" width="1656" height="490" rx="24" fill="#edf3f7"/>
+            <text x="164" y="400" font-size="66" font-weight="670">연령과 메모 한도<tspan dx="29" font-size="41" font-weight="500" fill="#4d6274">· 보험연구원 2019</tspan></text>
 
-          <g transform="translate(164 -10)">
-            <text y="494" font-size="44" font-weight="650">조사 수치</text>
-            <text y="545" font-size="37" font-weight="510">가입 전 납입·보장기간 확인 비율</text>
-            <g font-size="38" font-weight="560">
-              <text y="640">20대</text><text x="752" y="640" text-anchor="end" fill="#203f59">46.9%</text>
-              <text y="710">40대</text><text x="752" y="710" text-anchor="end" fill="#203f59">59.3%</text>
-              <text y="780">60대+</text><text x="752" y="780" text-anchor="end" fill="#203f59">45.6%</text>
+            <g transform="translate(164 -10)">
+              <text y="494" font-size="44" font-weight="650">조사 수치</text>
+              <text y="545" font-size="37" font-weight="510">보험 보장 내용 인지 응답률</text>
+              <g font-size="38" font-weight="560">
+                <text y="640">20대</text><text x="752" y="640" text-anchor="end" fill="#203f59">47.7%</text>
+                <text y="710">40대</text><text x="752" y="710" text-anchor="end" fill="#203f59">66.9%</text>
+                <text y="780">60대+</text><text x="752" y="780" text-anchor="end" fill="#203f59">37.4%</text>
+              </g>
+              <g fill="#DCE5EB">
+                <rect x="118" y="609" width="505" height="37" rx="6"/>
+                <rect x="118" y="679" width="505" height="37" rx="6"/>
+                <rect x="118" y="749" width="505" height="37" rx="6"/>
+              </g>
+              <g fill="#648EAF">
+                <rect x="118" y="609" width="240.885" height="37" rx="6"/>
+                <rect x="118" y="679" width="337.845" height="37" rx="6" fill="#365D7D"/>
+                <rect x="118" y="749" width="188.87" height="37" rx="6"/>
+              </g>
             </g>
-            <g fill="#DCE5EB">
-              <rect x="118" y="609" width="505" height="37" rx="6"/>
-              <rect x="118" y="679" width="505" height="37" rx="6"/>
-              <rect x="118" y="749" width="505" height="37" rx="6"/>
-            </g>
-            <g fill="#648EAF">
-              <rect x="118" y="609" width="236.845" height="37" rx="6"/>
-              <rect x="118" y="679" width="299.465" height="37" rx="6" fill="#365D7D"/>
-              <rect x="118" y="749" width="230.28" height="37" rx="6"/>
+            <g transform="translate(1004 -10)">
+              <text y="494" font-size="44" font-weight="650">적용 방식</text>
+              <text y="545" font-size="37" font-weight="510">40대를 1.00으로 정규화</text>
+              <g font-size="38" font-weight="560">
+                <text y="640">20대</text><text x="752" y="640" text-anchor="end" fill="#203f59">0.71배</text>
+                <text y="710">40대</text><text x="752" y="710" text-anchor="end" fill="#203f59">1.00배</text>
+                <text y="780">60대+</text><text x="752" y="780" text-anchor="end" fill="#203f59">0.56배</text>
+              </g>
+              <g fill="#DCE5EB">
+                <rect x="118" y="609" width="505" height="37" rx="6"/>
+                <rect x="118" y="679" width="505" height="37" rx="6"/>
+                <rect x="118" y="749" width="505" height="37" rx="6"/>
+              </g>
+              <g fill="#648EAF">
+                <rect x="118" y="609" width="358.55" height="37" rx="6"/>
+                <rect x="118" y="679" width="505" height="37" rx="6" fill="#365D7D"/>
+                <rect x="118" y="749" width="282.8" height="37" rx="6"/>
+              </g>
             </g>
           </g>
-          <g transform="translate(1004 -10)">
-            <text y="494" font-size="44" font-weight="650">적용 방식</text>
-            <text y="545" font-size="37" font-weight="510">전체 54.5%를 기준으로 환산</text>
-            <g font-size="38" font-weight="560">
-              <text y="640">20대</text><text x="752" y="640" text-anchor="end" fill="#203f59">0.473</text>
-              <text y="710">40대</text><text x="752" y="710" text-anchor="end" fill="#203f59">0.598</text>
-              <text y="780">60대+</text><text x="752" y="780" text-anchor="end" fill="#203f59">0.460</text>
-            </g>
-            <g fill="#DCE5EB">
-              <rect x="118" y="609" width="505" height="37" rx="6"/>
-              <rect x="118" y="679" width="505" height="37" rx="6"/>
-              <rect x="118" y="749" width="505" height="37" rx="6"/>
-            </g>
-            <g fill="#648EAF">
-              <rect x="118" y="609" width="238.865" height="37" rx="6"/>
-              <rect x="118" y="679" width="301.99" height="37" rx="6" fill="#365D7D"/>
-              <rect x="118" y="749" width="232.3" height="37" rx="6"/>
-            </g>
-          </g>
-        </g>
 
-        <g class="pdf-research-panel" style="--research-delay:680ms" text-anchor="middle">
-          <rect x="184" y="844" width="760" height="124" rx="22" fill="#f0ede6"/>
-          <text x="564" y="922" font-size="47" font-weight="650">연령과 메모 한도<tspan dx="22" font-size="31" font-weight="500" fill="#4d6274">· 보험연구원 2019</tspan></text>
-        </g>
-        <g class="pdf-research-panel" style="--research-delay:1360ms" text-anchor="middle">
-          <rect x="976" y="844" width="760" height="124" rx="22" fill="#f0ede6"/>
-          <text x="1356" y="922" font-size="47" font-weight="650">개인 금융지식 점수<tspan dx="22" font-size="31" font-weight="500" fill="#4d6274">· 한국은행·금감원 2024</tspan></text>
+          <g class="pdf-research-panel" text-anchor="middle">
+            <rect x="184" y="844" width="760" height="124" rx="22" fill="#f0ede6"/>
+            <text x="564" y="922" font-size="47" font-weight="650">꼼꼼히 읽는 정도<tspan dx="22" font-size="31" font-weight="500" fill="#4d6274">· 보험연구원 2019</tspan></text>
+          </g>
+          <g class="pdf-research-panel" text-anchor="middle">
+            <rect x="976" y="844" width="760" height="124" rx="22" fill="#f0ede6"/>
+            <text x="1356" y="922" font-size="47" font-weight="650">개인 금융지식 점수<tspan dx="22" font-size="31" font-weight="500" fill="#4d6274">· 한국은행·금감원 2024</tspan></text>
+          </g>
         </g>
       </g>
     </svg>
@@ -7302,6 +7326,7 @@ function Qh() {
   const index = pages.findLastIndex(page => page.offsetTop <= Yt.scrollTop + Yt.clientHeight * .46);
   if (index < 0 || index === activeProblemPage) return;
   const previousPage = pages[activeProblemPage];
+  if (previousPage?.hasAttribute("data-research-expanded")) setResearchExpanded(previousPage, false);
   previousPage?.querySelector(".dispute-collection-result")?.setAttribute("hidden", "");
   if (previousPage?.hasAttribute("data-outcome-step")) {
     delete previousPage.dataset.outcomeStep;
@@ -7332,6 +7357,21 @@ function Qh() {
   const isLastPage = index === pages.length - 1;
   next.textContent = isLastPage ? (nextSection ?? "발표 종료") + " →" : "다음 →";
   next.disabled = isLastPage && !nextSection && !we;
+}
+
+function setResearchExpanded(page, expanded) {
+  page.toggleAttribute("data-research-expanded", expanded);
+  page.querySelector(".pdf-research-overview").setAttribute("aria-hidden", String(expanded));
+  page.querySelector(".pdf-research-detail").setAttribute("aria-hidden", String(!expanded));
+}
+
+function stepResearch(direction) {
+  const page = !Yt.hidden && xe?.querySelector(".pdf-research-page.current");
+  if (!page) return false;
+  const expanded = direction > 0;
+  if (page.hasAttribute("data-research-expanded") === expanded) return false;
+  setResearchExpanded(page, expanded);
+  return true;
 }
 
 function stepProjectResults(direction) {
@@ -7396,7 +7436,7 @@ function stepProblem(direction, immediate = false) {
   if(direction>0&&document.querySelector(".persona-compare-screen,.memory-memo-screen,.report-focus-screen,.tech-vector-example"))immediate=true;
   if (window.sonaMemoryMemoStep?.(direction)) return;
   if (window.sonaPersonaCompareStep?.(direction)) return;
-  if (window.sonaTechFocusStep?.(direction) || window.sonaMetricsStep?.(direction) || stepProjectResults(direction) || stepOutcomeFocus(direction)) return;
+  if (window.sonaTechFocusStep?.(direction) || window.sonaMetricsStep?.(direction) || stepResearch(direction) || stepProjectResults(direction) || stepOutcomeFocus(direction)) return;
   if (direction < 0 && activeProblemPage === 0) {
     if (we) fi();
   } else if (direction > 0 && activeProblemPage === xe.querySelectorAll(".problem-page").length - 1) {
@@ -7436,7 +7476,7 @@ addEventListener("wheel", event => {
   event.preventDefault();
   const now = performance.now();
   const direction = Math.sign(event.deltaY);
-  if (now - lastProblemWheel > 220 && !stepOutcomeFocus(direction)) or(activeProblemPage + direction);
+  if (now - lastProblemWheel > 220 && !stepResearch(direction) && !stepOutcomeFocus(direction)) or(activeProblemPage + direction);
   lastProblemWheel = now;
 }, { passive: false });
 
@@ -7502,7 +7542,7 @@ function e0(i,t){let e=["0","50%","100%"],n=i?["\uD55C\uB3C4\uB97C \uCCAB \uC904
   co();
   if (Yt.hidden) Fi();
   r0(scene - filmScenes);
-}function zl(i){if(i<0)return;if(i>=_s.length){kl();return}De=i;let[t,e]=_s[i];Qt!==t&&(co(),Yt.hidden||fi(),Yn(t)),mn=[t,e],Bl(),!we||Te>.995&&Math.abs(En-galleryPosition(t))<.005?jh():qn()}function kl(){let i=De>=0;at("#tour-cover").hidden=true;mn=null,De=-1,document.body.classList.remove("touring"),co(),i&&we?(Yt.hidden||fi(),ro()):!we&&Yt.hidden&&Fi()}function ho(i){if(window.sonaFeatureExplanationDirection?.(i)===0||window.sonaTechFocusStep?.(i)||window.sonaMetricsStep?.(i)||stepProjectResults(i)||stepOutcomeFocus(i))return;if(clearTimeout(Fl),ao=!1,De>=0){zl(De+i);return}Li+i>=di[Qt]?(co(),Fi()):Li+i>=0&&lo(Li+i)}at("#quick").onclick=()=>{Ui();Yt.hidden||fi();Yn(teamWork)};at("#tour").onclick=()=>tu(!1);function tu(problemOnly, startSection = problemOnly ? 0 : teamWork) {
+}function zl(i){if(i<0)return;if(i>=_s.length){kl();return}De=i;let[t,e]=_s[i];Qt!==t&&(co(),Yt.hidden||fi(),Yn(t)),mn=[t,e],Bl(),!we||Te>.995&&Math.abs(En-galleryPosition(t))<.005?jh():qn()}function kl(){let i=De>=0;at("#tour-cover").hidden=true;mn=null,De=-1,document.body.classList.remove("touring"),co(),i&&we?(Yt.hidden||fi(),ro()):!we&&Yt.hidden&&Fi()}function ho(i){if(window.sonaFeatureExplanationDirection?.(i)===0||window.sonaTechFocusStep?.(i)||window.sonaMetricsStep?.(i)||stepResearch(i)||stepProjectResults(i)||stepOutcomeFocus(i))return;if(clearTimeout(Fl),ao=!1,De>=0){zl(De+i);return}Li+i>=di[Qt]?(co(),Fi()):Li+i>=0&&lo(Li+i)}at("#quick").onclick=()=>{Ui();Yt.hidden||fi();Yn(teamWork)};at("#tour").onclick=()=>tu(!1);function tu(problemOnly, startSection = problemOnly ? 0 : teamWork) {
   const slides = problemOnly ? so.filter(([section]) => section === 0) : so;
   _s = [];
   for (const [section, slide] of slides) {
