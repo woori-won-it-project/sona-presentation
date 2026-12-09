@@ -1812,6 +1812,15 @@ body.reading>header nav button{padding:.3em .5em}
 #presentation-motion[hidden] { display: none; }
 #presentation-motion:focus-visible { outline: 2px solid #88b9ef; outline-offset: 2px; }
 </style>
+<style>
+.pdf-research-detail{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ #essay .pdf-research-page.current .pdf-research-graph{animation:research-chart-enter .48s cubic-bezier(.22,.65,.25,1) both;transform-box:fill-box;transform-origin:center}
+ #essay .pdf-research-page.current .pdf-research-panel{animation:research-panel-enter .42s ease-out 180ms both}
+ @keyframes research-chart-enter{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+ @keyframes research-panel-enter{from{opacity:0}to{opacity:1}}
+}
+</style>
 <script src="gallery-motion-preference.js"></script><style>
 /* Match the original SONA slide header and paper background. */
 #essay .demo-video-frame{background:#faf9f6;container-type:inline-size}

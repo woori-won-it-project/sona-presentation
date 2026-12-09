@@ -17,7 +17,7 @@
   };
   const sessionCards = [[95, 426, 413, 439], [534, 426, 413, 439],
     [973, 426, 413, 439], [1412, 426, 413, 439]];
-  const focusSteps = {"34": 1, "38": 3, "41": 2};
+  const focusSteps = {"34": 1, "38": 2, "41": 2};
   let activePage = null;
   let profilePage = null;
   let profileLens = null;
@@ -25,7 +25,6 @@
   let focusPage = null;
   let focusStep = 0;
   let focusOverlay = null;
-
   function node(tag, attributes = {}, parent) {
     const element = document.createElementNS(namespace, tag);
     for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
@@ -194,7 +193,7 @@
 
   // These keys use the printed slide numbers. Slides without a sequence stay static.
   const sequences = {
-    39({progressLens}) {
+39({progressLens}) {
       progressLens();
     },
     40({revealGroup}) {
@@ -295,28 +294,56 @@
     focusOverlay?.remove();
     focusOverlay = null;
     if (!focusPage) return;
-    if (focusPage.dataset.techMotion === "38") {
-      if (!focusStep) return;
-      const items = [
-        ['report-dashboard.svg', '실험 버전별 분석 리포트'],
-        ['report-download.svg', 'PDF 다운로드'],
-        ['report-pdf-summary.svg', '다운로드한 PDF 요약 페이지']
-      ];
-      const [file, label] = items[focusStep - 1];
+    if (focusPage.dataset.techMotion === '38') {
+      const frame = focusPage.querySelector('.pdf-frame');
       focusOverlay = document.createElement('div');
-      focusOverlay.className = 'report-focus-screen' + (focusStep === 2 ? ' report-focus-download' : '');
-      focusOverlay.setAttribute('role', 'dialog');
-      focusOverlay.setAttribute('aria-modal', 'true');
-      focusOverlay.setAttribute('aria-label', label);
+      focusOverlay.className = focusStep === 2 ? 'report-focus-screen report-result-dialog' : 'report-focus-screen report-manual-stage';
+      focusOverlay.setAttribute('role', 'region');
+      focusOverlay.setAttribute('aria-label', ['분석 리포트 전체 화면', 'PDF 다운로드 강조', '상품설명서 분석 리포트'][focusStep]);
+      focusOverlay.style.setProperty('--report-source-width', `${frame.getBoundingClientRect().width * 650 / 1920}px`);
       const image = document.createElement('img');
-      image.src = 'assets/slides/' + file;
-      image.alt = label;
-      focusOverlay.append(image);
-      document.body.append(focusOverlay);
-      if (!reducedMotion.matches) image.animate([
-        {opacity: 0, transform: 'scale(.94)'},
-        {opacity: 1, transform: 'scale(1)'}
-      ], {duration: 260, easing: contentEase});
+      image.className = 'report-stage-main';
+      image.src = 'assets/slides/' + (focusStep === 2 ? 'report-pdf-summary.svg' : 'report-dashboard.svg');
+      image.alt = focusStep === 2 ? '상품설명서 분석 리포트' : '분석 리포트 전체 화면';
+      let resultWindow = null;
+      if (focusStep === 2) {
+        focusOverlay.setAttribute('role', 'dialog');
+        focusOverlay.setAttribute('aria-modal', 'true');
+        focusOverlay.setAttribute('aria-labelledby', 'report-result-window-title');
+        resultWindow = document.createElement('div');
+        resultWindow.className = 'report-result-window';
+        const heading = document.createElement('h2');
+        heading.id = 'report-result-window-title';
+        heading.textContent = '실험 버전별 분석 리포트 제공 & PDF 다운로드';
+        resultWindow.append(heading, image);
+        focusOverlay.append(resultWindow);
+        document.body.append(focusOverlay);
+      } else {
+        focusOverlay.append(image);
+        frame.append(focusOverlay);
+      }
+      if (focusStep === 1) {
+        const button = document.createElement('img');
+        button.className = 'report-stage-download';
+        button.src = 'assets/slides/report-download.svg';
+        button.alt = 'PDF 다운로드 확대';
+        focusOverlay.append(button);
+        if (!reducedMotion.matches) {
+          const bounds = image.getBoundingClientRect();
+          const scale = Math.min(bounds.width / 1400, bounds.height / 900);
+          const x = bounds.left + (bounds.width - 1400 * scale) / 2 + 1318.5 * scale;
+          const y = bounds.top + (bounds.height - 900 * scale) / 2 + 103 * scale;
+          const target = button.getBoundingClientRect();
+          button.animate([
+            {opacity: 0, transform: `translate(${x - target.left - target.width / 2}px,${y - target.top - target.height / 2}px) scale(.2)`},
+            {opacity: 1, transform: 'none'}
+          ], {duration: 720, easing: contentEase});
+        }
+      }
+      if (focusStep === 2 && !reducedMotion.matches) {
+        resultWindow.animate([{opacity: 0, transform: 'scale(.97)'}, {opacity: 1, transform: 'none'}],
+          {duration: 220, easing: contentEase});
+      }
       return;
     }
     const frame = focusPage.querySelector(".pdf-frame");
@@ -384,6 +411,11 @@
       sessionCards.forEach(bounds => rectangle(overlay, bounds, {fill: paper}));
       frame.append(overlay);
     }
+    if (number === "38" && !reducedMotion.matches) {
+      [[1030, 390, 210, 114.545], [1020, 610, 130, 110], [1240, 235, 675, 745]]
+        .forEach(bounds => rectangle(overlay, bounds, {fill: paper}));
+      frame.append(overlay);
+    }
     let cancelled = false;
     let animations = [];
     stopMotion = () => {
@@ -393,7 +425,7 @@
     };
     source.decode().then(() => {
       if (cancelled) return;
-      if (number === "40") overlay.replaceChildren();
+      if (number === "40" || number === "38") overlay.replaceChildren();
       else frame.append(overlay);
       if (number === "35") {
         animations = [pulseCrop(overlay, source.src, [1298, 345, 535, 125], paper, {scale: 1.12})];
