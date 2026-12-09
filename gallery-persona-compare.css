@@ -1,3 +1,59 @@
-.persona-compare-screen{position:fixed;inset:0;z-index:2147483646;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px;box-sizing:border-box;background:#faf9f6;outline:0}
-.persona-compare-screen img{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;object-fit:contain;margin:0}
-.persona-compare-screen::after{content:"";position:absolute;left:50%;top:5%;bottom:5%;width:1px;transform:translateX(-50%);background:#b7c6d2;pointer-events:none}
+.persona-compare-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  display: grid;
+  place-items: center;
+  padding: .5vh .5vw;
+  box-sizing: border-box;
+  background: var(--presentation-dialog-backdrop);
+  backdrop-filter: var(--presentation-dialog-backdrop-filter);
+}
+
+.persona-compare-panel {
+  position: relative;
+  width: var(--presentation-dialog-width);
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  box-sizing: border-box;
+  background: #fff;
+  border: var(--presentation-dialog-border);
+  border-radius: var(--presentation-dialog-radius);
+  box-shadow: var(--presentation-dialog-shadow);
+}
+
+.persona-compare-panel > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.persona-compare-close {
+  position: absolute;
+  top: 3.8%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: clamp(24px, 3.5cqw, 54px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #b9c9d6;
+  border-radius: 50%;
+  color: #29465d;
+  background: #f4f8fb;
+  cursor: pointer;
+}
+
+.persona-compare-close svg {
+  width: 48%;
+  height: 48%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-compare-panel {
+    animation: pdf-content-enter .55s cubic-bezier(.2,.65,.25,1) backwards;
+  }
+}

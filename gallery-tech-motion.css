@@ -233,13 +233,15 @@
   font-weight: 700;
 }
 .dispute-collection-total {
-  min-height: 16.4cqw;
-  gap: .95cqw;
+  justify-self: center;
+  width: 90%;
+  min-height: 14.75cqw;
+  gap: .8cqw;
 }
 #essay .dispute-collection-total strong {
   color: #304b62;
-  font-size: 6.15cqw;
-  font-weight: 800;
+  font-size: 5.4cqw;
+  font-weight: 740;
 }
 .dispute-collection-total span {
   font-size: 2.4cqw;

@@ -82,23 +82,19 @@
   }
 
   function anchorFrame(feature) {
-    // In the 1920 × 1080 artwork, the pill and icon centers are at y=420 and y=566.
+    // The overview badge and icon centers are at y=444 and y=638.
     const x = (feature.anchorX - 960) / 19.2;
-    const y = (493 - 540) / 19.2;
+    const y = (541 - 540) / 19.2;
     return {transform: `translate(${x}cqw, ${y}cqw) scale(.065)`, opacity: 0};
   }
 
-  function emphasizeSource(feature) {
+  function emphasizeSource(feature, stepNumber) {
     const x = feature.anchorX;
     const cue = document.createElement("div");
     cue.className = "feature-explainer-source";
     cue.style.left = `${x / 19.2}%`;
-    cue.innerHTML = `<svg viewBox="${x - 100} 380 200 280" aria-hidden="true" focusable="false">
-      <clipPath id="feature-explainer-source-cutout">
-        <rect x="${x - 55}" y="390" width="110" height="60" rx="30"/>
-        <circle cx="${x}" cy="566" r="89"/>
-      </clipPath>
-      <image href="assets/slides/page-014.png" width="1920" height="1080" clip-path="url(#feature-explainer-source-cutout)"/>
+    cue.innerHTML = `<svg viewBox="${x - 100} 380 200 362" aria-hidden="true" focusable="false">
+      <use href="#feature-overview-step-${stepNumber}"/>
     </svg>`;
     layer.append(cue);
     cue.animate([
@@ -149,7 +145,7 @@
     body.className = "feature-explainer-body";
     body.append(icon, list);
     card.append(title, body);
-    if (!reduced.matches) emphasizeSource(feature);
+    if (!reduced.matches) emphasizeSource(feature, next);
     layer.append(card);
     if (reduced.matches) return;
 
