@@ -372,3 +372,12 @@ body.reading>header nav button{padding:.3em .5em}
 
 /* Show the research slide immediately after the memo comparison. */
 #essay .pdf-page.pdf-research-page.current :is(.pdf-original,.pdf-frame,.pdf-research-panel){animation:none;visibility:visible;opacity:1;transform:none}
+
+/* Show the insurance-term search slide immediately on entry. */
+#essay .pdf-page.pdf-search-ranking-page.current :is(.pdf-original,.pdf-frame,.pdf-search-ranking-group){animation:none;visibility:visible;opacity:1;transform:none}
+
+/* Animate only the 70% fill; keep the slide and labels still. */
+@media(prefers-reduced-motion:no-preference){
+ #essay .pdf-search-ranking-page.current .pdf-search-ranking-fill{transform-box:fill-box;transform-origin:left center;animation:pdf-search-ranking-fill 1.4s cubic-bezier(.2,.65,.25,1) 120ms both}
+ @keyframes pdf-search-ranking-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}

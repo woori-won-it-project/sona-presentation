@@ -219,11 +219,11 @@
       revealGroup([1240, 391, 600, 235], 560);
     } else {
       revealGroup([79, 667, 260, 70], 0);
-      revealGroup([327, 763, 1264, 37], 80);
-      revealGroup([250, 804, 190, 66], 81);
-      revealGroup([870, 804, 180, 66], 321);
-      revealGroup([1440, 804, 270, 66], 561);
-      revealGroup([448, 902, 1030, 76], 1021);
+      revealGroup([251.04, 750.16, 1415.68, 41.44], 80);
+      revealGroup([164.8, 796.08, 212.8, 73.92], 81);
+      revealGroup([859.2, 796.08, 201.6, 73.92], 321);
+      revealGroup([1497.6, 796.08, 302.4, 73.92], 561);
+      revealGroup([386.56, 905.84, 1153.6, 85.12], 1021);
     }
     Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
       if (recoveryCover) overlay.replaceChildren(recoveryCover);
@@ -240,7 +240,7 @@
         <title id="tech-vector-example-title">‘감액’을 검색한다면?</title>
         <g class="tech-vector-example-content" transform="translate(960 540) scale(1.35) translate(-960 -540)">
 
-        <text x="960" y="269" fill="#29465d" font-size="51" style="font-variation-settings:'wght' 630">‘감액’을 검색한다면?</text>
+        <text x="960" y="269" fill="#29465d" font-size="60" style="font-variation-settings:'wght' 630">‘감액’을 검색한다면?</text>
         <rect x="650" y="306" width="620" height="80" rx="18" fill="#f1f5f8" stroke="#b0c3d1" stroke-width="3"/>
         <g fill="none" stroke="#456780" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="703" cy="343" r="13"/>
