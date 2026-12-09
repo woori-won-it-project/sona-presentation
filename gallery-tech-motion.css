@@ -46,11 +46,35 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .tech-lens-travel {
-    animation: pdf-collab-lens-travel .8s cubic-bezier(.2,.65,.25,1) both;
+    animation: tech-lens-zoom .64s cubic-bezier(.45,0,.24,1) both,
+      tech-lens-fade-in .09s ease-out both;
+  }
+
+  .tech-lens-source {
+    animation: tech-lens-crossfade .14s ease-in-out .11s both;
   }
 
   .tech-lens-connect {
-    animation: pdf-collab-lens-connect .8s cubic-bezier(.2,.65,.25,1) both;
+    animation: tech-lens-fade-in .27s ease-out .37s both;
+  }
+
+  @keyframes tech-lens-zoom {
+    from {
+      transform: translate(var(--lens-start-x), var(--lens-start-y)) scale(var(--lens-start-scale));
+    }
+    to {
+      transform: translate(0, 0) scale(1);
+    }
+  }
+
+  @keyframes tech-lens-crossfade {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  @keyframes tech-lens-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 }
 

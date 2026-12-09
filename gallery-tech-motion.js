@@ -8,10 +8,11 @@
   const contentEase = "cubic-bezier(.2,.65,.25,1)";
   const contentDuration = 550;
   const lensDesigns = {
-    35: {center: [1070, 590], radius: 282, source: [735, 405],
+    35: {center: [1070, 590], radius: 282, source: [735, 405], sourceRadius: 45,
       artwork: ["persona-lens-jinsu.png", 863.45, 417.74, 413.1, 344.52], fill: "#faf8f3"},
-    38: {center: [1093.94, 481.94], radius: 131.08, source: [865, 416],
-      artwork: ["pdf-download-lens-button.png", 979.94, 447.284, 228, 69.312], fill: "#f7fafd"},
+    38: {center: [1069.94, 481.94], radius: 131.08, source: [865, 416], sourceRadius: 48,
+      sourceRepair: ["page-046-lens-clean.png", 852, 350, 373, 263],
+      artwork: ["pdf-download-lens-button.png", 955.94, 447.284, 228, 69.312], fill: "#f7fafd"},
     39: {center: [1562.5, 518], radius: 295.5 * .85, source: [932, 520],
       artwork: ["analysis-progress-lens.png", 1340, 316, 444, 444], fill: "#f3f7fa"}
   };
@@ -72,9 +73,10 @@
     ], {duration});
   }
 
-  function collaborationLens(svg, number, travel = true) {
+  function collaborationLens(svg, number, slideImage) {
     const design = lensDesigns[number];
     const {center: [cx, cy], source: [sx, sy], radius, artwork: [file, x, y, width, height]} = design;
+    const travel = slideImage && !reducedMotion.matches;
     const defs = node("defs", {}, svg);
     const clipId = `tech-lens-${number}`;
     const rim = radius * (8.7 / 206);
@@ -104,16 +106,28 @@
 
     const lens = node("g", {class: travel ? "tech-lens-travel" : "tech-lens"}, svg);
     lens.style.transformOrigin = `${cx}px ${cy}px`;
-    if (travel) {
-      lens.style.setProperty("--lens-start-x", `${sx-cx}px`);
-      lens.style.setProperty("--lens-start-y", `${sy-cy}px`);
-      lens.style.setProperty("--lens-rise-x", `${(sx-cx)*.975}px`);
-      lens.style.setProperty("--lens-rise-y", `${(sy-cy)*.975}px`);
-    }
     node("circle", {cx, cy, r: radius, fill: "white", class: "tech-lens-rim"}, lens);
     const content = node("g", {"clip-path": `url(#${clipId})`}, lens);
     node("circle", {cx, cy, r: radius, fill: design.fill}, content);
     node("image", {href: `assets/slides/${file}`, x, y, width, height}, content);
+    if (travel) {
+      const startScale = design.sourceRadius / radius;
+      lens.style.setProperty("--lens-start-x", `${sx - cx}px`);
+      lens.style.setProperty("--lens-start-y", `${sy - cy}px`);
+      lens.style.setProperty("--lens-start-scale", startScale);
+
+      // Invert the initial lens transform so the crop starts over its matching slide pixels.
+      const crop = node("g", {
+        class: "tech-lens-source",
+        transform: `translate(${cx} ${cy}) scale(${1 / startScale}) translate(${-sx} ${-sy})`
+      }, content);
+      node("image", {href: slideImage, width: 1920, height: 1080}, crop);
+      if (design.sourceRepair) {
+        const [repair, x, y, width, height] = design.sourceRepair;
+        node("image", {href: `assets/slides/${repair}`, x, y, width, height}, crop);
+      }
+      crop.addEventListener("animationend", () => crop.remove(), {once: true});
+    }
     return {lens, content, defs};
   }
 
@@ -165,11 +179,11 @@
     }
 
     function downloadLens() {
-      collaborationLens(svg, 38);
+      collaborationLens(svg, 38, source);
     }
 
     function progressLens() {
-      const {lens, content, defs} = collaborationLens(svg, 39, false);
+      const {lens, content, defs} = collaborationLens(svg, 39);
       const track = [1399, 634, 385, 8];
       rectangle(content, [1398, 632, 387, 11], {fill: "white"});
       rectangle(node("clipPath", {id: "tech-progress-track"}, defs), track, {rx: 5});
@@ -264,36 +278,48 @@
     overlay.className = "tech-vector-example";
     overlay.innerHTML = `
       <svg viewBox="0 0 1920 1080" role="img" aria-labelledby="tech-vector-example-title"
-           font-family="P, sans-serif" text-anchor="middle">
-        <title id="tech-vector-example-title">벡터 검색 예시</title>
-        <rect x="260" y="194" width="1400" height="692" rx="28" fill="#fff"/>
-        <g fill="#edf2f5">
-          <rect x="335" y="273" width="520" height="220" rx="20"/>
-          <rect x="1065" y="273" width="520" height="220" rx="20"/>
+           font-family="P, sans-serif" text-anchor="middle" style="font-synthesis:none">
+        <title id="tech-vector-example-title">‘감액’을 검색한다면?</title>
+        <rect x="232" y="180" width="1456" height="720" rx="28" fill="#fff"/>
+        <text x="960" y="269" fill="#29465d" font-size="51" style="font-variation-settings:'wght' 630">‘감액’을 검색한다면?</text>
+        <rect x="650" y="306" width="620" height="80" rx="18" fill="#f1f5f8" stroke="#b0c3d1" stroke-width="3"/>
+        <g fill="none" stroke="#456780" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="703" cy="343" r="13"/>
+          <path d="m712 353 11 11"/>
         </g>
-        <g fill="#4b6274" font-size="38" font-weight="600">
-          <text x="595" y="346">검색어</text>
-          <text x="1325" y="346">실제 고객 표현 예시</text>
+        <text x="751" y="360" fill="#29465d" font-size="39" text-anchor="start" style="font-variation-settings:'wght' 630">감액</text>
+        <path d="M960 394v33H618v32m342-32h342v32m-697-13 13 13 13-13m658 0 13 13 13-13"
+              fill="none" stroke="#557a99" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="335" y="482" width="565" height="338" rx="20" fill="#e7e7e7"/>
+        <rect x="1020" y="482" width="565" height="338" rx="20" fill="#d6e5ef"/>
+        <g font-size="47" style="font-variation-settings:'wght' 610">
+          <text x="617.5" y="548" fill="#505458">키워드 검색</text>
+          <text x="1302.5" y="548" fill="#29465d">벡터 검색</text>
         </g>
-        <g fill="#29465d" font-size="54" font-weight="700">
-          <text x="595" y="435">감액</text>
-          <text x="1325" y="435">보험금을 반만 받았다</text>
+        <g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke="#62666a">
+            <circle cx="500" cy="612" r="18"/>
+            <path d="m494 606 12 12m0-12-12 12"/>
+            <path d="M398 671h18l10 10v22a3 3 0 0 1-3 3h-25a3 3 0 0 1-3-3v-29a3 3 0 0 1 3-3Zm18 0v10h10m-24 8h17m-17 8h12"/>
+          </g>
+          <g stroke="#29465d">
+            <circle cx="1185" cy="612" r="18"/>
+            <path d="m1176 612 6 6 12-13"/>
+            <path d="M1083 671h18l10 10v22a3 3 0 0 1-3 3h-25a3 3 0 0 1-3-3v-29a3 3 0 0 1 3-3Zm18 0v10h10m-24 8h17m-17 8h12"/>
+          </g>
         </g>
-        <path d="M921 383h76m-27-23 27 23-27 23" fill="none" stroke="#557a99"
-              stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="335" y="547" width="520" height="260" rx="20" fill="#e7e7e7"/>
-        <rect x="1065" y="547" width="520" height="260" rx="20" fill="#ddeccf"/>
-        <g font-size="52" font-weight="700">
-          <text x="595" y="626" fill="#505458">키워드 검색</text>
-          <text x="1325" y="626" fill="#30492a">벡터 검색</text>
+        <g font-size="36" style="font-variation-settings:'wght' 620">
+          <text x="640" y="627" fill="#505458">검색 결과 없음</text>
+          <text x="1325" y="627" fill="#29465d">유사 사례 발견</text>
         </g>
-        <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m580 655 30 30m0-30-30 30" stroke="#62666a"/>
-          <path d="m1309 673 11 11 21-28" stroke="#3d5a31"/>
+        <g style="font-variation-settings:'wght' 540">
+          <text x="632.5" y="703" fill="#505458" font-size="39">‘감액’이라는 단어가 없음</text>
+          <text x="1317.5" y="703" fill="#29465d" font-size="46">보험금을 <tspan fill="#203f59" style="font-variation-settings:'wght' 700">반만 받았다</tspan></text>
         </g>
-        <g font-size="39" font-weight="600">
-          <text x="595" y="757" fill="#505458">일치하는 단어 없음</text>
-          <text x="1325" y="757" fill="#30492a">유사한 의미 탐색</text>
+        <path d="M390 737h455m230 0h455" fill="none" stroke="#557a99" stroke-opacity=".3" stroke-width="2"/>
+        <g font-size="34" style="font-variation-settings:'wght' 580">
+          <text x="617.5" y="783" fill="#505458">단어 일치 기반</text>
+          <text x="1302.5" y="783" fill="#365c77">의미 유사성 기반</text>
         </g>
       </svg>`;
     frame.append(overlay);
@@ -346,7 +372,7 @@
     profileLens?.remove();
     profilePage = page;
     profileLens = page ? overlayFor(page.querySelector(".pdf-frame"), "tech-profile-lens", true) : null;
-    if (profileLens) collaborationLens(profileLens, 35);
+    if (profileLens) collaborationLens(profileLens, 35, page.querySelector(".pdf-original").src);
   }
 
   function sync() {
@@ -421,6 +447,7 @@
     subtree: true, childList: true, attributes: true, attributeFilter: ["class", "hidden"]
   });
   reducedMotion.addEventListener("change", () => {
+    profilePage = null;
     if (["38", "39"].includes(activePage?.dataset.techMotion)) {
       stopMotion();
       activePage = null;
