@@ -4,6 +4,17 @@
 <link rel="stylesheet" href="gallery-dialog-theme.css">
 <link rel="stylesheet" href="gallery-tech-motion.css">
 <style>
+@media (prefers-reduced-motion: no-preference) {
+  #essay .pdf-team-roles-page.current .pdf-team-member {
+    animation: pdf-team-member-enter 320ms ease-out var(--team-member-delay) both;
+  }
+  @keyframes pdf-team-member-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+</style>
+<style>
 #essay .pdf-search-ranking-page.current .pdf-original { animation: none; visibility: visible; }
 @media (prefers-reduced-motion: no-preference) {
   #essay .pdf-search-ranking-page.current .pdf-search-ranking-group {
@@ -1863,7 +1874,59 @@ body.reading>header nav button{padding:.3em .5em}
 <div id="cinema" hidden><div class="top"><b id="filmTitle"></b><button id="jump" hidden>입자 장면 ↗</button><span id="filmStep"></span></div><div class="scene"></div></div>
 <div id="pilot" hidden><button id="stopFilm">작품으로</button><button id="previous" aria-label="이전 장면">←</button><span id="counter"></span><button id="forward">다음 →</button></div>
 <dialog><button id="closeMenu">작품 목록 닫기　×</button></dialog>
-<template id="team-section-content"><section class="leaf problem-page pdf-page" data-pdf-page="4" aria-label="PDF 4페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-004.png" alt="" loading="lazy"></div></section><nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template><template id="problem-section-content"><section class="leaf problem-page pdf-page problem-magnifier-page" data-pdf-page="6" aria-label="PDF 6페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-006-expanded.svg" alt="" loading="lazy"><svg class="problem-magnifier-layer" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false">
+<template id="team-section-content"><section class="leaf problem-page pdf-page pdf-team-roles-page" data-pdf-page="4" aria-label="PDF 4페이지">
+  <div class="problem-frame pdf-frame" style="background:rgb(250,249,246)">
+    <svg class="pdf-original" viewBox="0 0 1920 1080" role="img" aria-labelledby="team-roles-title team-roles-description">
+      <title id="team-roles-title">팀 구성 및 역할</title>
+      <desc id="team-roles-description">김동하 BE · AI, 페르소나 시뮬레이션, 채점·위험도 분석. 김예지 BE · API, 핵심 API 개발, 비동기·실패 복구. 선예린 서비스 기획 · FE, 요구사항 정의, 화면 설계·개발. 엄지인 프로젝트 관리 · FE, 일정·산출물 관리, FE 개발·시각화. 이승태 팀 운영 · Infra · AI, AWS·CI/CD 구축, 분쟁사례 기반 RAG.</desc>
+      <defs>
+        <image id="team-roles-source" href="assets/slides/page-004.png" width="1920" height="1080"/>
+        <clipPath id="team-roles-chrome">
+          <rect width="1920" height="320"/>
+          <rect x="1800" y="985" width="120" height="95"/>
+        </clipPath>
+        <clipPath id="team-role-member-1"><rect x="162" y="398" width="192" height="218"/></clipPath>
+        <clipPath id="team-role-member-2"><rect x="513" y="398" width="192" height="218"/></clipPath>
+        <clipPath id="team-role-member-3"><rect x="864" y="398" width="192" height="218"/></clipPath>
+        <clipPath id="team-role-member-4"><rect x="1215" y="398" width="192" height="218"/></clipPath>
+        <clipPath id="team-role-member-5"><rect x="1566" y="398" width="192" height="218"/></clipPath>
+      </defs>
+      <use href="#team-roles-source" clip-path="url(#team-roles-chrome)"/>
+      <g font-family="P, sans-serif" text-anchor="middle">
+        <g class="pdf-team-member" style="--team-member-delay:0ms" aria-label="김동하">
+          <use href="#team-roles-source" clip-path="url(#team-role-member-1)" transform="translate(0 -26)"/>
+          <rect x="93" y="616" width="330" height="62" rx="31" fill="#577a9e"/>
+          <text x="258" y="659" font-size="33" font-weight="590" fill="#fff">BE · AI</text>
+          <text x="258" y="736" font-size="35" font-weight="500" fill="#454b50">페르소나 시뮬레이션<tspan x="258" dy="54">채점·위험도 분석</tspan></text>
+        </g>
+        <g class="pdf-team-member" style="--team-member-delay:85ms" aria-label="김예지">
+          <use href="#team-roles-source" clip-path="url(#team-role-member-2)" transform="translate(0 -26)"/>
+          <rect x="444" y="616" width="330" height="62" rx="31" fill="#577a9e"/>
+          <text x="609" y="659" font-size="33" font-weight="590" fill="#fff">BE · API</text>
+          <text x="609" y="736" font-size="35" font-weight="500" fill="#454b50">핵심 API 개발<tspan x="609" dy="54">비동기·실패 복구</tspan></text>
+        </g>
+        <g class="pdf-team-member" style="--team-member-delay:170ms" aria-label="선예린">
+          <use href="#team-roles-source" clip-path="url(#team-role-member-3)" transform="translate(0 -26)"/>
+          <rect x="795" y="616" width="330" height="62" rx="31" fill="#577a9e"/>
+          <text x="960" y="659" font-size="33" font-weight="590" fill="#fff">서비스 기획 · FE</text>
+          <text x="960" y="736" font-size="35" font-weight="500" fill="#454b50">요구사항 정의<tspan x="960" dy="54">화면 설계·개발</tspan></text>
+        </g>
+        <g class="pdf-team-member" style="--team-member-delay:255ms" aria-label="엄지인">
+          <use href="#team-roles-source" clip-path="url(#team-role-member-4)" transform="translate(0 -26)"/>
+          <rect x="1146" y="616" width="330" height="62" rx="31" fill="#577a9e"/>
+          <text x="1311" y="659" font-size="33" font-weight="590" fill="#fff">프로젝트 관리 · FE</text>
+          <text x="1311" y="736" font-size="35" font-weight="500" fill="#454b50">일정·산출물 관리<tspan x="1311" dy="54">FE 개발·시각화</tspan></text>
+        </g>
+        <g class="pdf-team-member" style="--team-member-delay:340ms" aria-label="이승태">
+          <use href="#team-roles-source" clip-path="url(#team-role-member-5)" transform="translate(0 -26)"/>
+          <rect x="1497" y="616" width="330" height="62" rx="31" fill="#577a9e"/>
+          <text x="1662" y="659" font-size="33" font-weight="590" fill="#fff">팀 운영 · Infra · AI</text>
+          <text x="1662" y="736" font-size="35" font-weight="500" fill="#454b50">AWS·CI/CD 구축<tspan x="1662" dy="54">분쟁사례 기반 RAG</tspan></text>
+        </g>
+      </g>
+    </svg>
+  </div>
+</section><nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template><template id="problem-section-content"><section class="leaf problem-page pdf-page problem-magnifier-page" data-pdf-page="6" aria-label="PDF 6페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-006-expanded.svg" alt="" loading="lazy"><svg class="problem-magnifier-layer" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false">
   <defs>
     <filter id="problem-magnifier-feather" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB">
       <feGaussianBlur stdDeviation="5"/>
