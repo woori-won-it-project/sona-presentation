@@ -331,6 +331,13 @@
   }
 
   window.sonaTechFocusStep = direction => {
+    if (direction > 0 && !detail.hidden) {
+      const result = detail.querySelector(".dispute-collection-page.current .dispute-collection-result[hidden]");
+      if (result) {
+        result.hidden = false;
+        return true;
+      }
+    }
     if (!focusPage || detail.hidden || !focusPage.classList.contains("current")) return false;
     const next = focusStep + direction;
     if (next < 0 || next > focusSteps[focusPage.dataset.techMotion]) return false;

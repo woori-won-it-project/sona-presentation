@@ -7379,16 +7379,7 @@ addEventListener("keydown", event => {
   const direction = ["ArrowLeft", "ArrowUp", "PageUp"].includes(event.key) ? -1 : 1;
   let action;
   if (xe && !Yt.hidden) {
-    action = () => {
-      if (event.key === "ArrowRight") {
-        const result = xe.querySelector(".dispute-collection-page.current .dispute-collection-result[hidden]");
-        if (result) {
-          result.hidden = false;
-          return;
-        }
-      }
-      stepProblem(direction, true);
-    };
+    action = () => stepProblem(direction, true);
   } else if (Qt === teamWork && !Yt.hidden) {
     if (event.key === "ArrowRight") action = () => tu(false, galleryOrder[1]);
     if (event.key === "ArrowLeft" && we) action = fi;
