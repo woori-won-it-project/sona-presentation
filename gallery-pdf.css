@@ -367,3 +367,8 @@ body.reading>header nav button{padding:.3em .5em}
     to { opacity:1; transform:none; }
   }
 }
+/* Show the workflow immediately after the two-person comparison. */
+#essay .pdf-page.pdf-persona-steps-page.current :is(.pdf-original,.pdf-frame,.pdf-persona-step){animation:none;visibility:visible;opacity:1;transform:none}
+
+/* Show the research slide immediately after the memo comparison. */
+#essay .pdf-page.pdf-research-page.current :is(.pdf-original,.pdf-frame,.pdf-research-panel){animation:none;visibility:visible;opacity:1;transform:none}
