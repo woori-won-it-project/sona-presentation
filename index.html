@@ -6428,7 +6428,7 @@ function exhibitionLabel(work) {
 
 var Jh=[],Wn=!1;
 const openingDuration = 1350, reducedOpeningDuration = 160;
-const entranceDuration = 2000, entranceDistance = 1.4;
+const entranceDuration = 7800;
 let galleryPrepared = false, galleryReady = false;
 let openingRequested = false, startTourWhenReady = false, openingStartedAt = null;
 
@@ -6708,11 +6708,15 @@ function Xg(brandImage) {
 }
 var pn=0,Xn=0,Qt=null,Te=0,En=0,ja=!1,Vn=!1,Nl=i=>Math.max(0,Math.min(galleryOrder.length-1,i));function Ul(){let i=Qt??galleryOrder[Math.round(pn)],position=galleryPosition(i);at("#caption-progress").textContent=gs(i)+" / "+String(galleryOrder.length).padStart(2,"0"),at("#caption-title").textContent=ce[i][0],at("#prev").disabled=position<=0,at("#next").disabled=position===galleryOrder.length-1,Yt.hidden&&(at("#route").style.width=100*(pn+1)/galleryOrder.length+"%")}function qn(){if(!we||ja)return;ja=!0;let i=performance.now();function t(e){let n=ui.matches?1:1-Math.exp(-Math.min(.05,Math.max(.001,(e-i)/1e3))*8);i=e;let s=(p,_)=>Math.abs(p-_)<.001?_:p+(_-p)*n,r=Qt===null?0:1;Te=s(Te,r),pn=s(pn,Xn),En=s(En,Qt===null?En:galleryPosition(Qt));let a=innerWidth/innerHeight,o=a<=1,l=pn*eo-(a>=1.55?.2:.17),c=En*eo,h=fn.lerp(l,c,Te);fe.position.copy(rr(fn.lerp(19.45,Ci-3.94,Te),h,1.68+.55*Te)),fe.rotation.order="YXZ",fe.rotation.y=h-fn.lerp(o?.68:a>=1.55?.23:.38,Math.PI/2,Te),fe.rotation.x=.055*(1-Te),fe.aspect=a,fe.fov=fn.lerp(o?Math.max(68,2*Math.atan(.31/a)*180/Math.PI):52,Math.max(52,2*Math.atan(.39/a)*180/Math.PI),Te);let u=1-fn.smoothstep(Te,0,.25);const reduced = ui.matches;
 const elapsed = openingStartedAt === null ? 0 : Math.max(0, e - openingStartedAt);
-if (!reduced && (Wn || openingStartedAt !== null)) {
-  // Walk along the camera's sightline at a constant eye height.
-  const distance = entranceDistance * (1 - fn.smootherstep(elapsed, 0, entranceDuration));
-  fe.position.x += Math.sin(fe.rotation.y) * distance;
-  fe.position.z += Math.cos(fe.rotation.y) * distance;
+if (!reduced && Qt === null && (Wn || openingStartedAt !== null)) {
+  // Start from the middle of the gallery and sweep toward the first poster.
+  const progress = fn.smootherstep(elapsed, 0, entranceDuration * .86);
+  const angle = fn.lerp(.58, h, progress);
+  fe.position.copy(rr(fn.lerp(11.8, 19.45, progress), angle, fn.lerp(1.9, 1.68, progress)));
+  fe.rotation.y = angle - fn.lerp(1.53, h - fe.rotation.y, progress);
+  fe.rotation.x = fn.lerp(.018, fe.rotation.x, progress);
+  fe.fov += 6 * (1 - progress);
+  u *= fn.smootherstep(progress, .75, .96);
 }
 const fadeDuration = reduced ? reducedOpeningDuration : openingDuration;
 if (Wn) {
