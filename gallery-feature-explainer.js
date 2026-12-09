@@ -1,42 +1,50 @@
 ﻿(() => {
   const features = [
     {
+      anchorX: 260,
+      title: "문서 등록",
+      points: ["약관 PDF", "상품설명서 PDF"]
+    },
+    {
       anchorX: 610,
       title: "검증 질문 생성",
       points: [
-        "실제 분쟁사례 기반 검증 문항 생성",
-        "AI 추천 문항 선택 및 정답 승인",
-        "담당자의 직접 질문 작성"
+        "실제 분쟁사례 기반 문항 생성",
+        "AI 문항 추천",
+        "문항 선택·정답 승인",
+        "담당자 직접 질문 작성"
       ]
     },
     {
       anchorX: 960,
       title: "페르소나 실험",
       points: [
-        {artwork: `<svg viewBox="1032 540 779 155" role="img" aria-label="81명 가상 소비자 패널, 금융지식 상·중·하 분포">
-          <image href="assets/slides/page-015.png" width="1920" height="1080"/>
-        </svg>`},
-        "고객 유형별 상품설명서 이해도 검증",
-        "동일한 상품설명서와 승인 문항으로 실험"
+        "가상 소비자 81명",
+        "금융지식 상·중·하",
+        "고객 유형별 이해도 검증",
+        "동일 설명서 검토·승인 문항 응답"
       ]
     },
     {
       anchorX: 1310,
       title: "분석 리포트",
       points: [
-        "문항별·고객 유형별 오답 분석",
-        "선택지별 응답 분포 및 정답 근거 확인",
-        "자신에게 유리하게 해석한 치명적 오답 구분"
+        "고객 유형별·문항별 오답",
+        "선택지별 응답 분포",
+        "정답 근거",
+        "유리하게 해석한 치명적 오답"
       ]
     },
     {
       anchorX: 1660,
       title: "수정 제안 및 재실험",
       points: [
-        "오해 유발 문장의 수정안 및 수정 이유 제안",
-        "AI 수정 범위",
-        ["보험약관 수정 제외", "금액·지급 조건 유지", "놓치기 쉬운 예외 강조"],
-        ["동일 문항·페르소나로 재실험", "수정 전후 문장 및 오답률 비교"]
+        "AI 문장 수정안·이유",
+        "보험약관 수정 제외",
+        "금액·지급 조건 유지",
+        "놓치기 쉬운 예외 강조",
+        "동일 문항·페르소나 재실험",
+        "수정 전후 문장·오답률 비교"
       ]
     }
   ];
@@ -123,7 +131,7 @@
     title.id = "feature-explainer-title";
     const badge = document.createElement("span");
     badge.className = "feature-explainer-number";
-    badge.textContent = `0${next + 1}`;
+    badge.textContent = `0${next}`;
     title.append(badge, document.createTextNode(feature.title));
     // Reuse the matching clay icon from the original high-resolution overview.
     const icon = document.createElement("div");
@@ -132,20 +140,9 @@
       <image href="assets/slides/page-014.png" width="1920" height="1080"/>
     </svg>`;
     const list = document.createElement("ul");
-    list.dataset.feature = badge.textContent;
     for (const point of feature.points) {
       const item = document.createElement("li");
-      if (Array.isArray(point)) {
-        for (const criterion of point) {
-          const line = document.createElement("span");
-          line.textContent = criterion;
-          item.append(line);
-        }
-      } else if (typeof point === "string") {
-        item.textContent = point;
-      } else {
-        item.innerHTML = point.artwork;
-      }
+      item.textContent = point;
       list.append(item);
     }
     const body = document.createElement("div");
