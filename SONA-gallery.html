@@ -1497,15 +1497,8 @@ body>header{justify-content:flex-end}
 @keyframes pdf-row-focus{0%,100%{background:transparent;box-shadow:none}35%,65%{background:#609dd520;box-shadow:inset 3px 0 #487da9,inset 0 0 0 1px #79a0bd55}}
 @media(prefers-reduced-motion:reduce){.pdf-page.data-running .pdf-data-motion{display:none}}
 
-/* Five team-member crops animate from their original positions into focus. */
-.team-zoom{position:absolute;inset:0;z-index:4;pointer-events:none}
-.team-zoom-shade{position:absolute;inset:0;background:#f8f7f5e8;opacity:0;transition:opacity .45s}
-.team-zoom-card{position:absolute;top:35.65%;width:17.5%;height:44.91%;overflow:hidden;background:#faf9f7;border-radius:1cqw;opacity:0;transform:translate(0,0) scale(1);transform-origin:center;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .35s,box-shadow .55s;will-change:transform}
-#essay .team-zoom-card img{display:block;position:absolute;top:-79.38%;width:571.4286%;height:222.6804%;max-width:none;max-height:none;object-fit:fill;margin:0}
-.team-zoom-active .team-zoom-shade{opacity:1}
-.team-zoom-active .team-zoom-card.selected{opacity:1;transform:translate(var(--team-shift),-.9cqw) scale(1.5);box-shadow:0 1.2cqw 4cqw #23415b26}
+#essay .pdf-page[data-pdf-page="4"].current .pdf-original{animation:none;visibility:visible}
 .team-zoom-status{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.team-zoom-shade,.team-zoom-card{transition:none}}
 
 /* Animate the original illustration through fixed windows: no duplicate icons. */
 #essay .pdf-icon-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:3}
@@ -1619,7 +1612,7 @@ body.reading>header nav button{padding:.3em .5em}
 #essay .pdf-page:is([data-pdf-page="51"],[data-pdf-page="54"]) .pdf-pieces{display:none}
 #essay .pdf-page:is([data-pdf-page="51"],[data-pdf-page="54"]).current .pdf-original{animation:none;visibility:visible}
 @media(prefers-reduced-motion:no-preference){
- #essay .pdf-page:is([data-pdf-page="51"],[data-pdf-page="54"]).current .pdf-frame{animation:process-page-enter .65s ease-out both}
+ #essay .pdf-page[data-pdf-page="54"].current .pdf-frame{animation:process-page-enter .65s ease-out both}
  @keyframes process-page-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
 
@@ -1861,7 +1854,7 @@ body.reading>header nav button{padding:.3em .5em}
 <div id="cinema" hidden><div class="top"><b id="filmTitle"></b><button id="jump" hidden>입자 장면 ↗</button><span id="filmStep"></span></div><div class="scene"></div></div>
 <div id="pilot" hidden><button id="stopFilm">작품으로</button><button id="previous" aria-label="이전 장면">←</button><span id="counter"></span><button id="forward">다음 →</button></div>
 <dialog><button id="closeMenu">작품 목록 닫기　×</button></dialog>
-<template id="team-section-content"><section class="leaf problem-page pdf-page" data-pdf-page="4" aria-label="PDF 4페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-004.png" alt="" loading="lazy"><div class="pdf-pieces" aria-hidden="true"><div class="pdf-piece" style="left:0%;top:0%;width:100%;height:7.685185185185185%;--pdf-delay:0ms"><img loading="lazy" src="assets/slides/page-004.png" alt="" style="width:100%;height:1301.2048192771085%;left:0%;top:0%"></div><div class="pdf-piece" style="left:0%;top:7.685185185185185%;width:100%;height:4.722222222222222%;--pdf-delay:65ms"><img loading="lazy" src="assets/slides/page-004.png" alt="" style="width:100%;height:2117.6470588235293%;left:0%;top:-162.7450980392157%"></div><div class="pdf-piece" style="left:0%;top:12.407407407407407%;width:100%;height:17.037037037037038%;--pdf-delay:130ms"><img loading="lazy" src="assets/slides/page-004.png" alt="" style="width:100%;height:586.9565217391304%;left:0%;top:-72.82608695652173%"></div><div class="pdf-piece" style="left:0%;top:29.444444444444446%;width:100%;height:21.203703703703702%;--pdf-delay:195ms"><img loading="lazy" src="assets/slides/page-004.png" alt="" style="width:100%;height:471.6157205240175%;left:0%;top:-138.86462882096072%"></div><div class="pdf-piece" style="left:0%;top:50.64814814814815%;width:100%;height:7.12962962962963%;--pdf-delay:260ms"><img loading="lazy" src="assets/slides/page-004.png" alt="" style="width:100%;height:1402.5974025974026%;left:0%;top:-710.3896103896104%"></div><div class="pdf-piece" style="left:0%;top:57.77777777777777%;width:22.447916666666668%;height:9.074074074074074%;--pdf-delay:325ms"><img loading="lazy" src="assets/slides/page-004.png" alt="" style="width:445.4756380510441%;height:1102.0408163265306%;left:0%;top:-636.734693877551%"></div><div class="pdf-piece" style="left:22.447916666666668%;top:57.77777777777777%;width:77.55208333333333%;height:9.074074074074074%;--pdf-delay:390ms"><img loading="lazy" src="assets/slides/page-004.png" alt="" style="width:128.9456010745467%;height:1102.0408163265306%;left:-28.94560107454668%;top:-636.734693877551%"></div><div class="pdf-piece" style="left:0%;top:66.85185185185185%;width:59.583333333333336%;height:18.703703703703702%;--pdf-delay:455ms"><img loading="lazy" src="assets/slides/page-004.png" alt="" style="width:167.8321678321678%;height:534.6534653465347%;left:0%;top:-357.4257425742574%"></div><div class="pdf-piece" style="left:59.583333333333336%;top:66.85185185185185%;width:40.416666666666664%;height:18.703703703703702%;--pdf-delay:520ms"><img loading="lazy" src="assets/slides/page-004.png" alt="" style="width:247.42268041237114%;height:534.6534653465347%;left:-147.42268041237114%;top:-357.4257425742574%"></div><div class="pdf-piece" style="left:0%;top:85.55555555555556%;width:100%;height:14.444444444444443%;--pdf-delay:585ms"><img loading="lazy" src="assets/slides/page-004.png" alt="" style="width:100%;height:692.3076923076924%;left:0%;top:-592.3076923076924%"></div></div></div></section><nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template><template id="problem-section-content"><section class="leaf problem-page pdf-page problem-magnifier-page" data-pdf-page="6" aria-label="PDF 6페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-006.png" alt="" loading="lazy"><svg class="problem-magnifier-layer" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false">
+<template id="team-section-content"><section class="leaf problem-page pdf-page" data-pdf-page="4" aria-label="PDF 4페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-004.png" alt="" loading="lazy"></div></section><nav class="stepsNav problem-nav" aria-label="발표 페이지 이동"><button class="problem-prev" aria-label="이전">←</button><output class="problem-counter" aria-live="polite"></output><button class="problem-next">다음 →</button></nav></template><template id="problem-section-content"><section class="leaf problem-page pdf-page problem-magnifier-page" data-pdf-page="6" aria-label="PDF 6페이지"><div class="problem-frame pdf-frame" style="background:rgb(250,249,246)"><img class="pdf-original" src="assets/slides/page-006.png" alt="" loading="lazy"><svg class="problem-magnifier-layer" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false">
   <defs>
     <filter id="problem-magnifier-feather" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB">
       <feGaussianBlur stdDeviation="5"/>
@@ -2174,7 +2167,7 @@ body.reading>header nav button{padding:.3em .5em}
     <g id="pdf-direction-source">
       <image href="assets/slides/page-081.png" width="1920" height="1080" clip-path="url(#pdf-direction-artwork)"/>
       <g font-family="P, sans-serif">
-        <text transform="translate(230.91 573.79) scale(1.0297 1.0513)" font-size="44" font-weight="600" fill="#293f56">민원·분쟁 데이터</text>
+        <text transform="translate(380 573.79) scale(1.0297 1.0513)" text-anchor="middle" font-size="44" font-weight="600" fill="#293f56">금융상품 적용 범위 확대</text>
         <text transform="translate(113.95 644.43) scale(1.0477 1.0811)" font-size="38" font-weight="500" fill="#4b5967">금융회사 내부 민원, 분쟁 데이터로</text>
         <text transform="translate(131.96 695.91) scale(1.0429 1.0294)" font-size="38" font-weight="500" fill="#4b5967">카드와 대출 등 상품별 오해 반영</text>
         <text transform="translate(223.00 757.10) scale(1.0095 0.9677)" font-size="34" font-weight="600" fill="#577a9e">금융회사와 데이터 협력</text>
@@ -6456,7 +6449,7 @@ async function loadGalleryImage(src) {
 const posterHeadingSizes = [188, 171, 165, 165, 188, 165, 154, 167];
 // Target centers of the visible artwork, before accounting for transparent margins.
 const posterArtworkCenters = [
-  [720, 1050], [825, 1045], [663, 990], [720, 1058],
+  [720, 1050], [825, 1045], [681, 990], [720, 1076],
   [595, 1040], [832, 1015], [720, 1055], [720, 1048],
 ];
 
@@ -6948,7 +6941,7 @@ function stepOutcomeFocus(direction) {
 }
 
 function stepProblem(direction, immediate = false) {
-  if (window.sonaTeamZoomStep?.(direction) || window.sonaTechFocusStep?.(direction) || window.sonaMetricsStep?.(direction) || stepProjectResults(direction) || stepOutcomeFocus(direction)) return;
+  if (window.sonaTechFocusStep?.(direction) || window.sonaMetricsStep?.(direction) || stepProjectResults(direction) || stepOutcomeFocus(direction)) return;
   if (direction < 0 && activeProblemPage === 0) {
     if (we) fi();
   } else if (direction > 0 && activeProblemPage === xe.querySelectorAll(".problem-page").length - 1) {
@@ -7054,7 +7047,7 @@ function e0(i,t){let e=["0","50%","100%"],n=i?["\uD55C\uB3C4\uB97C \uCCAB \uC904
   co();
   if (Yt.hidden) Fi();
   r0(scene - filmScenes);
-}function zl(i){if(i<0)return;if(i>=_s.length){kl();return}De=i;let[t,e]=_s[i];Qt!==t&&(co(),Yt.hidden||fi(),Yn(t)),mn=[t,e],Bl(),!we||Te>.995&&Math.abs(En-galleryPosition(t))<.005?jh():qn()}function kl(){let i=De>=0;at("#tour-cover").hidden=true;mn=null,De=-1,document.body.classList.remove("touring"),co(),i&&we?(Yt.hidden||fi(),ro()):!we&&Yt.hidden&&Fi()}function ho(i){if(window.sonaTeamZoomStep?.(i)||window.sonaTechFocusStep?.(i)||window.sonaMetricsStep?.(i)||stepProjectResults(i)||stepOutcomeFocus(i))return;if(clearTimeout(Fl),ao=!1,De>=0){zl(De+i);return}Li+i>=di[Qt]?(co(),Fi()):Li+i>=0&&lo(Li+i)}at("#quick").onclick=()=>{Ui();Yt.hidden||fi();Yn(teamWork)};at("#tour").onclick=()=>tu(!1);function tu(problemOnly, startSection = problemOnly ? 0 : teamWork) {
+}function zl(i){if(i<0)return;if(i>=_s.length){kl();return}De=i;let[t,e]=_s[i];Qt!==t&&(co(),Yt.hidden||fi(),Yn(t)),mn=[t,e],Bl(),!we||Te>.995&&Math.abs(En-galleryPosition(t))<.005?jh():qn()}function kl(){let i=De>=0;at("#tour-cover").hidden=true;mn=null,De=-1,document.body.classList.remove("touring"),co(),i&&we?(Yt.hidden||fi(),ro()):!we&&Yt.hidden&&Fi()}function ho(i){if(window.sonaTechFocusStep?.(i)||window.sonaMetricsStep?.(i)||stepProjectResults(i)||stepOutcomeFocus(i))return;if(clearTimeout(Fl),ao=!1,De>=0){zl(De+i);return}Li+i>=di[Qt]?(co(),Fi()):Li+i>=0&&lo(Li+i)}at("#quick").onclick=()=>{Ui();Yt.hidden||fi();Yn(teamWork)};at("#tour").onclick=()=>tu(!1);function tu(problemOnly, startSection = problemOnly ? 0 : teamWork) {
   const slides = problemOnly ? so.filter(([section]) => section === 0) : so;
   _s = [];
   for (const [section, slide] of slides) {
@@ -8363,42 +8356,6 @@ THE SOFTWARE.
  };
  new MutationObserver(sync).observe(detail,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
  reduced.addEventListener('change',()=>{if(active)active.classList.remove('data-running');active=null;sync()});
- sync();
-})();
-</script><script>/* Existing presentation arrows focus team members in groups of two, two, one. */
-(()=>{
- const detail=document.querySelector('#detail');
- const members=[{name:'김동하',x:88},{name:'김예지',x:440},{name:'선예린',x:792},{name:'엄지인',x:1144},{name:'이승태',x:1496}];
- const groups=[[0,1],[2,3],[4]];
- let active=null;
- function mount(page){
-  if(page._teamZoom)return page._teamZoom;
-  const frame=page.querySelector('.pdf-frame'),layer=document.createElement('div');layer.className='team-zoom';
-  const shade=document.createElement('div');shade.className='team-zoom-shade';layer.append(shade);
-  const cards=members.map((member,index)=>{
-   const card=document.createElement('div');card.className='team-zoom-card';card.setAttribute('aria-hidden','true');
-   const target=index===4?960:index%2===0?696:1224;
-   card.style.cssText=`left:${member.x/1920*100}%;--team-shift:${(target-member.x-168)/19.2}cqw`;
-   const image=new Image();image.src=page.querySelector('.pdf-original').getAttribute('src');image.alt='';
-   image.style.cssText=`left:${-member.x/336*100}%;`;card.append(image);layer.append(card);return card;
-  });
-  let index=-1;
-  const status=document.createElement('span');status.className='team-zoom-status';status.setAttribute('aria-live','polite');
-  layer.append(status);frame.append(layer);
-  function select(value){
-   index=Math.max(-1,Math.min(groups.length,value));frame.classList.toggle('team-zoom-active',index>=0&&index<groups.length);
-   cards.forEach((card,i)=>card.classList.toggle('selected',index>=0&&index<groups.length&&groups[index].includes(i)));
-   status.textContent=index<0||index===groups.length?'팀원 전체 보기':groups[index].map(i=>members[i].name).join(' · ')+' · '+(index+1)+' / '+groups.length;
-  }
-  select(-1);const api={reset:()=>select(-1),step:direction=>{if(direction>0&&index<groups.length){select(index+1);return true}if(direction<0&&index>=0){select(index-1);return true}return false},close:()=>{if(index<0||index===groups.length)return false;select(-1);return true}};page._teamZoom=api;return api;
- }
- function sync(){
-  const page=detail.hidden?null:detail.querySelector('.pdf-page[data-pdf-page="4"].current');
-  if(page===active)return;if(active)active._teamZoom?.reset();active=page;if(page)mount(page).reset();
- }
- new MutationObserver(sync).observe(detail,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden']});
- window.sonaTeamZoomStep=direction=>!detail.hidden&&!!active?._teamZoom.step(direction);
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&active?._teamZoom.close()){event.preventDefault();event.stopImmediatePropagation()}},true);
  sync();
 })();
 </script><script>
