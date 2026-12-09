@@ -1813,19 +1813,12 @@ body.reading>header nav button{padding:.3em .5em}
 #presentation-motion:focus-visible { outline: 2px solid #88b9ef; outline-offset: 2px; }
 </style>
 <style>
-.pdf-research-overview, .pdf-research-detail { transition: opacity .38s ease; }
-.pdf-research-detail { opacity: 0; }
-.pdf-research-graph {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: translate(-662px, 45px) scale(.20, .11);
-  transition: transform .48s cubic-bezier(.22,.65,.25,1);
-}
-.pdf-research-page[data-research-expanded] .pdf-research-overview { opacity: 0; }
-.pdf-research-page[data-research-expanded] .pdf-research-detail { opacity: 1; }
-.pdf-research-page[data-research-expanded] .pdf-research-graph { transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  .pdf-research-overview, .pdf-research-detail, .pdf-research-graph { transition: none; }
+.pdf-research-detail{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ #essay .pdf-research-page.current .pdf-research-graph{animation:research-chart-enter .48s cubic-bezier(.22,.65,.25,1) both;transform-box:fill-box;transform-origin:center}
+ #essay .pdf-research-page.current .pdf-research-panel{animation:research-panel-enter .42s ease-out 180ms both}
+ @keyframes research-chart-enter{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+ @keyframes research-panel-enter{from{opacity:0}to{opacity:1}}
 }
 </style>
 <script src="gallery-motion-preference.js"></script><style>
@@ -2248,12 +2241,7 @@ body.reading>header nav button{padding:.3em .5em}
           <rect x="1800" y="985" width="120" height="95"/>
         </clipPath>
       </defs>
-      <g class="pdf-research-overview">
-        <image href="assets/slides/page-044.png" width="1920" height="1080"/>
-        <rect x="187" y="449" width="222" height="44" fill="#e8eff4"/>
-        <text x="298" y="484" text-anchor="middle" font-family="P, sans-serif" font-size="38" font-weight="680" fill="#203a53">꼼꼼히 읽는 정도</text>
-      </g>
-      <g class="pdf-research-detail" aria-hidden="true">
+      <g class="pdf-research-detail">
         <image href="assets/slides/page-044.png" width="1920" height="1080" clip-path="url(#research-slide-chrome)"/>
         <rect y="304" width="1920" height="681" fill="#faf9f6"/>
         <g font-family="P, sans-serif" fill="#29465d">
@@ -7344,7 +7332,6 @@ function Qh() {
   const index = pages.findLastIndex(page => page.offsetTop <= Yt.scrollTop + Yt.clientHeight * .46);
   if (index < 0 || index === activeProblemPage) return;
   const previousPage = pages[activeProblemPage];
-  if (previousPage?.hasAttribute("data-research-expanded")) setResearchExpanded(previousPage, false);
   previousPage?.querySelector(".dispute-collection-result")?.setAttribute("hidden", "");
   if (previousPage?.hasAttribute("data-outcome-step")) {
     delete previousPage.dataset.outcomeStep;
@@ -7375,21 +7362,6 @@ function Qh() {
   const isLastPage = index === pages.length - 1;
   next.textContent = isLastPage ? (nextSection ?? "발표 종료") + " →" : "다음 →";
   next.disabled = isLastPage && !nextSection && !we;
-}
-
-function setResearchExpanded(page, expanded) {
-  page.toggleAttribute("data-research-expanded", expanded);
-  page.querySelector(".pdf-research-overview").setAttribute("aria-hidden", String(expanded));
-  page.querySelector(".pdf-research-detail").setAttribute("aria-hidden", String(!expanded));
-}
-
-function stepResearch(direction) {
-  const page = !Yt.hidden && xe?.querySelector(".pdf-research-page.current");
-  if (!page) return false;
-  const expanded = direction > 0;
-  if (page.hasAttribute("data-research-expanded") === expanded) return false;
-  setResearchExpanded(page, expanded);
-  return true;
 }
 
 function stepProjectResults(direction) {
@@ -7454,7 +7426,7 @@ function stepProblem(direction, immediate = false) {
   if(direction>0&&document.querySelector(".persona-compare-screen,.memory-memo-screen,.report-focus-screen,.tech-vector-example"))immediate=true;
   if (window.sonaMemoryMemoStep?.(direction)) return;
   if (window.sonaPersonaCompareStep?.(direction)) return;
-  if (window.sonaTechFocusStep?.(direction) || window.sonaMetricsStep?.(direction) || stepResearch(direction) || stepProjectResults(direction) || stepOutcomeFocus(direction)) return;
+  if (window.sonaTechFocusStep?.(direction) || window.sonaMetricsStep?.(direction) || stepProjectResults(direction) || stepOutcomeFocus(direction)) return;
   if (direction < 0 && activeProblemPage === 0) {
     if (we) fi();
   } else if (direction > 0 && activeProblemPage === xe.querySelectorAll(".problem-page").length - 1) {
@@ -7494,7 +7466,7 @@ addEventListener("wheel", event => {
   event.preventDefault();
   const now = performance.now();
   const direction = Math.sign(event.deltaY);
-  if (now - lastProblemWheel > 220 && !stepResearch(direction) && !stepOutcomeFocus(direction)) or(activeProblemPage + direction);
+  if (now - lastProblemWheel > 220 && !stepOutcomeFocus(direction)) or(activeProblemPage + direction);
   lastProblemWheel = now;
 }, { passive: false });
 
@@ -7560,7 +7532,7 @@ function e0(i,t){let e=["0","50%","100%"],n=i?["\uD55C\uB3C4\uB97C \uCCAB \uC904
   co();
   if (Yt.hidden) Fi();
   r0(scene - filmScenes);
-}function zl(i){if(i<0)return;if(i>=_s.length){kl();return}De=i;let[t,e]=_s[i];Qt!==t&&(co(),Yt.hidden||fi(),Yn(t)),mn=[t,e],Bl(),!we||Te>.995&&Math.abs(En-galleryPosition(t))<.005?jh():qn()}function kl(){let i=De>=0;at("#tour-cover").hidden=true;mn=null,De=-1,document.body.classList.remove("touring"),co(),i&&we?(Yt.hidden||fi(),ro()):!we&&Yt.hidden&&Fi()}function ho(i){if(window.sonaFeatureExplanationDirection?.(i)===0||window.sonaTechFocusStep?.(i)||window.sonaMetricsStep?.(i)||stepResearch(i)||stepProjectResults(i)||stepOutcomeFocus(i))return;if(clearTimeout(Fl),ao=!1,De>=0){zl(De+i);return}Li+i>=di[Qt]?(co(),Fi()):Li+i>=0&&lo(Li+i)}at("#quick").onclick=()=>{Ui();Yt.hidden||fi();Yn(teamWork)};at("#tour").onclick=()=>tu(!1);function tu(problemOnly, startSection = problemOnly ? 0 : teamWork) {
+}function zl(i){if(i<0)return;if(i>=_s.length){kl();return}De=i;let[t,e]=_s[i];Qt!==t&&(co(),Yt.hidden||fi(),Yn(t)),mn=[t,e],Bl(),!we||Te>.995&&Math.abs(En-galleryPosition(t))<.005?jh():qn()}function kl(){let i=De>=0;at("#tour-cover").hidden=true;mn=null,De=-1,document.body.classList.remove("touring"),co(),i&&we?(Yt.hidden||fi(),ro()):!we&&Yt.hidden&&Fi()}function ho(i){if(window.sonaFeatureExplanationDirection?.(i)===0||window.sonaTechFocusStep?.(i)||window.sonaMetricsStep?.(i)||stepProjectResults(i)||stepOutcomeFocus(i))return;if(clearTimeout(Fl),ao=!1,De>=0){zl(De+i);return}Li+i>=di[Qt]?(co(),Fi()):Li+i>=0&&lo(Li+i)}at("#quick").onclick=()=>{Ui();Yt.hidden||fi();Yn(teamWork)};at("#tour").onclick=()=>tu(!1);function tu(problemOnly, startSection = problemOnly ? 0 : teamWork) {
   const slides = problemOnly ? so.filter(([section]) => section === 0) : so;
   _s = [];
   for (const [section, slide] of slides) {
